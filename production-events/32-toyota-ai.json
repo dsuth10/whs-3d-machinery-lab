@@ -1,0 +1,20 @@
+{
+  "id": "32-toyota-ai",
+  "worker": "Sol · ComfyUI",
+  "title": "Reconstruct the 8FG25 study",
+  "evidence": "Used the updated render after console and seat improvements. Confirmed the source hash before and after generation. One mesh and two previews.",
+  "stage": "Modelling",
+  "scope": "Machine",
+  "status": "Recorded",
+  "date": "2026-12-12",
+  "start": "2026-12-12T16:11:18.688000+10:00",
+  "end": "2026-12-12T16:12:25.123000+10:00",
+  "compute": 65.119,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": 64276.0,
+  "bytes": 3795504.0,
+  "elapsed": 66.435,
+  "logged": "2026-12-12T16:14:30+10:00"
+}

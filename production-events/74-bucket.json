@@ -1,0 +1,20 @@
+{
+  "id": "74-bucket",
+  "worker": "Sol Blender",
+  "title": "Rebuild the bucket and reverse the curl",
+  "evidence": "Moved the stick connection to mounting ears above the scoop and placed the teeth on the cutting edge facing the cab. A wider curl caused contact with the stick. The revised 36° curl draws each tracked tip 387 mm inwards. All 144 frames passed the selected clearance and pin checks. Processing time covers the final render.",
+  "stage": "Refinement",
+  "scope": "Machine",
+  "status": "Passed",
+  "date": "2026-12-13",
+  "start": "2026-12-13T21:16:15.891000+10:00",
+  "end": "2026-12-13T21:17:07.917000+10:00",
+  "compute": 52.024,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": 9548619.0,
+  "elapsed": 52.026,
+  "logged": "2026-12-13T21:18:25+10:00"
+}

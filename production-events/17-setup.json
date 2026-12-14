@@ -1,0 +1,20 @@
+{
+  "id": "17-setup",
+  "worker": "Codex",
+  "title": "Production dashboard and event recorder",
+  "evidence": "Built a dated snapshot from a local work log, with decisions, filters, separate cost classes and a downloadable record. Reporting began during the pilot. Earlier unmeasured work is left open.",
+  "stage": "Design",
+  "scope": "System",
+  "status": "Recorded",
+  "date": "2026-12-12",
+  "start": "2026-12-12T15:18:21+10:00",
+  "end": "2026-12-12T15:25:50+10:00",
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 449.0,
+  "logged": "2026-12-12T15:26:07+10:00"
+}

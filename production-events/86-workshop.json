@@ -1,0 +1,19 @@
+{
+  "id": "86-workshop",
+  "worker": "Codex",
+  "title": "Build the scissor lift in three stages",
+  "evidence": "Tested base, crossed arms and level platform on desktop and mobile layouts, including offline. The diagram covers 4.75 m of rise and a separate 0.91 m deck extension. Link geometry is illustrative.",
+  "stage": "Verification",
+  "scope": "Machine",
+  "status": "Passed",
+  "date": "2026-12-13",
+  "start": null,
+  "end": null,
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "logged": "2026-12-13T22:08:45+10:00"
+}

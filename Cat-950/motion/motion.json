@@ -1,0 +1,1562 @@
+{
+  "schema_version": 1,
+  "study": "Cat 950 Standard Lift motion-ready teaching rig. Model-derived kinematics; no OEM clearance or structural certification.",
+  "reference": "Caterpillar 950 Technical Specifications AEXQ4424-00 pp. 3-5 and 11 (Standard Lift, 3.1 m\u00b3 GP pin-on BOCE, 23.5R25 VJT L3).",
+  "time_aest": {
+    "build_started": "2026-12-14T09:16:32.267+10:00",
+    "geometry_checked": "2026-12-14T09:16:37.277+10:00",
+    "glb_exported": "2026-12-14T09:16:38.139+10:00",
+    "blend_saved": "2026-12-14T09:16:38.260+10:00",
+    "poses_verified": "2026-12-14T09:16:38.993+10:00",
+    "reimport_verified": "2026-12-14T09:16:39.838+10:00",
+    "elapsed_s": 7.571
+  },
+  "files": {
+    "glb": "Cat-950-motion.glb",
+    "glb_bytes": 5706236,
+    "glb_sha256": "c814a27316f825f4b768d5052a707e0d7392d08b192cac1500ff1e133f12f60b",
+    "blend": "Cat-950-motion.blend",
+    "blend_bytes": 1298523,
+    "mesh_nodes": 366,
+    "total_nodes": 401,
+    "triangles": 169834,
+    "material_count": 24
+  },
+  "basis": "glTF Y-up metres, straight level-bucket rest pose, joint-local additive degrees. Blender +Y maps to glTF -Z, so glTF local +Z rotation equals negated Blender +Y rotation.",
+  "axes_gltf": {
+    "front_frame": [
+      0,
+      1,
+      0
+    ],
+    "rear_axle_oscillation": [
+      1,
+      0,
+      0
+    ],
+    "lift_arms": [
+      0,
+      0,
+      1
+    ],
+    "bucket": [
+      0,
+      0,
+      1
+    ],
+    "tilt_bellcrank": [
+      0,
+      0,
+      1
+    ],
+    "tilt_link": [
+      0,
+      0,
+      1
+    ]
+  },
+  "hydraulic_cycle_s": {
+    "total_s": 9.8,
+    "fps_reference": 24,
+    "phases": [
+      {
+        "name": "raise",
+        "start_s": 0.0,
+        "end_s": 5.3,
+        "duration_s": 5.3,
+        "from_pose": "carry",
+        "to_pose": "full_lift_carry_60"
+      },
+      {
+        "name": "dump",
+        "start_s": 5.3,
+        "end_s": 6.8,
+        "duration_s": 1.5,
+        "from_pose": "full_lift_carry_60",
+        "to_pose": "dump_53"
+      },
+      {
+        "name": "lower",
+        "start_s": 6.8,
+        "end_s": 9.8,
+        "duration_s": 3.0,
+        "from_pose": "dump_53",
+        "to_pose": "ground"
+      }
+    ]
+  },
+  "dimensions_mm": {
+    "targets": {
+      "wheelbase": 3350,
+      "tread_centre_spacing": 2140,
+      "loaded_width_over_tyres": 2824,
+      "rops_height": 3456,
+      "hood_height": 2695,
+      "exhaust_height": 3408,
+      "beacon_height": 3736,
+      "axle_centre_height": 734,
+      "rear_axle_to_hitch": 1675,
+      "rear_axle_to_counterweight": 1942,
+      "bare_length": 6797,
+      "level_bucket_length": 8238,
+      "bucket_width": 2927,
+      "belly_guard_clearance": 354
+    },
+    "native_blend": {
+      "wheelbase": 3350.0,
+      "tread_centre_spacing": 2140.0,
+      "loaded_width_over_tyres": 2824.0,
+      "rops_height": 3456.0,
+      "hood_height": 2695.0,
+      "exhaust_height": 3408.0,
+      "beacon_height": 3736.0,
+      "axle_centre_height": 734.0,
+      "rear_axle_to_hitch": 1675.0,
+      "rear_axle_to_counterweight": 1942.0,
+      "bare_length": 6797.0,
+      "level_bucket_length": 8238.0,
+      "bucket_width": 2927.0,
+      "bucket_pin_height_in_study_pose": 624.0,
+      "belly_guard_clearance": 354.0,
+      "measured_tyre_vertical_height": 1541.592
+    },
+    "glb_reimport": {
+      "wheelbase": 3350.0,
+      "tread_centre_spacing": 2140.0,
+      "loaded_width_over_tyres": 2824.0,
+      "rops_height": 3456.0,
+      "hood_height": 2695.0,
+      "exhaust_height": 3408.0,
+      "beacon_height": 3736.0,
+      "axle_centre_height": 734.0,
+      "rear_axle_to_hitch": 1675.0,
+      "rear_axle_to_counterweight": 1942.0,
+      "bare_length": 6797.0,
+      "level_bucket_length": 8238.0,
+      "bucket_width": 2927.0,
+      "bucket_pin_height_in_study_pose": 624.0,
+      "belly_guard_clearance": 354.0,
+      "measured_tyre_vertical_height": 1541.592
+    }
+  },
+  "pivots": {
+    "rear_frame": {
+      "parent": null,
+      "origin_blender_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_gltf_m": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "axis_blender": null,
+      "axis_gltf": null
+    },
+    "front_frame": {
+      "parent": "rear_frame",
+      "origin_blender_m": [
+        0.0,
+        0.0,
+        0.966
+      ],
+      "origin_gltf_m": [
+        0.0,
+        0.966,
+        -0.0
+      ],
+      "axis_blender": "+Z",
+      "axis_gltf": "+Y"
+    },
+    "rear_axle_oscillation": {
+      "parent": "rear_frame",
+      "origin_blender_m": [
+        1.675,
+        0.0,
+        0.734
+      ],
+      "origin_gltf_m": [
+        1.675,
+        0.734,
+        -0.0
+      ],
+      "axis_blender": "+X",
+      "axis_gltf": "+X"
+    },
+    "front_axle": {
+      "parent": "front_frame",
+      "origin_blender_m": [
+        -1.675,
+        0.0,
+        0.734
+      ],
+      "origin_gltf_m": [
+        -1.675,
+        0.734,
+        -0.0
+      ],
+      "axis_blender": null,
+      "axis_gltf": null
+    },
+    "lift_arms": {
+      "parent": "front_frame",
+      "origin_blender_m": [
+        -0.696,
+        0.0,
+        1.963
+      ],
+      "origin_gltf_m": [
+        -0.696,
+        1.963,
+        -0.0
+      ],
+      "axis_blender": "+Y",
+      "axis_gltf": "-Z"
+    },
+    "tilt_bellcrank": {
+      "parent": "lift_arms",
+      "origin_blender_m": [
+        -2.323,
+        0.0,
+        1.445
+      ],
+      "origin_gltf_m": [
+        -2.323,
+        1.445,
+        -0.0
+      ],
+      "axis_blender": "+Y",
+      "axis_gltf": "-Z"
+    },
+    "bucket": {
+      "parent": "lift_arms",
+      "origin_blender_m": [
+        -3.043,
+        0.0,
+        0.624
+      ],
+      "origin_gltf_m": [
+        -3.043,
+        0.624,
+        -0.0
+      ],
+      "axis_blender": "+Y",
+      "axis_gltf": "-Z"
+    },
+    "tilt_link": {
+      "parent": "tilt_bellcrank",
+      "origin_blender_m": [
+        -2.657,
+        0.0,
+        1.063
+      ],
+      "origin_gltf_m": [
+        -2.657,
+        1.063,
+        -0.0
+      ],
+      "axis_blender": "+Y",
+      "axis_gltf": "-Z"
+    },
+    "wheel_front_left": {
+      "parent": "front_axle",
+      "origin_blender_m": [
+        -1.675,
+        -1.07,
+        0.734
+      ],
+      "origin_gltf_m": [
+        -1.675,
+        0.734,
+        1.07
+      ],
+      "axis_blender": "+Y",
+      "axis_gltf": "-Z"
+    },
+    "wheel_front_right": {
+      "parent": "front_axle",
+      "origin_blender_m": [
+        -1.675,
+        1.07,
+        0.734
+      ],
+      "origin_gltf_m": [
+        -1.675,
+        0.734,
+        -1.07
+      ],
+      "axis_blender": "+Y",
+      "axis_gltf": "-Z"
+    },
+    "wheel_rear_left": {
+      "parent": "rear_axle_oscillation",
+      "origin_blender_m": [
+        1.675,
+        -1.07,
+        0.734
+      ],
+      "origin_gltf_m": [
+        1.675,
+        0.734,
+        1.07
+      ],
+      "axis_blender": "+Y",
+      "axis_gltf": "-Z"
+    },
+    "wheel_rear_right": {
+      "parent": "rear_axle_oscillation",
+      "origin_blender_m": [
+        1.675,
+        1.07,
+        0.734
+      ],
+      "origin_gltf_m": [
+        1.675,
+        0.734,
+        -1.07
+      ],
+      "axis_blender": "+Y",
+      "axis_gltf": "-Z"
+    }
+  },
+  "anchors": {
+    "steering_cylinder_left_base_pin": {
+      "parent": "rear_frame",
+      "origin_blender_m": [
+        0.557,
+        -0.566,
+        1.043
+      ],
+      "origin_gltf_m": [
+        0.557,
+        1.043,
+        0.566
+      ]
+    },
+    "steering_cylinder_left_rod_pin": {
+      "parent": "front_frame",
+      "origin_blender_m": [
+        -0.679,
+        -0.674,
+        0.96
+      ],
+      "origin_gltf_m": [
+        -0.679,
+        0.96,
+        0.674
+      ]
+    },
+    "steering_cylinder_right_base_pin": {
+      "parent": "rear_frame",
+      "origin_blender_m": [
+        0.557,
+        0.566,
+        1.043
+      ],
+      "origin_gltf_m": [
+        0.557,
+        1.043,
+        -0.566
+      ]
+    },
+    "steering_cylinder_right_rod_pin": {
+      "parent": "front_frame",
+      "origin_blender_m": [
+        -0.679,
+        0.674,
+        0.96
+      ],
+      "origin_gltf_m": [
+        -0.679,
+        0.96,
+        -0.674
+      ]
+    },
+    "lift_cylinder_left_base_pin": {
+      "parent": "front_frame",
+      "origin_blender_m": [
+        -0.813,
+        -0.526,
+        0.884
+      ],
+      "origin_gltf_m": [
+        -0.813,
+        0.884,
+        0.526
+      ]
+    },
+    "lift_cylinder_left_rod_pin": {
+      "parent": "lift_arms",
+      "origin_blender_m": [
+        -1.801,
+        -0.497,
+        1.439
+      ],
+      "origin_gltf_m": [
+        -1.801,
+        1.439,
+        0.497
+      ]
+    },
+    "lift_cylinder_right_base_pin": {
+      "parent": "front_frame",
+      "origin_blender_m": [
+        -0.813,
+        0.526,
+        0.884
+      ],
+      "origin_gltf_m": [
+        -0.813,
+        0.884,
+        -0.526
+      ]
+    },
+    "lift_cylinder_right_rod_pin": {
+      "parent": "lift_arms",
+      "origin_blender_m": [
+        -1.801,
+        0.497,
+        1.439
+      ],
+      "origin_gltf_m": [
+        -1.801,
+        1.439,
+        -0.497
+      ]
+    },
+    "zbar_tilt_cylinder_base_pin": {
+      "parent": "front_frame",
+      "origin_blender_m": [
+        -0.691,
+        0.0,
+        1.949
+      ],
+      "origin_gltf_m": [
+        -0.691,
+        1.949,
+        -0.0
+      ]
+    },
+    "zbar_tilt_cylinder_rod_pin": {
+      "parent": "tilt_bellcrank",
+      "origin_blender_m": [
+        -2.505,
+        0.0,
+        1.994
+      ],
+      "origin_gltf_m": [
+        -2.505,
+        1.994,
+        -0.0
+      ]
+    },
+    "bucket_tilt_pin_station": {
+      "parent": "bucket",
+      "origin_blender_m": [
+        -3.118,
+        0.0,
+        1.162
+      ],
+      "origin_gltf_m": [
+        -3.118,
+        1.162,
+        -0.0
+      ]
+    },
+    "zbar_lower_pull_pin_station": {
+      "parent": "tilt_bellcrank",
+      "origin_blender_m": [
+        -2.657,
+        0.0,
+        1.063
+      ],
+      "origin_gltf_m": [
+        -2.657,
+        1.063,
+        -0.0
+      ]
+    },
+    "zbar_upper_rod_pin_station": {
+      "parent": "tilt_bellcrank",
+      "origin_blender_m": [
+        -2.505,
+        0.0,
+        1.994
+      ],
+      "origin_gltf_m": [
+        -2.505,
+        1.994,
+        -0.0
+      ]
+    }
+  },
+  "cylinders": {
+    "steering_cylinder_left": {
+      "carrier_node": "rear_frame",
+      "follower_node": "front_frame",
+      "barrel_frame": "steering_cylinder_left_barrel_frame",
+      "rod_frame": "steering_cylinder_left_rod_frame",
+      "base_pin": "steering_cylinder_left_base_pin",
+      "rod_pin": "steering_cylinder_left_rod_pin",
+      "frame_aim_axis_blender": "+Z",
+      "frame_aim_axis_gltf": "+Y",
+      "rest_span_mm": 1243.48,
+      "observed_min_span_mm": 822.14,
+      "observed_max_span_mm": 1555.3,
+      "observed_stroke_mm": 733.16,
+      "barrel_portion": 0.57,
+      "barrel_length_mm": 683.92,
+      "seal_front_from_base_mm": 746.09,
+      "chrome_rod_length_mm": 850.0,
+      "min_inner_rod_tip_from_base_mm": -27.86,
+      "min_overlap_inside_seal_mm": 40.79,
+      "min_exposed_rod_mm": 76.05,
+      "max_exposed_rod_mm": 809.21,
+      "ever_separates": false
+    },
+    "steering_cylinder_right": {
+      "carrier_node": "rear_frame",
+      "follower_node": "front_frame",
+      "barrel_frame": "steering_cylinder_right_barrel_frame",
+      "rod_frame": "steering_cylinder_right_rod_frame",
+      "base_pin": "steering_cylinder_right_base_pin",
+      "rod_pin": "steering_cylinder_right_rod_pin",
+      "frame_aim_axis_blender": "+Z",
+      "frame_aim_axis_gltf": "+Y",
+      "rest_span_mm": 1243.48,
+      "observed_min_span_mm": 822.14,
+      "observed_max_span_mm": 1555.3,
+      "observed_stroke_mm": 733.16,
+      "barrel_portion": 0.57,
+      "barrel_length_mm": 683.92,
+      "seal_front_from_base_mm": 746.09,
+      "chrome_rod_length_mm": 850.0,
+      "min_inner_rod_tip_from_base_mm": -27.86,
+      "min_overlap_inside_seal_mm": 40.79,
+      "min_exposed_rod_mm": 76.05,
+      "max_exposed_rod_mm": 809.21,
+      "ever_separates": false
+    },
+    "lift_cylinder_left": {
+      "carrier_node": "front_frame",
+      "follower_node": "lift_arms",
+      "barrel_frame": "lift_cylinder_left_barrel_frame",
+      "rod_frame": "lift_cylinder_left_rod_frame",
+      "base_pin": "lift_cylinder_left_base_pin",
+      "rod_pin": "lift_cylinder_left_rod_pin",
+      "frame_aim_axis_blender": "+Z",
+      "frame_aim_axis_gltf": "+Y",
+      "rest_span_mm": 1133.58,
+      "observed_min_span_mm": 1133.58,
+      "observed_max_span_mm": 2144.46,
+      "observed_stroke_mm": 1010.88,
+      "barrel_portion": 0.89,
+      "barrel_length_mm": 986.22,
+      "seal_front_from_base_mm": 1042.9,
+      "chrome_rod_length_mm": 1153.6,
+      "min_inner_rod_tip_from_base_mm": -20.02,
+      "min_overlap_inside_seal_mm": 52.04,
+      "min_exposed_rod_mm": 90.69,
+      "max_exposed_rod_mm": 1101.56,
+      "ever_separates": false
+    },
+    "lift_cylinder_right": {
+      "carrier_node": "front_frame",
+      "follower_node": "lift_arms",
+      "barrel_frame": "lift_cylinder_right_barrel_frame",
+      "rod_frame": "lift_cylinder_right_rod_frame",
+      "base_pin": "lift_cylinder_right_base_pin",
+      "rod_pin": "lift_cylinder_right_rod_pin",
+      "frame_aim_axis_blender": "+Z",
+      "frame_aim_axis_gltf": "+Y",
+      "rest_span_mm": 1133.58,
+      "observed_min_span_mm": 1133.58,
+      "observed_max_span_mm": 2144.46,
+      "observed_stroke_mm": 1010.88,
+      "barrel_portion": 0.89,
+      "barrel_length_mm": 986.22,
+      "seal_front_from_base_mm": 1042.9,
+      "chrome_rod_length_mm": 1153.6,
+      "min_inner_rod_tip_from_base_mm": -20.02,
+      "min_overlap_inside_seal_mm": 52.04,
+      "min_exposed_rod_mm": 90.69,
+      "max_exposed_rod_mm": 1101.56,
+      "ever_separates": false
+    },
+    "zbar_tilt_cylinder": {
+      "carrier_node": "front_frame",
+      "follower_node": "tilt_bellcrank",
+      "barrel_frame": "zbar_tilt_cylinder_barrel_frame",
+      "rod_frame": "zbar_tilt_cylinder_rod_frame",
+      "base_pin": "zbar_tilt_cylinder_base_pin",
+      "rod_pin": "zbar_tilt_cylinder_rod_pin",
+      "frame_aim_axis_blender": "+Z",
+      "frame_aim_axis_gltf": "+Y",
+      "rest_span_mm": 1814.56,
+      "observed_min_span_mm": 1528.69,
+      "observed_max_span_mm": 2201.26,
+      "observed_stroke_mm": 672.57,
+      "barrel_portion": 0.68,
+      "barrel_length_mm": 1197.61,
+      "seal_front_from_base_mm": 1288.34,
+      "chrome_rod_length_mm": 1300.0,
+      "min_inner_rod_tip_from_base_mm": 228.69,
+      "min_overlap_inside_seal_mm": 387.07,
+      "min_exposed_rod_mm": 240.35,
+      "max_exposed_rod_mm": 912.93,
+      "ever_separates": false
+    }
+  },
+  "zbar_linkage_geometry_mm": {
+    "bellcrank_to_bucket_pin_C_B": 1091.99,
+    "bellcrank_lower_arm_C_L1": 507.43,
+    "bellcrank_upper_arm_C_U": 578.38,
+    "tilt_link_length_L1_L2": 471.51,
+    "bucket_lever_arm_B_L2": 543.2,
+    "max_rigid_4bar_reach_C_L1_plus_L1_L2": 978.94,
+    "exact_4bar_bucket_local_blender_deg_range": [
+      -14.27,
+      65.0
+    ],
+    "note": "Rest-pose pin coordinates are preserved from Cat-950/model/build_cat950.py. The rigid 4-bar linkage closes with 0 mm error across Ground (0 deg), Ground rack-back (+41 deg), and Carry (+49 deg). Beyond -14.27 deg local bucket rotation (Full lift 60 deg rack-back at -18.02 deg local, and Full-height Dump at -123.02 to -131.02 deg local), C-to-L2 exceeds C-L1 + L1-L2 (978.94 mm), producing a 34.9 mm gap at Full lift 60 deg and 652.9-656.3 mm at 45-53 deg dump unless tilt_link scales/tracks between zbar_lower_pull_pin_station and bucket_tilt_pin_station in the browser."
+  },
+  "poses": {
+    "ground": {
+      "pose": "ground",
+      "blender_local_deg": {
+        "front_frame_z": 0.0,
+        "rear_axle_oscillation_x": 0.0,
+        "lift_arms_y": 0.0,
+        "bucket_y": 0.0,
+        "tilt_bellcrank_y": 0.0,
+        "tilt_link_y": 0.0
+      },
+      "gltf_local_deg": {
+        "front_frame_y": 0.0,
+        "rear_axle_oscillation_x": 0.0,
+        "lift_arms_z": -0.0,
+        "bucket_z": -0.0,
+        "tilt_bellcrank_z": -0.0,
+        "tilt_link_z": -0.0
+      },
+      "bucket_world_pitch_deg": 0.0,
+      "metrics_mm": {
+        "hinge_pin_height_mm": 624.0,
+        "bucket_min_z_mm": 0.38,
+        "cutting_edge_min_z_mm": 0.38,
+        "cutting_edge_reach_ahead_of_front_tyre_mm": 2170.0,
+        "overall_max_height_mm": 3736.0
+      },
+      "zbar_kinematics": {
+        "exact_4bar_closed": true,
+        "crank_blender_deg": 0.0,
+        "link_local_blender_deg": 0.0,
+        "c_to_l2_mm": 843.87,
+        "max_rigid_reach_mm": 978.94,
+        "rigid_link_gap_mm": 0.0,
+        "measured_l1_to_l2_mm": 471.51,
+        "rest_tilt_link_length_mm": 471.51,
+        "measured_link_shortfall_mm": 0.0
+      },
+      "cylinders": {
+        "steering_cylinder_left": {
+          "span_mm": 1243.48,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 393.48,
+          "overlap_inside_seal_mm": 352.61,
+          "exposed_rod_mm": 497.39,
+          "separated": false
+        },
+        "steering_cylinder_right": {
+          "span_mm": 1243.48,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 393.48,
+          "overlap_inside_seal_mm": 352.61,
+          "exposed_rod_mm": 497.39,
+          "separated": false
+        },
+        "lift_cylinder_left": {
+          "span_mm": 1133.58,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": -20.02,
+          "overlap_inside_seal_mm": 1062.91,
+          "exposed_rod_mm": 90.69,
+          "separated": false
+        },
+        "lift_cylinder_right": {
+          "span_mm": 1133.58,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": -20.02,
+          "overlap_inside_seal_mm": 1062.91,
+          "exposed_rod_mm": 90.69,
+          "separated": false
+        },
+        "zbar_tilt_cylinder": {
+          "span_mm": 1814.56,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 514.56,
+          "overlap_inside_seal_mm": 773.78,
+          "exposed_rod_mm": 526.22,
+          "separated": false
+        }
+      }
+    },
+    "ground_rack_back_41": {
+      "pose": "ground_rack_back_41",
+      "blender_local_deg": {
+        "front_frame_z": 0.0,
+        "rear_axle_oscillation_x": 0.0,
+        "lift_arms_y": 0.0,
+        "bucket_y": 41.0,
+        "tilt_bellcrank_y": -44.135,
+        "tilt_link_y": 49.413
+      },
+      "gltf_local_deg": {
+        "front_frame_y": 0.0,
+        "rear_axle_oscillation_x": 0.0,
+        "lift_arms_z": -0.0,
+        "bucket_z": -41.0,
+        "tilt_bellcrank_z": 44.135,
+        "tilt_link_z": -49.413
+      },
+      "bucket_world_pitch_deg": 41.0,
+      "metrics_mm": {
+        "hinge_pin_height_mm": 624.0,
+        "bucket_min_z_mm": 458.79,
+        "cutting_edge_min_z_mm": 1066.78,
+        "cutting_edge_reach_ahead_of_front_tyre_mm": 2189.71,
+        "overall_max_height_mm": 3736.0
+      },
+      "zbar_kinematics": {
+        "exact_4bar_closed": true,
+        "crank_blender_deg": -44.13531796727925,
+        "link_local_blender_deg": 49.412599166214875,
+        "c_to_l2_mm": 559.69,
+        "max_rigid_reach_mm": 978.94,
+        "rigid_link_gap_mm": 0.0,
+        "measured_l1_to_l2_mm": 471.51,
+        "rest_tilt_link_length_mm": 471.51,
+        "measured_link_shortfall_mm": 0.0
+      },
+      "cylinders": {
+        "steering_cylinder_left": {
+          "span_mm": 1243.48,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 393.48,
+          "overlap_inside_seal_mm": 352.61,
+          "exposed_rod_mm": 497.39,
+          "separated": false
+        },
+        "steering_cylinder_right": {
+          "span_mm": 1243.48,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 393.48,
+          "overlap_inside_seal_mm": 352.61,
+          "exposed_rod_mm": 497.39,
+          "separated": false
+        },
+        "lift_cylinder_left": {
+          "span_mm": 1133.58,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": -20.02,
+          "overlap_inside_seal_mm": 1062.91,
+          "exposed_rod_mm": 90.69,
+          "separated": false
+        },
+        "lift_cylinder_right": {
+          "span_mm": 1133.58,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": -20.02,
+          "overlap_inside_seal_mm": 1062.91,
+          "exposed_rod_mm": 90.69,
+          "separated": false
+        },
+        "zbar_tilt_cylinder": {
+          "span_mm": 2157.94,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 857.94,
+          "overlap_inside_seal_mm": 430.39,
+          "exposed_rod_mm": 869.61,
+          "separated": false
+        }
+      }
+    },
+    "carry": {
+      "pose": "carry",
+      "blender_local_deg": {
+        "front_frame_z": 0.0,
+        "rear_axle_oscillation_x": 0.0,
+        "lift_arms_y": 0.0,
+        "bucket_y": 49.0,
+        "tilt_bellcrank_y": -52.581,
+        "tilt_link_y": 50.964
+      },
+      "gltf_local_deg": {
+        "front_frame_y": 0.0,
+        "rear_axle_oscillation_x": 0.0,
+        "lift_arms_z": -0.0,
+        "bucket_z": -49.0,
+        "tilt_bellcrank_z": 52.581,
+        "tilt_link_z": -50.964
+      },
+      "bucket_world_pitch_deg": 49.0,
+      "metrics_mm": {
+        "hinge_pin_height_mm": 624.0,
+        "bucket_min_z_mm": 487.75,
+        "cutting_edge_min_z_mm": 1258.87,
+        "cutting_edge_reach_ahead_of_front_tyre_mm": 2095.49,
+        "overall_max_height_mm": 3736.0
+      },
+      "zbar_kinematics": {
+        "exact_4bar_closed": true,
+        "crank_blender_deg": -52.581251735754826,
+        "link_local_blender_deg": 50.96375106652208,
+        "c_to_l2_mm": 548.79,
+        "max_rigid_reach_mm": 978.94,
+        "rigid_link_gap_mm": 0.0,
+        "measured_l1_to_l2_mm": 471.51,
+        "rest_tilt_link_length_mm": 471.51,
+        "measured_link_shortfall_mm": -0.0
+      },
+      "cylinders": {
+        "steering_cylinder_left": {
+          "span_mm": 1243.48,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 393.48,
+          "overlap_inside_seal_mm": 352.61,
+          "exposed_rod_mm": 497.39,
+          "separated": false
+        },
+        "steering_cylinder_right": {
+          "span_mm": 1243.48,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 393.48,
+          "overlap_inside_seal_mm": 352.61,
+          "exposed_rod_mm": 497.39,
+          "separated": false
+        },
+        "lift_cylinder_left": {
+          "span_mm": 1133.58,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": -20.02,
+          "overlap_inside_seal_mm": 1062.91,
+          "exposed_rod_mm": 90.69,
+          "separated": false
+        },
+        "lift_cylinder_right": {
+          "span_mm": 1133.58,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": -20.02,
+          "overlap_inside_seal_mm": 1062.91,
+          "exposed_rod_mm": 90.69,
+          "separated": false
+        },
+        "zbar_tilt_cylinder": {
+          "span_mm": 2201.26,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 901.26,
+          "overlap_inside_seal_mm": 387.07,
+          "exposed_rod_mm": 912.93,
+          "separated": false
+        }
+      }
+    },
+    "full_lift_carry_60": {
+      "pose": "full_lift_carry_60",
+      "blender_local_deg": {
+        "front_frame_z": 0.0,
+        "rear_axle_oscillation_x": 0.0,
+        "lift_arms_y": 78.02,
+        "bucket_y": -18.02,
+        "tilt_bellcrank_y": 29.685,
+        "tilt_link_y": -60.956
+      },
+      "gltf_local_deg": {
+        "front_frame_y": 0.0,
+        "rear_axle_oscillation_x": 0.0,
+        "lift_arms_z": -78.02,
+        "bucket_z": 18.02,
+        "tilt_bellcrank_z": -29.685,
+        "tilt_link_z": 60.956
+      },
+      "bucket_world_pitch_deg": 60.0,
+      "metrics_mm": {
+        "hinge_pin_height_mm": 3980.95,
+        "bucket_min_z_mm": 3847.55,
+        "cutting_edge_min_z_mm": 4858.82,
+        "cutting_edge_reach_ahead_of_front_tyre_mm": 1369.05,
+        "overall_max_height_mm": 5133.13
+      },
+      "zbar_kinematics": {
+        "exact_4bar_closed": false,
+        "crank_blender_deg": 29.685129488328226,
+        "link_local_blender_deg": -60.95553719136134,
+        "c_to_l2_mm": 1013.86,
+        "max_rigid_reach_mm": 978.94,
+        "rigid_link_gap_mm": 34.92,
+        "measured_l1_to_l2_mm": 506.43,
+        "rest_tilt_link_length_mm": 471.51,
+        "measured_link_shortfall_mm": 34.92
+      },
+      "cylinders": {
+        "steering_cylinder_left": {
+          "span_mm": 1243.48,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 393.48,
+          "overlap_inside_seal_mm": 352.61,
+          "exposed_rod_mm": 497.39,
+          "separated": false
+        },
+        "steering_cylinder_right": {
+          "span_mm": 1243.48,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 393.48,
+          "overlap_inside_seal_mm": 352.61,
+          "exposed_rod_mm": 497.39,
+          "separated": false
+        },
+        "lift_cylinder_left": {
+          "span_mm": 2144.46,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 990.86,
+          "overlap_inside_seal_mm": 52.04,
+          "exposed_rod_mm": 1101.56,
+          "separated": false
+        },
+        "lift_cylinder_right": {
+          "span_mm": 2144.46,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 990.86,
+          "overlap_inside_seal_mm": 52.04,
+          "exposed_rod_mm": 1101.56,
+          "separated": false
+        },
+        "zbar_tilt_cylinder": {
+          "span_mm": 1528.69,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 228.69,
+          "overlap_inside_seal_mm": 1059.65,
+          "exposed_rod_mm": 240.35,
+          "separated": false
+        }
+      }
+    },
+    "full_lift_4bar_limit": {
+      "pose": "full_lift_4bar_limit",
+      "blender_local_deg": {
+        "front_frame_z": 0.0,
+        "rear_axle_oscillation_x": 0.0,
+        "lift_arms_y": 78.02,
+        "bucket_y": -14.27,
+        "tilt_bellcrank_y": 28.118,
+        "tilt_link_y": -57.33
+      },
+      "gltf_local_deg": {
+        "front_frame_y": 0.0,
+        "rear_axle_oscillation_x": 0.0,
+        "lift_arms_z": -78.02,
+        "bucket_z": 14.27,
+        "tilt_bellcrank_z": -28.118,
+        "tilt_link_z": 57.33
+      },
+      "bucket_world_pitch_deg": 63.75,
+      "metrics_mm": {
+        "hinge_pin_height_mm": 3980.95,
+        "bucket_min_z_mm": 3848.9,
+        "cutting_edge_min_z_mm": 4934.71,
+        "cutting_edge_reach_ahead_of_front_tyre_mm": 1297.37,
+        "overall_max_height_mm": 5158.5
+      },
+      "zbar_kinematics": {
+        "exact_4bar_closed": true,
+        "crank_blender_deg": 28.117664342884954,
+        "link_local_blender_deg": -57.32970352482814,
+        "c_to_l2_mm": 978.45,
+        "max_rigid_reach_mm": 978.94,
+        "rigid_link_gap_mm": 0.0,
+        "measured_l1_to_l2_mm": 471.51,
+        "rest_tilt_link_length_mm": 471.51,
+        "measured_link_shortfall_mm": -0.0
+      },
+      "cylinders": {
+        "steering_cylinder_left": {
+          "span_mm": 1243.48,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 393.48,
+          "overlap_inside_seal_mm": 352.61,
+          "exposed_rod_mm": 497.39,
+          "separated": false
+        },
+        "steering_cylinder_right": {
+          "span_mm": 1243.48,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 393.48,
+          "overlap_inside_seal_mm": 352.61,
+          "exposed_rod_mm": 497.39,
+          "separated": false
+        },
+        "lift_cylinder_left": {
+          "span_mm": 2144.46,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 990.86,
+          "overlap_inside_seal_mm": 52.04,
+          "exposed_rod_mm": 1101.56,
+          "separated": false
+        },
+        "lift_cylinder_right": {
+          "span_mm": 2144.46,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 990.86,
+          "overlap_inside_seal_mm": 52.04,
+          "exposed_rod_mm": 1101.56,
+          "separated": false
+        },
+        "zbar_tilt_cylinder": {
+          "span_mm": 1544.33,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 244.33,
+          "overlap_inside_seal_mm": 1044.01,
+          "exposed_rod_mm": 255.99,
+          "separated": false
+        }
+      }
+    },
+    "dump_45": {
+      "pose": "dump_45",
+      "blender_local_deg": {
+        "front_frame_z": 0.0,
+        "rear_axle_oscillation_x": 0.0,
+        "lift_arms_y": 78.02,
+        "bucket_y": -123.02,
+        "tilt_bellcrank_y": 2.673,
+        "tilt_link_y": -60.956
+      },
+      "gltf_local_deg": {
+        "front_frame_y": 0.0,
+        "rear_axle_oscillation_x": 0.0,
+        "lift_arms_z": -78.02,
+        "bucket_z": 123.02,
+        "tilt_bellcrank_z": -2.673,
+        "tilt_link_z": 60.956
+      },
+      "bucket_world_pitch_deg": -45.0,
+      "metrics_mm": {
+        "hinge_pin_height_mm": 3980.95,
+        "bucket_min_z_mm": 2426.62,
+        "cutting_edge_min_z_mm": 2426.62,
+        "cutting_edge_reach_ahead_of_front_tyre_mm": 740.27,
+        "overall_max_height_mm": 4389.34
+      },
+      "zbar_kinematics": {
+        "exact_4bar_closed": false,
+        "crank_blender_deg": 2.672654665195186,
+        "link_local_blender_deg": -60.95553719136135,
+        "c_to_l2_mm": 1631.84,
+        "max_rigid_reach_mm": 978.94,
+        "rigid_link_gap_mm": 652.9,
+        "measured_l1_to_l2_mm": 1124.41,
+        "rest_tilt_link_length_mm": 471.51,
+        "measured_link_shortfall_mm": 652.9
+      },
+      "cylinders": {
+        "steering_cylinder_left": {
+          "span_mm": 1243.48,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 393.48,
+          "overlap_inside_seal_mm": 352.61,
+          "exposed_rod_mm": 497.39,
+          "separated": false
+        },
+        "steering_cylinder_right": {
+          "span_mm": 1243.48,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 393.48,
+          "overlap_inside_seal_mm": 352.61,
+          "exposed_rod_mm": 497.39,
+          "separated": false
+        },
+        "lift_cylinder_left": {
+          "span_mm": 2144.46,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 990.86,
+          "overlap_inside_seal_mm": 52.04,
+          "exposed_rod_mm": 1101.56,
+          "separated": false
+        },
+        "lift_cylinder_right": {
+          "span_mm": 2144.46,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 990.86,
+          "overlap_inside_seal_mm": 52.04,
+          "exposed_rod_mm": 1101.56,
+          "separated": false
+        },
+        "zbar_tilt_cylinder": {
+          "span_mm": 1798.31,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 498.31,
+          "overlap_inside_seal_mm": 790.02,
+          "exposed_rod_mm": 509.98,
+          "separated": false
+        }
+      }
+    },
+    "dump_53": {
+      "pose": "dump_53",
+      "blender_local_deg": {
+        "front_frame_z": 0.0,
+        "rear_axle_oscillation_x": 0.0,
+        "lift_arms_y": 78.02,
+        "bucket_y": -131.02,
+        "tilt_bellcrank_y": 0.017,
+        "tilt_link_y": -60.956
+      },
+      "gltf_local_deg": {
+        "front_frame_y": 0.0,
+        "rear_axle_oscillation_x": 0.0,
+        "lift_arms_z": -78.02,
+        "bucket_z": 131.02,
+        "tilt_bellcrank_z": -0.017,
+        "tilt_link_z": 60.956
+      },
+      "bucket_world_pitch_deg": -53.0,
+      "metrics_mm": {
+        "hinge_pin_height_mm": 3980.95,
+        "bucket_min_z_mm": 2347.64,
+        "cutting_edge_min_z_mm": 2347.64,
+        "cutting_edge_reach_ahead_of_front_tyre_mm": 520.74,
+        "overall_max_height_mm": 4325.82
+      },
+      "zbar_kinematics": {
+        "exact_4bar_closed": false,
+        "crank_blender_deg": 0.016887228721845046,
+        "link_local_blender_deg": -60.95553719136135,
+        "c_to_l2_mm": 1635.19,
+        "max_rigid_reach_mm": 978.94,
+        "rigid_link_gap_mm": 656.25,
+        "measured_l1_to_l2_mm": 1127.76,
+        "rest_tilt_link_length_mm": 471.51,
+        "measured_link_shortfall_mm": 656.25
+      },
+      "cylinders": {
+        "steering_cylinder_left": {
+          "span_mm": 1243.48,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 393.48,
+          "overlap_inside_seal_mm": 352.61,
+          "exposed_rod_mm": 497.39,
+          "separated": false
+        },
+        "steering_cylinder_right": {
+          "span_mm": 1243.48,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 393.48,
+          "overlap_inside_seal_mm": 352.61,
+          "exposed_rod_mm": 497.39,
+          "separated": false
+        },
+        "lift_cylinder_left": {
+          "span_mm": 2144.46,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 990.86,
+          "overlap_inside_seal_mm": 52.04,
+          "exposed_rod_mm": 1101.56,
+          "separated": false
+        },
+        "lift_cylinder_right": {
+          "span_mm": 2144.46,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 990.86,
+          "overlap_inside_seal_mm": 52.04,
+          "exposed_rod_mm": 1101.56,
+          "separated": false
+        },
+        "zbar_tilt_cylinder": {
+          "span_mm": 1823.8,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 523.8,
+          "overlap_inside_seal_mm": 764.53,
+          "exposed_rod_mm": 535.47,
+          "separated": false
+        }
+      }
+    },
+    "steer_left_35": {
+      "pose": "steer_left_35",
+      "blender_local_deg": {
+        "front_frame_z": 35.0,
+        "rear_axle_oscillation_x": 0.0,
+        "lift_arms_y": 0.0,
+        "bucket_y": 0.0,
+        "tilt_bellcrank_y": 0.0,
+        "tilt_link_y": 0.0
+      },
+      "gltf_local_deg": {
+        "front_frame_y": 35.0,
+        "rear_axle_oscillation_x": 0.0,
+        "lift_arms_z": -0.0,
+        "bucket_z": -0.0,
+        "tilt_bellcrank_z": -0.0,
+        "tilt_link_z": -0.0
+      },
+      "bucket_world_pitch_deg": 0.0,
+      "metrics_mm": {
+        "hinge_pin_height_mm": 624.0,
+        "bucket_min_z_mm": 0.38,
+        "cutting_edge_min_z_mm": 0.38,
+        "cutting_edge_reach_ahead_of_front_tyre_mm": 1855.55,
+        "overall_max_height_mm": 3736.0
+      },
+      "zbar_kinematics": {
+        "exact_4bar_closed": true,
+        "crank_blender_deg": 0.0,
+        "link_local_blender_deg": 0.0,
+        "c_to_l2_mm": 843.87,
+        "max_rigid_reach_mm": 978.94,
+        "rigid_link_gap_mm": 0.0,
+        "measured_l1_to_l2_mm": 471.51,
+        "rest_tilt_link_length_mm": 471.51,
+        "measured_link_shortfall_mm": 0.0
+      },
+      "cylinders": {
+        "steering_cylinder_left": {
+          "span_mm": 822.14,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": -27.86,
+          "overlap_inside_seal_mm": 773.95,
+          "exposed_rod_mm": 76.05,
+          "separated": false
+        },
+        "steering_cylinder_right": {
+          "span_mm": 1555.3,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 705.3,
+          "overlap_inside_seal_mm": 40.79,
+          "exposed_rod_mm": 809.21,
+          "separated": false
+        },
+        "lift_cylinder_left": {
+          "span_mm": 1133.58,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": -20.02,
+          "overlap_inside_seal_mm": 1062.91,
+          "exposed_rod_mm": 90.69,
+          "separated": false
+        },
+        "lift_cylinder_right": {
+          "span_mm": 1133.58,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": -20.02,
+          "overlap_inside_seal_mm": 1062.91,
+          "exposed_rod_mm": 90.69,
+          "separated": false
+        },
+        "zbar_tilt_cylinder": {
+          "span_mm": 1814.56,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 514.56,
+          "overlap_inside_seal_mm": 773.78,
+          "exposed_rod_mm": 526.22,
+          "separated": false
+        }
+      }
+    },
+    "steer_right_35": {
+      "pose": "steer_right_35",
+      "blender_local_deg": {
+        "front_frame_z": -35.0,
+        "rear_axle_oscillation_x": 0.0,
+        "lift_arms_y": 0.0,
+        "bucket_y": 0.0,
+        "tilt_bellcrank_y": 0.0,
+        "tilt_link_y": 0.0
+      },
+      "gltf_local_deg": {
+        "front_frame_y": -35.0,
+        "rear_axle_oscillation_x": 0.0,
+        "lift_arms_z": -0.0,
+        "bucket_z": -0.0,
+        "tilt_bellcrank_z": -0.0,
+        "tilt_link_z": -0.0
+      },
+      "bucket_world_pitch_deg": 0.0,
+      "metrics_mm": {
+        "hinge_pin_height_mm": 624.0,
+        "bucket_min_z_mm": 0.38,
+        "cutting_edge_min_z_mm": 0.38,
+        "cutting_edge_reach_ahead_of_front_tyre_mm": 1855.55,
+        "overall_max_height_mm": 3736.0
+      },
+      "zbar_kinematics": {
+        "exact_4bar_closed": true,
+        "crank_blender_deg": 0.0,
+        "link_local_blender_deg": 0.0,
+        "c_to_l2_mm": 843.87,
+        "max_rigid_reach_mm": 978.94,
+        "rigid_link_gap_mm": 0.0,
+        "measured_l1_to_l2_mm": 471.51,
+        "rest_tilt_link_length_mm": 471.51,
+        "measured_link_shortfall_mm": 0.0
+      },
+      "cylinders": {
+        "steering_cylinder_left": {
+          "span_mm": 1555.3,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 705.3,
+          "overlap_inside_seal_mm": 40.79,
+          "exposed_rod_mm": 809.21,
+          "separated": false
+        },
+        "steering_cylinder_right": {
+          "span_mm": 822.14,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": -27.86,
+          "overlap_inside_seal_mm": 773.95,
+          "exposed_rod_mm": 76.05,
+          "separated": false
+        },
+        "lift_cylinder_left": {
+          "span_mm": 1133.58,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": -20.02,
+          "overlap_inside_seal_mm": 1062.91,
+          "exposed_rod_mm": 90.69,
+          "separated": false
+        },
+        "lift_cylinder_right": {
+          "span_mm": 1133.58,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": -20.02,
+          "overlap_inside_seal_mm": 1062.91,
+          "exposed_rod_mm": 90.69,
+          "separated": false
+        },
+        "zbar_tilt_cylinder": {
+          "span_mm": 1814.56,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 514.56,
+          "overlap_inside_seal_mm": 773.78,
+          "exposed_rod_mm": 526.22,
+          "separated": false
+        }
+      }
+    },
+    "rear_axle_plus_13": {
+      "pose": "rear_axle_plus_13",
+      "blender_local_deg": {
+        "front_frame_z": 0.0,
+        "rear_axle_oscillation_x": 13.0,
+        "lift_arms_y": 0.0,
+        "bucket_y": 0.0,
+        "tilt_bellcrank_y": 0.0,
+        "tilt_link_y": 0.0
+      },
+      "gltf_local_deg": {
+        "front_frame_y": 0.0,
+        "rear_axle_oscillation_x": 13.0,
+        "lift_arms_z": -0.0,
+        "bucket_z": -0.0,
+        "tilt_bellcrank_z": -0.0,
+        "tilt_link_z": -0.0
+      },
+      "bucket_world_pitch_deg": 0.0,
+      "metrics_mm": {
+        "hinge_pin_height_mm": 624.0,
+        "bucket_min_z_mm": 0.38,
+        "cutting_edge_min_z_mm": 0.38,
+        "cutting_edge_reach_ahead_of_front_tyre_mm": 2170.0,
+        "overall_max_height_mm": 3736.0
+      },
+      "zbar_kinematics": {
+        "exact_4bar_closed": true,
+        "crank_blender_deg": 0.0,
+        "link_local_blender_deg": 0.0,
+        "c_to_l2_mm": 843.87,
+        "max_rigid_reach_mm": 978.94,
+        "rigid_link_gap_mm": 0.0,
+        "measured_l1_to_l2_mm": 471.51,
+        "rest_tilt_link_length_mm": 471.51,
+        "measured_link_shortfall_mm": 0.0
+      },
+      "cylinders": {
+        "steering_cylinder_left": {
+          "span_mm": 1243.48,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 393.48,
+          "overlap_inside_seal_mm": 352.61,
+          "exposed_rod_mm": 497.39,
+          "separated": false
+        },
+        "steering_cylinder_right": {
+          "span_mm": 1243.48,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 393.48,
+          "overlap_inside_seal_mm": 352.61,
+          "exposed_rod_mm": 497.39,
+          "separated": false
+        },
+        "lift_cylinder_left": {
+          "span_mm": 1133.58,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": -20.02,
+          "overlap_inside_seal_mm": 1062.91,
+          "exposed_rod_mm": 90.69,
+          "separated": false
+        },
+        "lift_cylinder_right": {
+          "span_mm": 1133.58,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": -20.02,
+          "overlap_inside_seal_mm": 1062.91,
+          "exposed_rod_mm": 90.69,
+          "separated": false
+        },
+        "zbar_tilt_cylinder": {
+          "span_mm": 1814.56,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 514.56,
+          "overlap_inside_seal_mm": 773.78,
+          "exposed_rod_mm": 526.22,
+          "separated": false
+        }
+      }
+    },
+    "rear_axle_minus_13": {
+      "pose": "rear_axle_minus_13",
+      "blender_local_deg": {
+        "front_frame_z": 0.0,
+        "rear_axle_oscillation_x": -13.0,
+        "lift_arms_y": 0.0,
+        "bucket_y": 0.0,
+        "tilt_bellcrank_y": 0.0,
+        "tilt_link_y": 0.0
+      },
+      "gltf_local_deg": {
+        "front_frame_y": 0.0,
+        "rear_axle_oscillation_x": -13.0,
+        "lift_arms_z": -0.0,
+        "bucket_z": -0.0,
+        "tilt_bellcrank_z": -0.0,
+        "tilt_link_z": -0.0
+      },
+      "bucket_world_pitch_deg": 0.0,
+      "metrics_mm": {
+        "hinge_pin_height_mm": 624.0,
+        "bucket_min_z_mm": 0.38,
+        "cutting_edge_min_z_mm": 0.38,
+        "cutting_edge_reach_ahead_of_front_tyre_mm": 2170.0,
+        "overall_max_height_mm": 3736.0
+      },
+      "zbar_kinematics": {
+        "exact_4bar_closed": true,
+        "crank_blender_deg": 0.0,
+        "link_local_blender_deg": 0.0,
+        "c_to_l2_mm": 843.87,
+        "max_rigid_reach_mm": 978.94,
+        "rigid_link_gap_mm": 0.0,
+        "measured_l1_to_l2_mm": 471.51,
+        "rest_tilt_link_length_mm": 471.51,
+        "measured_link_shortfall_mm": 0.0
+      },
+      "cylinders": {
+        "steering_cylinder_left": {
+          "span_mm": 1243.48,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 393.48,
+          "overlap_inside_seal_mm": 352.61,
+          "exposed_rod_mm": 497.39,
+          "separated": false
+        },
+        "steering_cylinder_right": {
+          "span_mm": 1243.48,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 393.48,
+          "overlap_inside_seal_mm": 352.61,
+          "exposed_rod_mm": 497.39,
+          "separated": false
+        },
+        "lift_cylinder_left": {
+          "span_mm": 1133.58,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": -20.02,
+          "overlap_inside_seal_mm": 1062.91,
+          "exposed_rod_mm": 90.69,
+          "separated": false
+        },
+        "lift_cylinder_right": {
+          "span_mm": 1133.58,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": -20.02,
+          "overlap_inside_seal_mm": 1062.91,
+          "exposed_rod_mm": 90.69,
+          "separated": false
+        },
+        "zbar_tilt_cylinder": {
+          "span_mm": 1814.56,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "inner_rod_tip_from_base_mm": 514.56,
+          "overlap_inside_seal_mm": 773.78,
+          "exposed_rod_mm": 526.22,
+          "separated": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+﻿{
+    "started_aest":  "2026-12-12T15:22:10.2930718+10:00",
+    "endpoint":  "http://127.0.0.1:8189",
+    "input":  "tests/input/forklift.png",
+    "input_sha256":  "339ee844b3f42e522aaefdf12250b4b221c16cf0465e5bb8896e959749c4c3b4",
+    "input_bytes":  403226,
+    "remote_input":  "whs-forklift-339ee844b3f42e52.png",
+    "stage":  "shape-512",
+    "prompt_id":  "917ff64c-aa75-472f-b0a0-98db2d02a7f7",
+    "status":  "success",
+    "submitted_aest":  "2026-12-12T15:22:10.4155219+10:00",
+    "execution_start_aest":  "2026-12-12T15:22:10.4250000+10:00",
+    "execution_end_aest":  "2026-12-12T15:22:29.4620000+10:00",
+    "execution_ms":  19037,
+    "sampled_peak_gpu_mib":  9159,
+    "glb_file":  "forklift-shape-512-20261212052209_00001_.glb",
+    "glb_bytes":  24832412,
+    "glb_sha256":  "b58362b805dceae460c21d2e2f99c36121ddb7ef37a03d1e4ad89f18e74823c3",
+    "finished_aest":  "2026-12-12T15:22:31.3350126+10:00"
+}

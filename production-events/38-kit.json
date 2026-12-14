@@ -1,0 +1,20 @@
+{
+  "id": "38-kit",
+  "worker": "Codex",
+  "title": "Offline presentation kit",
+  "evidence": "Two lessons, three model viewers, nine GLBs, dashboard and one-page guide packaged for local presentation. Edge offline mode passed after the test waited for the first render.",
+  "stage": "Verification",
+  "scope": "System",
+  "status": "Passed",
+  "date": "2026-12-12",
+  "start": "2026-12-12T16:20:47+10:00",
+  "end": "2026-12-12T16:21:52+10:00",
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 65.0,
+  "logged": "2026-12-12T16:27:13+10:00"
+}

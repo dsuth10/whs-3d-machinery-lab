@@ -1,0 +1,19 @@
+{
+  "id": "87-lift-rehearsal",
+  "worker": "Sol Blender",
+  "title": "Rehearse the lift and sliding deck",
+  "evidence": "The Blender scene uses three crossed pairs per side. Across 719 samples the four platform corners stayed level. The 1.82 m link length is illustrative. The diagram uses the same geometry.",
+  "stage": "Modelling",
+  "scope": "Machine",
+  "status": "Recorded",
+  "date": "2026-12-13",
+  "start": null,
+  "end": null,
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "logged": "2026-12-13T22:11:07+10:00"
+}

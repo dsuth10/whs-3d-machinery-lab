@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forklift field study · Douglas Sutherland</title>
+<link rel="stylesheet" href="lesson.css"><script type="module" src="lesson.js"></script>
+<link rel="stylesheet" href="nav.css">
+</head><body>
+<nav class="whs-nav" aria-label="Primary navigation"><div class="whs-nav-inner"><a class="whs-brand" href="./">WHS 3D Lab</a><div class="whs-links"><a href="./">Overview</a><a href="library.html#lessons" aria-current="page">Lessons</a><a href="library.html#machines">Machines</a><a href="library.html#research">Research</a><a href="production/">Production</a></div></div></nav>
+
+<header><a href="./">← 3D machinery pilot</a><a id="swap" hidden href="lesson.html?machine=toyota">8FG25 study</a><a href="workflow.html">How it’s made ↗</a></header>
+<main>
+<div class="title"><div><small>Field study 01 &nbsp; / &nbsp; Interactive prototype</small><h1>Counterbalance forklift</h1></div>
+<nav aria-label="Learning mode"><button data-mode="0">Explore</button><button data-mode="1">Inspect</button><button data-mode="2">Decide</button></nav></div>
+<div class="layout">
+<div class="visual">
+<div id="stage" aria-label="Interactive forklift. Drag to rotate, pinch or scroll to zoom. Use the component buttons for keyboard navigation.">
+<div id="orbit" hidden><button id="left" aria-label="Rotate left 45 degrees">↶ Left</button><button id="right" aria-label="Rotate right 45 degrees">Right ↷</button></div>
+<div id="pins"></div>
+<div id="tools" hidden><button id="home">Reset view</button><button id="top">Overhead</button><button id="cab">Driver’s seat</button></div>
+<p id="hint" role="status">Loading 3D view…</p></div>
+<div id="layers" hidden><button id="setting">Warehouse</button><button id="dock">Loading dock</button><button id="swing">Rear swing</button><button id="blind">Sightline</button><button id="lorry" hidden>Move truck</button><button id="move">Move cartons</button><button id="lab">Path lab</button><button id="vr">Headset</button></div>
+<div id="labPanel" hidden>
+<label>Experiment <select id="experiment"><option value="corner">Warehouse corner</option><option value="curve" selected>Turning path</option><option value="stop">Stopping distance</option><option value="height">Overhead clearance</option></select></label>
+<label><span id="quantity"></span> <output id="measure" for="parameter"></output>
+<input type="range" id="parameter"></label><button id="play">Run illustration</button>
+<label id="timeline">Position along path <input type="range" id="progress" min="0" max="100" value="0"></label>
+<div id="cornerControls" hidden><button id="perspective">View from seat</button> <button id="shift">Shift stack</button> <button id="trace">Reveal sweep</button></div>
+<p id="evidence" role="status"></p>
+<p id="result" role="status"></p><p>Invented values for comparison only. Never use these results to plan a movement or set a clearance.</p></div>
+<p id="xrStatus" role="status" hidden></p>
+<div id="turn" hidden><label for="angle">Move the rear body</label><input id="angle" type="range" min="-36" max="36" value="0" step="1"><output id="degrees" for="angle">0°</output></div>
+<p id="spatial" hidden></p>
+</div>
+<section id="panel" aria-label="Learning activity"></section>
+</div>
+<div id="authorTools"><button id="edit">Edit a lesson</button> <span id="dirty">Changes stay on this device.</span></div>
+<section id="editor" hidden aria-label="Lesson editor">
+<h2>Lesson workshop</h2>
+<p>Choose a part on the model or use the list. Preview your changes in all three modes. Save a draft before leaving. Imported files replace the current draft.</p>
+<div class="fields" id="fields"></div>
+<div class="row"><button id="apply" class="primary">Preview changes</button><button id="save">Save JSON</button><button id="standalone">Export lesson</button><label>Import JSON <input type="file" id="import" accept=".json"></label></div>
+<p id="editStatus" role="status"></p></section>
+<footer><details><summary>How to use the model</summary>
+<p>Choose Explore. Select a number on the forklift or a part name beside it. Drag or use Left and Right to rotate. Pinch or scroll to zoom, and use Reset view to see all eight markers. Close the label with × or Escape.</p>
+<p>Inspect steps through the eight locations. Reveal the notes at each stop. Decide offers three practice scenarios with feedback. Restarting the activity clears your score.</p>
+<p>Path lab compares sample movements. Select an experiment, adjust a value and run the illustration. Choose Headset on a compatible browser to explore a tabletop model. Use select to change the part and squeeze to rotate. Exit with the headset’s system control.</p><p>The forklift geometry is built into this page. When WebGL is unavailable, a software renderer draws the same 3D geometry. Choose Warehouse to see the forklift in an aisle and compare the view from the seat with the overhead view.</p></details>
+<strong>Demonstration only.</strong> These examples need technical review. Use the applicable operator manual and site procedures for real work. The model and overlays are illustrative. <a href="https://www.worksafe.qld.gov.au/__data/assets/pdf_file/0015/17142/forklift-safety-workers.pdf#page=2" target="_blank" rel="noopener noreferrer">Queensland forklift guidance (PDF)</a> · <a href="https://www.worksafe.qld.gov.au/news-and-events/alerts/incident-alerts/2026/worker-sustains-crush-injuries-from-falling-pipe" target="_blank" rel="noopener noreferrer">Traffic management</a></footer>
+</main></body></html>

@@ -1,0 +1,20 @@
+{
+  "id": "43-reopen",
+  "worker": "Sol · Blender",
+  "title": "Reopen and render the native file",
+  "evidence": "Checked width, folded length, cab height and arm spacing in a fresh Blender process. Tested each joint and rendered the folded pose.",
+  "stage": "Verification",
+  "scope": "Machine",
+  "status": "Passed",
+  "date": "2026-12-12",
+  "start": "2026-12-12T17:09:36.397000+10:00",
+  "end": "2026-12-12T17:09:57.989000+10:00",
+  "compute": 21.592,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 21.592,
+  "logged": "2026-12-12T17:12:44+10:00"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "76-opening",
+  "worker": "Sol Blender",
+  "title": "Measure the teeth-down position",
+  "evidence": "Two sweeps of 424 samples checked the revised model. In Reach the cutting flank at −69° was 0.1134° from vertical. All four browser presets passed at 1° intervals through +36°. The folded pose needed floor clearance assistance. These are model measurements.",
+  "stage": "Verification",
+  "scope": "Machine",
+  "status": "Passed",
+  "date": "2026-12-13",
+  "start": null,
+  "end": null,
+  "compute": 18.086,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "logged": "2026-12-13T21:26:04+10:00"
+}

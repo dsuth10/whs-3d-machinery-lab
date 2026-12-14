@@ -1,0 +1,19 @@
+{
+  "id": "14-ui",
+  "worker": "Codex",
+  "title": "Dashboard browser checks",
+  "evidence": "Playwright exercised the work log, combined filters and Wayfinder details at 390 px and 1,440 px viewport widths in Edge. Physical phone checks remain outstanding.",
+  "stage": "Verification",
+  "scope": "System",
+  "status": "Passed",
+  "date": "2026-12-12",
+  "start": null,
+  "end": null,
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "logged": "2026-12-12T15:24:28+10:00"
+}

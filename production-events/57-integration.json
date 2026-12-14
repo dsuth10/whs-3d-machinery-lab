@@ -1,0 +1,20 @@
+{
+  "id": "57-integration",
+  "worker": "Codex",
+  "title": "Integrate wider joint travel",
+  "evidence": "Added a floor adjustment, pose sequence and moving edge ring. Browser checks covered joint endpoints, presets, labels and yard views at two widths. Technical and physical acceptance remain open.",
+  "stage": "Verification",
+  "scope": "Machine",
+  "status": "Passed",
+  "date": "2026-12-12",
+  "start": "2026-12-12T22:15:46+10:00",
+  "end": "2026-12-12T22:17:44+10:00",
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 118.0,
+  "logged": "2026-12-12T22:18:00+10:00"
+}

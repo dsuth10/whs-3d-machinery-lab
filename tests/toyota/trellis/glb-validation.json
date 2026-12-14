@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "file": "generated.glb",
+  "bytes": 3795504,
+  "sha256": "999426a4f39bbfc6c15b68a4696283a61406581f62a25d6f31ad535669e3c1eb",
+  "vertices_in_export": 82764,
+  "triangles": 64276,
+  "mesh_count": 1,
+  "primitive_count": 1,
+  "nodes": [
+    null
+  ],
+  "bounds_min": [
+    -0.18395423889160156,
+    -0.3042306900024414,
+    -0.49857568740844727
+  ],
+  "bounds_max": [
+    0.1839609146118164,
+    0.3110828399658203,
+    0.49223899841308594
+  ],
+  "unscaled_extents": [
+    0.36791515350341797,
+    0.6153135299682617,
+    0.9908146858215332
+  ],
+  "uv_primitive_count": 1,
+  "pbr_textured_primitive_count": 1,
+  "embedded_pngs": [
+    {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 902799
+    },
+    {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 459289
+    }
+  ]
+}

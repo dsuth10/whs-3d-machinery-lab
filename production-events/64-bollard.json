@@ -1,0 +1,19 @@
+{
+  "id": "64-bollard",
+  "worker": "Sol Blender",
+  "title": "Build the striped bollard",
+  "evidence": "The protective bollard measures 300 × 300 × 1,090 mm. Reimport confirmed 14 meshes and 3,444 triangles.",
+  "stage": "Modelling",
+  "scope": "Machine",
+  "status": "Passed",
+  "date": "2026-12-13",
+  "start": null,
+  "end": null,
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": 3444.0,
+  "bytes": 112932.0,
+  "logged": "2026-12-13T20:41:16+10:00"
+}

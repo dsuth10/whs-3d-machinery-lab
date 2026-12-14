@@ -1,0 +1,20 @@
+{
+  "id": "27-kubota",
+  "worker": "Sol · ComfyUI",
+  "title": "Single photograph reconstruction",
+  "evidence": "One textured mesh from the Kubota photograph. Opaque glass and distorted attachment detail remain visible. Dimensions unverified.",
+  "stage": "Modelling",
+  "scope": "Machine",
+  "status": "Recorded",
+  "date": "2026-12-12",
+  "start": "2026-12-12T16:04:33.510000+10:00",
+  "end": "2026-12-12T16:05:46.192000+10:00",
+  "compute": 71.054,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": 65666.0,
+  "bytes": 5007076.0,
+  "elapsed": 72.682,
+  "logged": "2026-12-12T16:07:30+10:00"
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forklift production record · Douglas Sutherland</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="dashboard.js"></script>
+</head>
+<body>
+<header><strong>Douglas Sutherland</strong><a href="../" id="project-link">Explore the 3D models ↗</a></header>
+<main>
+<section class="hero">
+<div><small>Production record</small>
+<h1>Building virtual machinery</h1>
+<p>Follow the work from a reference image to an interactive inspection. Compare the modelling trials, the decisions behind them and the time spent checking the results.</p>
+<div id="stamp" role="status">Loading the latest snapshot…</div></div>
+<figure><img src="forklift.png" alt="Three-quarter view of the orange Blender forklift with twin forks, mast and overhead guard"><figcaption>Blender reference · calibration only</figcaption></figure>
+</section>
+<nav aria-label="Report sections">
+<a href="#trials">Trials</a><a href="#activity">Log</a><a href="#measurements">Metrics</a><a href="#decisions">Decisions</a><a href="#team">Herdr</a>
+</nav>
+<section id="progress"><h2>What you can try</h2>
+<div class="team"><article><h3>Two forklift lessons</h3><p>Choose a numbered part on the <a href="https://douglassutherland.com/whs/lesson.html">generic forklift</a> or <a href="https://douglassutherland.com/whs/lesson.html?machine=toyota">8FG25 study</a>. A label follows the highlighted part. Both models are embedded in the lesson. You can drag or use the rotation buttons, even with software rendering.</p></article>
+<article><h3>Four excavator joints</h3><p>Choose Side and Play movement in the <a href="https://douglassutherland.com/whs/digger.html">KX080-4 lesson</a>. The revised rig was checked in 221 Blender poses. We also checked 16 combinations of slider endpoints in the browser. <a href="https://douglassutherland.com/whs/excavator.html">See the motion evidence</a>.</p></article></div>
+<p>For a design walkthrough, <a href="https://douglassutherland.com/whs/delivery.html">edit a forklift lesson</a>, preview a change and save a portable copy. The forklift packages passed simulated course reporting tests. The headset controls were checked with simulated events. Real hardware and course acceptance remain open.</p>
+<p>These are independent prototypes. Review against the exact machine and site procedures is outstanding. The activity history below is a published snapshot. Follow-up verification appears in the next snapshot.</p></section>
+<section id="trials">
+<small>Local calibration · RTX 3080</small>
+<h2>From one image to a mesh</h2>
+<p>We gave TRELLIS.2 a single render of a known object. The first run generated geometry. The second reused that geometry to add textures. The third regenerated all three sampling stages with new seeds.</p>
+<div class="team comparison">
+<figure><img src="shape.png" alt="Untextured reconstruction showing the forks and mast"><figcaption>Shape pass · raw mesh</figcaption></figure>
+<figure><img src="texture.png" alt="Textured reconstruction with an orange body and dark wheels"><figcaption>Texture pass · simplified mesh</figcaption></figure>
+<figure><img src="reseed.png" alt="Repeat generation showing the front, forks and mast"><figcaption>Repeat · front view</figcaption></figure>
+<figure><img src="reseed-back.png" alt="Reverse view of the repeat showing the inferred rear body and steering wheel"><figcaption>Repeat · unseen side</figcaption></figure>
+</div>
+<p><strong>Review finding.</strong> Both forks and the overhead guard are recognisable. The first textured model has small holes in its wheel faces. Changing the random seeds improved the overall proportions, but the model had to infer the hidden side.</p>
+<p>After scaling each model to the reference length of 3,830 mm, the first textured version measured about 1,409 mm wide and the repeat about 1,329 mm. The reference is 1,330 mm wide. Matching overall width leaves individual clearances and parts to be checked.</p>
+<div class="scroll"><table><thead><tr><th>Trial</th><th>Processing</th><th>Triangles</th><th>GLB</th><th>Sampled GPU peak</th></tr></thead><tbody id="bench"></tbody></table></div>
+<p>These are individual ComfyUI execution times. The repeat used cached model loading and image preparation. The first three rows use the same generic forklift image. The remaining rows show separate machine studies with different inputs and preview counts. Each generated model is a single mesh. The original generic forklift has 64 named mesh objects.</p>
+</section>
+<section id="activity">
+<div class="heading"><h2>Work log</h2><a href="record.json" download>Download JSON ↓</a></div>
+<p>Latest entries first. Earlier work was reconstructed from project notes and worker reports. All times are Brisbane time.</p>
+<div class="filters">
+<label>Work type <select id="scope"><option value="">All work</option><option value="System">Reusable system</option><option value="Machine">Individual machine</option></select></label>
+<label>Stage <select id="stage"><option value="">All stages</option></select></label>
+<label>Operator <select id="worker"><option value="">All operators</option></select></label>
+</div>
+<div id="summary" aria-live="polite"></div>
+<div id="events"></div>
+</section>
+<section id="measurements">
+<h2>Measurements</h2>
+<p>System work covers tools and reusable design. Machine work covers the specific asset and lesson. Filters above apply to the table. A dash means no measurement was recorded.</p>
+<div class="scroll"><table><thead><tr><th>Stage</th><th>Entries</th><th>Processing</th><th>Human work</th><th>AUD</th><th>USD</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<p>Only recorded values contribute to these partial totals. Processing times can overlap. Elapsed time includes waiting. Human time and subscription costs require separate evidence.</p>
+<h3>Modelling comparison</h3>
+<p>For the generic forklift, Blender supplied a known reference. TRELLIS.2 reconstructed it from a single render. A Blender refinement preserved the generated body and replaced selected parts. The hybrid retained seven mesh groups and grew from 3.01 MB to 8.01 MB. The <a href="https://douglassutherland.com/whs/toyota.html">8FG25 comparison</a> shows how a plausible reconstruction differed in width. The <a href="https://douglassutherland.com/whs/excavator.html">excavator study</a> shows the correction needed to isolate a real machine.</p>
+</section>
+<section id="decisions"><h2>Wayfinder decisions</h2>
+<p>Wayfinder is the planning skill used to turn open questions into decisions with the project owner. Select a decision to read its rationale.</p>
+<div id="choices"></div></section>
+<section id="team"><h2>How Herdr coordinates the work</h2>
+<p>Herdr groups active conversations in two tabs. The coordinator assigns one operator to each application, passes files between them and checks the returned evidence. GPU jobs run in sequence. The coordinator checks the handover, tests the browser experience and publishes reviewed site files through GitHub Actions. Live checks follow the Hostinger update.</p>
+<div class="team">
+<article><small>Coordination</small><h3>Codex</h3>Records Wayfinder decisions, scopes assignments, reviews outputs and checks releases. The writing-for-agents skill maintains working instructions. Playwright checks the browser experience.</article>
+<article><small>Modelling</small><h3>Sol · Blender</h3>Queries the local Blender scene through an MCP bridge. Isolated processes build, render, export and reimport GLBs. The editable excavator also uses native Blender constraints to keep the cylinders attached.</article>
+<article><small>Generation</small><h3>Sol · ComfyUI</h3>Runs local models through ComfyUI’s API. Tracks each queued job, input, settings, processing time and output. The local RTX 3080 has 10 GB of graphics memory.</article>
+<article><small>Software and research</small><h3>Luna</h3>Checks sources and prepares software changes in the production tab. Luna built the first construction yard scene and observation prompt. The coordinator integrated the scene and tested its controls.</article>
+</div></section>
+</main><footer>Douglas Sutherland · WHS production record</footer>
+</body></html>

@@ -1,0 +1,572 @@
+{
+  "schema_version": 1,
+  "study": "Model-derived teaching demonstration. No OEM joint or hydraulic limits.",
+  "time_aest": {
+    "started": "2026-12-12T22:15:41.008+10:00",
+    "checks_finished": "2026-12-12T22:15:45.153+10:00",
+    "export_verified": "2026-12-12T22:15:45.930+10:00"
+  },
+  "file": "excavator-motion.glb",
+  "basis": "glTF Y-up metres, folded rest pose, joint-local additive degrees",
+  "axes": {
+    "upper": [
+      0,
+      1,
+      0
+    ],
+    "boom": [
+      0,
+      0,
+      1
+    ],
+    "arm": [
+      0,
+      0,
+      1
+    ],
+    "bucket": [
+      0,
+      0,
+      1
+    ]
+  },
+  "model_sampled_offsets_deg": {
+    "upper": [
+      0,
+      360
+    ],
+    "boom": [
+      -65,
+      7
+    ],
+    "arm": [
+      -125,
+      0
+    ],
+    "bucket": [
+      -105,
+      8
+    ]
+  },
+  "offset_envelope_is_not_independent": true,
+  "key_poses": {
+    "folded": {
+      "offsets_deg": {
+        "upper": 0,
+        "boom": 0,
+        "arm": 0,
+        "bucket": 0
+      },
+      "ground_clearance_mm": 276.4,
+      "lowest_moving_part": "arm_weldment",
+      "major_surface_contacts": [],
+      "cylinders": {
+        "boom": {
+          "span_mm": 1567.93,
+          "base_pin_gap_mm": 0.0003,
+          "rod_pin_gap_mm": 0.0001,
+          "shaft_insertion_mm": 305.75,
+          "exposed_shaft_mm": 415.5
+        },
+        "arm": {
+          "span_mm": 2033.56,
+          "base_pin_gap_mm": 0.0004,
+          "rod_pin_gap_mm": 0.0001,
+          "shaft_insertion_mm": 781.11,
+          "exposed_shaft_mm": 538.89
+        },
+        "bucket": {
+          "span_mm": 1535.32,
+          "base_pin_gap_mm": 0.0001,
+          "rod_pin_gap_mm": 0.0,
+          "shaft_insertion_mm": 299.39,
+          "exposed_shaft_mm": 406.86
+        }
+      }
+    },
+    "lowered_fold": {
+      "offsets_deg": {
+        "upper": 0,
+        "boom": 7,
+        "arm": 0,
+        "bucket": 0
+      },
+      "ground_clearance_mm": 43.68,
+      "lowest_moving_part": "bucket_cylinder_clevis",
+      "major_surface_contacts": [],
+      "cylinders": {
+        "boom": {
+          "span_mm": 1544.85,
+          "base_pin_gap_mm": 0.0002,
+          "rod_pin_gap_mm": 0.0001,
+          "shaft_insertion_mm": 328.83,
+          "exposed_shaft_mm": 392.42
+        },
+        "arm": {
+          "span_mm": 2033.56,
+          "base_pin_gap_mm": 0.0004,
+          "rod_pin_gap_mm": 0.0005,
+          "shaft_insertion_mm": 781.11,
+          "exposed_shaft_mm": 538.89
+        },
+        "bucket": {
+          "span_mm": 1535.32,
+          "base_pin_gap_mm": 0.0001,
+          "rod_pin_gap_mm": 0.0002,
+          "shaft_insertion_mm": 299.39,
+          "exposed_shaft_mm": 406.86
+        }
+      }
+    },
+    "lift_clear": {
+      "offsets_deg": {
+        "upper": 0,
+        "boom": -28,
+        "arm": 0,
+        "bucket": 0
+      },
+      "ground_clearance_mm": 681.0,
+      "lowest_moving_part": "upper_turntable_deck",
+      "major_surface_contacts": [],
+      "cylinders": {
+        "boom": {
+          "span_mm": 1641.8,
+          "base_pin_gap_mm": 0.0003,
+          "rod_pin_gap_mm": 0.0002,
+          "shaft_insertion_mm": 231.88,
+          "exposed_shaft_mm": 489.37
+        },
+        "arm": {
+          "span_mm": 2033.56,
+          "base_pin_gap_mm": 0.0003,
+          "rod_pin_gap_mm": 0.0001,
+          "shaft_insertion_mm": 781.11,
+          "exposed_shaft_mm": 538.89
+        },
+        "bucket": {
+          "span_mm": 1535.32,
+          "base_pin_gap_mm": 0.0,
+          "rod_pin_gap_mm": 0.0,
+          "shaft_insertion_mm": 299.39,
+          "exposed_shaft_mm": 406.86
+        }
+      }
+    },
+    "half_open": {
+      "offsets_deg": {
+        "upper": 0,
+        "boom": -28,
+        "arm": -60,
+        "bucket": 0
+      },
+      "ground_clearance_mm": 370.55,
+      "lowest_moving_part": "bucket_curved_shell",
+      "major_surface_contacts": [],
+      "cylinders": {
+        "boom": {
+          "span_mm": 1641.8,
+          "base_pin_gap_mm": 0.0003,
+          "rod_pin_gap_mm": 0.0002,
+          "shaft_insertion_mm": 231.88,
+          "exposed_shaft_mm": 489.37
+        },
+        "arm": {
+          "span_mm": 2294.27,
+          "base_pin_gap_mm": 0.0003,
+          "rod_pin_gap_mm": 0.0005,
+          "shaft_insertion_mm": 520.4,
+          "exposed_shaft_mm": 799.6
+        },
+        "bucket": {
+          "span_mm": 1535.32,
+          "base_pin_gap_mm": 0.0002,
+          "rod_pin_gap_mm": 0.0,
+          "shaft_insertion_mm": 299.39,
+          "exposed_shaft_mm": 406.86
+        }
+      }
+    },
+    "open_clear": {
+      "offsets_deg": {
+        "upper": 0,
+        "boom": -30,
+        "arm": -103,
+        "bucket": 0
+      },
+      "ground_clearance_mm": 681.0,
+      "lowest_moving_part": "upper_turntable_deck",
+      "major_surface_contacts": [],
+      "cylinders": {
+        "boom": {
+          "span_mm": 1645.72,
+          "base_pin_gap_mm": 0.0003,
+          "rod_pin_gap_mm": 0.0002,
+          "shaft_insertion_mm": 227.96,
+          "exposed_shaft_mm": 493.29
+        },
+        "arm": {
+          "span_mm": 2569.22,
+          "base_pin_gap_mm": 0.0004,
+          "rod_pin_gap_mm": 0.0001,
+          "shaft_insertion_mm": 245.45,
+          "exposed_shaft_mm": 1074.55
+        },
+        "bucket": {
+          "span_mm": 1535.32,
+          "base_pin_gap_mm": 0.0005,
+          "rod_pin_gap_mm": 0.0001,
+          "shaft_insertion_mm": 299.39,
+          "exposed_shaft_mm": 406.86
+        }
+      }
+    },
+    "low_reach": {
+      "offsets_deg": {
+        "upper": 0,
+        "boom": -10,
+        "arm": -125,
+        "bucket": -25
+      },
+      "ground_clearance_mm": 93.87,
+      "lowest_moving_part": "bucket_cheek_left",
+      "major_surface_contacts": [],
+      "cylinders": {
+        "boom": {
+          "span_mm": 1598.05,
+          "base_pin_gap_mm": 0.0003,
+          "rod_pin_gap_mm": 0.0003,
+          "shaft_insertion_mm": 275.63,
+          "exposed_shaft_mm": 445.62
+        },
+        "arm": {
+          "span_mm": 2681.41,
+          "base_pin_gap_mm": 0.0004,
+          "rod_pin_gap_mm": 0.0001,
+          "shaft_insertion_mm": 133.26,
+          "exposed_shaft_mm": 1186.74
+        },
+        "bucket": {
+          "span_mm": 1514.09,
+          "base_pin_gap_mm": 0.0005,
+          "rod_pin_gap_mm": 0.0,
+          "shaft_insertion_mm": 320.62,
+          "exposed_shaft_mm": 385.63
+        }
+      }
+    },
+    "raised": {
+      "offsets_deg": {
+        "upper": 0,
+        "boom": -55,
+        "arm": -110,
+        "bucket": 0
+      },
+      "ground_clearance_mm": 681.0,
+      "lowest_moving_part": "upper_turntable_deck",
+      "major_surface_contacts": [],
+      "cylinders": {
+        "boom": {
+          "span_mm": 1676.8,
+          "base_pin_gap_mm": 0.0003,
+          "rod_pin_gap_mm": 0.0003,
+          "shaft_insertion_mm": 196.88,
+          "exposed_shaft_mm": 524.37
+        },
+        "arm": {
+          "span_mm": 2608.3,
+          "base_pin_gap_mm": 0.0004,
+          "rod_pin_gap_mm": 0.0001,
+          "shaft_insertion_mm": 206.37,
+          "exposed_shaft_mm": 1113.63
+        },
+        "bucket": {
+          "span_mm": 1535.32,
+          "base_pin_gap_mm": 0.0005,
+          "rod_pin_gap_mm": 0.0,
+          "shaft_insertion_mm": 299.39,
+          "exposed_shaft_mm": 406.86
+        }
+      }
+    },
+    "high": {
+      "offsets_deg": {
+        "upper": 0,
+        "boom": -65,
+        "arm": -110,
+        "bucket": 0
+      },
+      "ground_clearance_mm": 681.0,
+      "lowest_moving_part": "upper_turntable_deck",
+      "major_surface_contacts": [],
+      "cylinders": {
+        "boom": {
+          "span_mm": 1679.43,
+          "base_pin_gap_mm": 0.0002,
+          "rod_pin_gap_mm": 0.0002,
+          "shaft_insertion_mm": 194.25,
+          "exposed_shaft_mm": 527.0
+        },
+        "arm": {
+          "span_mm": 2608.3,
+          "base_pin_gap_mm": 0.0003,
+          "rod_pin_gap_mm": 0.0001,
+          "shaft_insertion_mm": 206.37,
+          "exposed_shaft_mm": 1113.63
+        },
+        "bucket": {
+          "span_mm": 1535.32,
+          "base_pin_gap_mm": 0.0002,
+          "rod_pin_gap_mm": 0.0,
+          "shaft_insertion_mm": 299.39,
+          "exposed_shaft_mm": 406.86
+        }
+      }
+    },
+    "bucket_neutral": {
+      "offsets_deg": {
+        "upper": 0,
+        "boom": -45,
+        "arm": -105,
+        "bucket": 0
+      },
+      "ground_clearance_mm": 681.0,
+      "lowest_moving_part": "upper_turntable_deck",
+      "major_surface_contacts": [],
+      "cylinders": {
+        "boom": {
+          "span_mm": 1668.47,
+          "base_pin_gap_mm": 0.0002,
+          "rod_pin_gap_mm": 0.0002,
+          "shaft_insertion_mm": 205.21,
+          "exposed_shaft_mm": 516.04
+        },
+        "arm": {
+          "span_mm": 2580.66,
+          "base_pin_gap_mm": 0.0003,
+          "rod_pin_gap_mm": 0.0001,
+          "shaft_insertion_mm": 234.0,
+          "exposed_shaft_mm": 1086.0
+        },
+        "bucket": {
+          "span_mm": 1535.32,
+          "base_pin_gap_mm": 0.0005,
+          "rod_pin_gap_mm": 0.0,
+          "shaft_insertion_mm": 299.39,
+          "exposed_shaft_mm": 406.86
+        }
+      }
+    },
+    "bucket_curl": {
+      "offsets_deg": {
+        "upper": 0,
+        "boom": -45,
+        "arm": -105,
+        "bucket": -105
+      },
+      "ground_clearance_mm": 681.0,
+      "lowest_moving_part": "upper_turntable_deck",
+      "major_surface_contacts": [],
+      "cylinders": {
+        "boom": {
+          "span_mm": 1668.47,
+          "base_pin_gap_mm": 0.0002,
+          "rod_pin_gap_mm": 0.0002,
+          "shaft_insertion_mm": 205.21,
+          "exposed_shaft_mm": 516.04
+        },
+        "arm": {
+          "span_mm": 2580.66,
+          "base_pin_gap_mm": 0.0003,
+          "rod_pin_gap_mm": 0.0001,
+          "shaft_insertion_mm": 234.0,
+          "exposed_shaft_mm": 1086.0
+        },
+        "bucket": {
+          "span_mm": 1769.73,
+          "base_pin_gap_mm": 0.0002,
+          "rod_pin_gap_mm": 0.0,
+          "shaft_insertion_mm": 64.98,
+          "exposed_shaft_mm": 641.27
+        }
+      }
+    },
+    "bucket_release": {
+      "offsets_deg": {
+        "upper": 0,
+        "boom": -45,
+        "arm": -105,
+        "bucket": 8
+      },
+      "ground_clearance_mm": 681.0,
+      "lowest_moving_part": "upper_turntable_deck",
+      "major_surface_contacts": [],
+      "cylinders": {
+        "boom": {
+          "span_mm": 1668.47,
+          "base_pin_gap_mm": 0.0002,
+          "rod_pin_gap_mm": 0.0002,
+          "shaft_insertion_mm": 205.21,
+          "exposed_shaft_mm": 516.04
+        },
+        "arm": {
+          "span_mm": 2580.66,
+          "base_pin_gap_mm": 0.0003,
+          "rod_pin_gap_mm": 0.0001,
+          "shaft_insertion_mm": 234.0,
+          "exposed_shaft_mm": 1086.0
+        },
+        "bucket": {
+          "span_mm": 1553.83,
+          "base_pin_gap_mm": 0.0002,
+          "rod_pin_gap_mm": 0.0,
+          "shaft_insertion_mm": 280.88,
+          "exposed_shaft_mm": 425.37
+        }
+      }
+    }
+  },
+  "interpolation_paths": {
+    "open_for_reach": {
+      "keys": [
+        "lowered_fold",
+        "folded",
+        "lift_clear",
+        "half_open",
+        "open_clear",
+        "low_reach"
+      ],
+      "samples": 58,
+      "minimum_ground_mm": 43.68
+    },
+    "raise_from_reach": {
+      "keys": [
+        "low_reach",
+        "open_clear",
+        "raised",
+        "high"
+      ],
+      "samples": 23,
+      "minimum_ground_mm": 93.87
+    },
+    "bucket_demo": {
+      "keys": [
+        "raised",
+        "bucket_neutral",
+        "bucket_release",
+        "bucket_neutral",
+        "bucket_curl"
+      ],
+      "samples": 43,
+      "minimum_ground_mm": 681.0
+    }
+  },
+  "full_slew_checks": {
+    "folded": {
+      "range_deg": [
+        0,
+        360
+      ],
+      "step_deg": 10,
+      "samples": 37,
+      "minimum_ground_mm": 276.4
+    },
+    "low_reach": {
+      "range_deg": [
+        0,
+        360
+      ],
+      "step_deg": 10,
+      "samples": 37,
+      "minimum_ground_mm": 93.87
+    },
+    "high": {
+      "range_deg": [
+        0,
+        360
+      ],
+      "step_deg": 10,
+      "samples": 37,
+      "minimum_ground_mm": 681.0
+    }
+  },
+  "distinct_tested_poses": 221,
+  "actuators": {
+    "boom": {
+      "base_pin": "boom_cylinder_base_pin",
+      "rod_pin": "boom_cylinder_rod_pin",
+      "barrel_frame": "boom_cylinder_barrel_frame",
+      "rod_frame": "boom_cylinder_rod_frame",
+      "frame_shaft_axis_gltf": [
+        0,
+        1,
+        0
+      ],
+      "gland_from_base_mm": 1152.43,
+      "rod_length_mm": 721.25,
+      "rest_pin_span_mm": 1567.93,
+      "observed_pin_span_mm": [
+        1544.85,
+        1679.43
+      ],
+      "model_usable_pin_span_mm": [
+        1187.43,
+        1838.68
+      ],
+      "minimum_observed_overlap_mm": 194.25
+    },
+    "arm": {
+      "base_pin": "arm_cylinder_base_pin",
+      "rod_pin": "arm_cylinder_rod_pin",
+      "barrel_frame": "arm_cylinder_barrel_frame",
+      "rod_frame": "arm_cylinder_rod_frame",
+      "frame_shaft_axis_gltf": [
+        0,
+        1,
+        0
+      ],
+      "gland_from_base_mm": 1494.67,
+      "rod_length_mm": 1320.0,
+      "rest_pin_span_mm": 2033.56,
+      "observed_pin_span_mm": [
+        2033.56,
+        2681.41
+      ],
+      "model_usable_pin_span_mm": [
+        1529.67,
+        2779.67
+      ],
+      "minimum_observed_overlap_mm": 133.26
+    },
+    "bucket": {
+      "base_pin": "bucket_cylinder_base_pin",
+      "rod_pin": "bucket_cylinder_rod_pin",
+      "barrel_frame": "bucket_cylinder_barrel_frame",
+      "rod_frame": "bucket_cylinder_rod_frame",
+      "frame_shaft_axis_gltf": [
+        0,
+        1,
+        0
+      ],
+      "gland_from_base_mm": 1128.46,
+      "rod_length_mm": 706.25,
+      "rest_pin_span_mm": 1535.32,
+      "observed_pin_span_mm": [
+        1513.54,
+        1769.73
+      ],
+      "model_usable_pin_span_mm": [
+        1163.46,
+        1799.71
+      ],
+      "minimum_observed_overlap_mm": 64.98
+    }
+  },
+  "original_arm_rod_mm": 935.44,
+  "maximum_pin_gap_mm": 0.0007,
+  "minimum_ground_mm": 43.68,
+  "glb_nodes": 168,
+  "files": {
+    "Kubota-KX080-4-motion.blend": 495943,
+    "excavator-motion.glb": 1756312
+  }
+}

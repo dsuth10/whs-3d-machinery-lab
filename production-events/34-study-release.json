@@ -1,0 +1,20 @@
+{
+  "id": "34-study-release",
+  "worker": "Codex",
+  "title": "Verify both published lessons",
+  "evidence": "Release 1957136 passed Actions. Edge exercised the live scenarios and camera controls on both machines at 390 and 1280 px. Includes a simulated touch selection.",
+  "stage": "Deployment",
+  "scope": "System",
+  "status": "Passed",
+  "date": "2026-12-12",
+  "start": "2026-12-12T16:14:35+10:00",
+  "end": "2026-12-12T16:19:24+10:00",
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 289.0,
+  "logged": "2026-12-12T16:20:33+10:00"
+}

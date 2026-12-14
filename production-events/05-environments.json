@@ -1,0 +1,19 @@
+{
+  "id": "05-environments",
+  "worker": "Luna",
+  "title": "Studio and warehouse research",
+  "evidence": "Compared modular GLBs, procedural geometry, licensed props and panoramas. Worker session lasted 104 seconds including research and writing.",
+  "stage": "Research",
+  "scope": "System",
+  "status": "Reconstructed",
+  "date": "2026-12-12",
+  "start": null,
+  "end": null,
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "logged": "2026-12-12T15:21:21+10:00"
+}

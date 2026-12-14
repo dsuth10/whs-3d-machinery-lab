@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cat 950 wheel loader · From specifications to Blender</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101315;color:#f7f5ef;font:17px/1.55 system-ui,sans-serif}
+main,nav{width:min(90%,1340px);margin:auto}
+nav,.toolbar,header{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+nav{padding:1.4rem 0;border-bottom:1px solid #414448;font-size:.92rem}
+a{color:inherit;text-underline-offset:.25em}
+a:hover,small,strong{color:#ffd24c}
+header{padding:clamp(2rem,5vw,5rem) 0 1.6rem;align-items:end}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2.5rem,6vw,6rem);letter-spacing:-.065em;line-height:1.1}
+small{display:block;letter-spacing:.14em;font-size:.76rem;text-transform:uppercase;font-weight:700;margin-bottom:.7rem}
+#stage{position:relative;aspect-ratio:16/9;max-height:72vh;margin:auto;background:radial-gradient(#49535b,#171c22);width:100%;overflow:hidden}
+img,canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.toolbar{background:#1b2125;padding:1rem}
+button{background:#ffd24c;border:0;font:inherit;font-weight:650;padding:.55rem 1rem;cursor:pointer;color:#101315;border-radius:4px}
+button:hover{background:#fff}
+#status,header p,p,footer{color:#c7cbce}
+#status{font-size:.9rem}
+.measure{padding:1.2rem 1rem;border-left:4px solid #ffd24c;background:#191d20}.measure small{margin-bottom:.2rem}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;padding:3rem 0}
+article{border-top:1px solid #65696c;padding-top:1rem}
+h2{font-size:clamp(1.65rem,3vw,3rem);letter-spacing:-.045em;margin-bottom:.5rem}
+article a{display:inline-block;margin-top:1.2rem;font-size:.95rem}
+section{background:#21272b;padding:clamp(1.25rem,4vw,3rem)}
+.bar{display:flex;height:.8rem;gap:4px;margin:1.5rem 0 .8rem}
+.bar i{background:#ffd24c;flex:53}.bar i+i{background:#f68755;flex:15}.bar i:last-child{background:#84c9e6;flex:30}
+.times{display:flex;gap:.8rem 2rem;flex-wrap:wrap;margin-bottom:1rem;font-weight:700}
+.times span:nth-child(2){color:#f68755}.times span:last-child{color:#84c9e6}
+footer{max-width:78ch;padding:3rem 0 5rem}
+@media(max-width:740px){.grid{grid-template-columns:1fr;gap:1.8rem}#stage{aspect-ratio:4/3}.toolbar{gap:.7rem}button{font-size:.92rem;padding:.5rem .7rem}}
+</style></head>
+<body><nav><a href="./">← Scroll presentation</a><a href="library.html">Model library</a></nav>
+<main><header><div><small>Blender study &nbsp; / &nbsp; First build</small><h1>Cat 950 wheel loader</h1></div><p>Standard Lift · Z-bar linkage</p></header>
+<div id="stage"><img src="cat-950.jpg" alt="First Blender model of the Cat 950 with the bucket resting on the ground"></div>
+<div class="toolbar"><button id="explore">Explore in 3D · 5.7 MB</button><div id="views" hidden>
+<button data-view="side">Side</button> <button data-view="front">Front</button> <button data-view="home">Reset view</button></div>
+<span id="status" role="status">Blender render · Select 3D to inspect the model.</span></div>
+<div class="measure"><small>Measured on the 3D export</small><p id="measured">8,238 mm long · 2,927 mm wide · 3,736 mm high</p></div>
+<div class="grid">
+<article><small>01 / Wheelbase</small><h2>3,350 mm</h2><p>Look at the side view. The centre joint sits halfway between the axles, 1,675 mm from each. This sets the proportions of the two frames.</p><a href="https://s7d2.scene7.com/is/content/Caterpillar/CM20251120-e0de0-28a64#page=4">See the dimension drawing · p. 4 ↗</a></article>
+<article><small>02 / Bucket</small><h2>3.1 m³</h2><p>Look across the front lip. This pin-on bucket has a continuous bolt-on cutting edge. Choosing teeth would add 175 mm to the overall length.</p><a href="https://s7d2.scene7.com/is/content/Caterpillar/CM20251120-e0de0-28a64#page=11">Compare the bucket options · p. 11 ↗</a></article>
+<article><small>03 / Overall length</small><h2>8,238 mm</h2><p>Measure from the rear counterweight to the cutting edge with the bucket level on the ground. Raising or curling the bucket changes that distance.</p><a href="https://s7d2.scene7.com/is/content/Caterpillar/CM20251120-e0de0-28a64#page=4">Find callout 12 · p. 4 ↗</a></article>
+</div>
+<section><small>Motion planning</small><h2>One hydraulic cycle in 9.8 seconds</h2>
+<p>These published times give us a reference for the next animation. The current model is a static study.</p>
+<div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="times"><strong>Raise from carry · 5.3 s</strong><span>Dump · 1.5 s</span><span>Lower empty · 3.0 s</span></div>
+<a href="https://s7d2.scene7.com/is/content/Caterpillar/CM20251120-e0de0-28a64#page=3">Check the hydraulic cycle · p. 3 ↗</a></section>
+<footer><small>Source and limits</small>
+<a href="https://www.cat.com/en_AU/products/new/equipment/wheel-loaders/medium-wheel-loaders/130307.html">Caterpillar 950</a> · Technical specifications AEXQ4424-00, build 14C, November 2025. The dimensions above are manufacturer targets. Smaller fittings, finishes and linkage details are visual estimates from photographs. This independent model is for presentation only. Joint travel and clearances still need technical review.</footer>
+</main><script type="module" src="cat-950.js"></script></body></html>

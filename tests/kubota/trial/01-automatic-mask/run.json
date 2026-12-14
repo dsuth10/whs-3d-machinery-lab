@@ -1,0 +1,27 @@
+﻿{
+    "phase":  "01-automatic-mask",
+    "started_aest":  "2026-12-12T16:02:59.8555627+10:00",
+    "status":  "success",
+    "prompt_id":  "266963ba-83e4-4036-a2d6-0cd0503041ef",
+    "endpoint":  "http://127.0.0.1:8189",
+    "input":  {
+                  "file":  "tests/kubota/profile.jpg",
+                  "name":  "whs-kubota-profile-9cb7a7f40de12cb2.jpg",
+                  "sha256":  "9cb7a7f40de12cb22daa39bc68e30113f6611ab4f8871a6f4d645224fb039548",
+                  "bytes":  223292
+              },
+    "submitted_aest":  "2026-12-12T16:03:00.0522368+10:00",
+    "history_status":  "success",
+    "cached_nodes":  [
+                         "2"
+                     ],
+    "execution_start_aest":  "2026-12-12T16:03:00.0610000+10:00",
+    "execution_end_aest":  "2026-12-12T16:03:01.4270000+10:00",
+    "execution_ms":  1366,
+    "sampled_peak_gpu_mib":  8185,
+    "outputs":  {
+                    "mask-preview.png":  61015,
+                    "model-input-preview.png":  268054
+                },
+    "finished_aest":  "2026-12-12T16:03:02.4178635+10:00"
+}

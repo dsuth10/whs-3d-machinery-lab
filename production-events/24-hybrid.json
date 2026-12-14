@@ -1,0 +1,20 @@
+{
+  "id": "24-hybrid",
+  "worker": "Sol · Blender",
+  "title": "Hybrid mesh refinement",
+  "evidence": "Aligned a copy of the reseed and replaced fork blades and beacon. Seven mesh groups survived reimport. Includes two renders, excludes script development.",
+  "stage": "Refinement",
+  "scope": "Machine",
+  "status": "Recorded",
+  "date": "2026-12-12",
+  "start": "2026-12-12T16:02:57.465000+10:00",
+  "end": "2026-12-12T16:03:02.311000+10:00",
+  "compute": 4.846,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": 66729.0,
+  "bytes": 8006880.0,
+  "elapsed": 4.846,
+  "logged": "2026-12-12T16:07:30+10:00"
+}

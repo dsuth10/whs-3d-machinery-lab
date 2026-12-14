@@ -1,0 +1,19 @@
+{
+  "id": "09-queue",
+  "worker": "Sol · ComfyUI",
+  "title": "Workspace access restored",
+  "evidence": "Paused before submission, verified both queues were empty, then resumed the same worker with permission to save evidence.",
+  "stage": "Verification",
+  "scope": "System",
+  "status": "Recorded",
+  "date": "2026-12-12",
+  "start": "2026-12-12T15:19:12+10:00",
+  "end": null,
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "logged": "2026-12-12T15:21:21+10:00"
+}

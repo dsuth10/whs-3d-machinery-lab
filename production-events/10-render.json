@@ -1,0 +1,20 @@
+{
+  "id": "10-render",
+  "worker": "Sol · Blender",
+  "title": "Forklift calibration object",
+  "evidence": "A CPU render created the 768 × 768 input. Geometry took 0.172 s, rendering 2.240 s and export 0.830 s. The reimport retained 64 named mesh objects. Timings exclude authoring and review.",
+  "stage": "Modelling",
+  "scope": "Machine",
+  "status": "Passed",
+  "date": "2026-12-12",
+  "start": "2026-12-12T15:20:27+10:00",
+  "end": "2026-12-12T15:20:31+10:00",
+  "compute": 3.242,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": 19620.0,
+  "bytes": 809604.0,
+  "elapsed": 4.0,
+  "logged": "2026-12-12T15:21:30+10:00"
+}

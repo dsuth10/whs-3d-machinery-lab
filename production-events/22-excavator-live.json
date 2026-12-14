@@ -1,0 +1,20 @@
+{
+  "id": "22-excavator-live",
+  "worker": "Codex",
+  "title": "Excavator case study published",
+  "evidence": "Release 698f739 verified in Edge at 390 and 1440 px. Two CC0 images and 18 proposed topics loaded.",
+  "stage": "Research",
+  "scope": "Machine",
+  "status": "Recorded",
+  "date": "2026-12-12",
+  "start": "2026-12-12T15:57:30+10:00",
+  "end": "2026-12-12T16:03:09+10:00",
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 339.0,
+  "logged": "2026-12-12T16:03:20+10:00"
+}

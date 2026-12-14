@@ -1,0 +1,492 @@
+﻿{
+    "extra_data":  {
+                       "extra_pnginfo":  {
+                                             "input_sha256":  "9cb7a7f40de12cb22daa39bc68e30113f6611ab4f8871a6f4d645224fb039548",
+                                             "trial":  "kubota-03-trellis-textured-223871ea"
+                                         }
+                   },
+    "prompt":  {
+                   "1":  {
+                             "class_type":  "LoadImage",
+                             "inputs":  {
+                                            "image":  "whs-kubota-profile-9cb7a7f40de12cb2.jpg"
+                                        }
+                         },
+                   "2":  {
+                             "class_type":  "LoadBackgroundRemovalModel",
+                             "inputs":  {
+                                            "bg_removal_name":  "birefnet.safetensors"
+                                        }
+                         },
+                   "3":  {
+                             "class_type":  "RemoveBackground",
+                             "inputs":  {
+                                            "bg_removal_model":  [
+                                                                     "2",
+                                                                     0
+                                                                 ],
+                                            "image":  [
+                                                          "1",
+                                                          0
+                                                      ]
+                                        }
+                         },
+                   "4":  {
+                             "class_type":  "ImageCropToMask",
+                             "inputs":  {
+                                            "images":  [
+                                                           "1",
+                                                           0
+                                                       ],
+                                            "masks":  [
+                                                          "32",
+                                                          0
+                                                      ],
+                                            "width":  512,
+                                            "height":  512,
+                                            "pad_factor":  1.05,
+                                            "grow_mask":  0,
+                                            "background":  "#000000"
+                                        }
+                         },
+                   "5":  {
+                             "class_type":  "CLIPVisionLoader",
+                             "inputs":  {
+                                            "clip_name":  "dino_v3_L_naf_fp32.safetensors"
+                                        }
+                         },
+                   "6":  {
+                             "class_type":  "Trellis2Conditioning",
+                             "inputs":  {
+                                            "clip_vision_model":  [
+                                                                      "5",
+                                                                      0
+                                                                  ],
+                                            "image":  [
+                                                          "4",
+                                                          0
+                                                      ]
+                                        }
+                         },
+                   "7":  {
+                             "class_type":  "UNETLoader",
+                             "inputs":  {
+                                            "unet_name":  "trellis_2_int8_convrot.safetensors",
+                                            "weight_dtype":  "default"
+                                        }
+                         },
+                   "8":  {
+                             "class_type":  "VAELoader",
+                             "inputs":  {
+                                            "vae_name":  "trellis_2_shape_vae_bf16.safetensors"
+                                        }
+                         },
+                   "9":  {
+                             "class_type":  "EmptyTrellis2LatentStructure",
+                             "inputs":  {
+                                            "batch_size":  1
+                                        }
+                         },
+                   "10":  {
+                              "class_type":  "CFGOverride",
+                              "inputs":  {
+                                             "model":  [
+                                                           "7",
+                                                           0
+                                                       ],
+                                             "cfg":  1,
+                                             "start_percent":  0.667,
+                                             "end_percent":  1
+                                         }
+                          },
+                   "11":  {
+                              "class_type":  "RescaleCFG",
+                              "inputs":  {
+                                             "model":  [
+                                                           "10",
+                                                           0
+                                                       ],
+                                             "multiplier":  0.7
+                                         }
+                          },
+                   "12":  {
+                              "class_type":  "ModelSamplingSD3",
+                              "inputs":  {
+                                             "model":  [
+                                                           "11",
+                                                           0
+                                                       ],
+                                             "shift":  5
+                                         }
+                          },
+                   "13":  {
+                              "class_type":  "KSampler",
+                              "inputs":  {
+                                             "model":  [
+                                                           "12",
+                                                           0
+                                                       ],
+                                             "seed":  80,
+                                             "steps":  12,
+                                             "cfg":  7.5,
+                                             "sampler_name":  "euler",
+                                             "scheduler":  "normal",
+                                             "positive":  [
+                                                              "6",
+                                                              0
+                                                          ],
+                                             "negative":  [
+                                                              "6",
+                                                              1
+                                                          ],
+                                             "latent_image":  [
+                                                                  "9",
+                                                                  0
+                                                              ],
+                                             "denoise":  1
+                                         }
+                          },
+                   "14":  {
+                              "class_type":  "VaeDecodeStructureTrellis2",
+                              "inputs":  {
+                                             "samples":  [
+                                                             "13",
+                                                             0
+                                                         ],
+                                             "vae":  [
+                                                         "8",
+                                                         0
+                                                     ],
+                                             "resolution":  "32"
+                                         }
+                          },
+                   "15":  {
+                              "class_type":  "Trellis2ShapeStage",
+                              "inputs":  {
+                                             "positive":  [
+                                                              "6",
+                                                              0
+                                                          ],
+                                             "negative":  [
+                                                              "6",
+                                                              1
+                                                          ],
+                                             "voxel":  [
+                                                           "14",
+                                                           0
+                                                       ]
+                                         }
+                          },
+                   "16":  {
+                              "class_type":  "CFGOverride",
+                              "inputs":  {
+                                             "model":  [
+                                                           "7",
+                                                           0
+                                                       ],
+                                             "cfg":  1,
+                                             "start_percent":  0.769,
+                                             "end_percent":  1
+                                         }
+                          },
+                   "17":  {
+                              "class_type":  "RescaleCFG",
+                              "inputs":  {
+                                             "model":  [
+                                                           "16",
+                                                           0
+                                                       ],
+                                             "multiplier":  0.5
+                                         }
+                          },
+                   "18":  {
+                              "class_type":  "KSampler",
+                              "inputs":  {
+                                             "model":  [
+                                                           "17",
+                                                           0
+                                                       ],
+                                             "seed":  804,
+                                             "steps":  20,
+                                             "cfg":  7.5,
+                                             "sampler_name":  "euler",
+                                             "scheduler":  "normal",
+                                             "positive":  [
+                                                              "15",
+                                                              0
+                                                          ],
+                                             "negative":  [
+                                                              "15",
+                                                              1
+                                                          ],
+                                             "latent_image":  [
+                                                                  "15",
+                                                                  2
+                                                              ],
+                                             "denoise":  1
+                                         }
+                          },
+                   "19":  {
+                              "class_type":  "VaeDecodeShapeTrellis",
+                              "inputs":  {
+                                             "samples":  [
+                                                             "18",
+                                                             0
+                                                         ],
+                                             "vae":  [
+                                                         "8",
+                                                         0
+                                                     ]
+                                         }
+                          },
+                   "20":  {
+                              "class_type":  "SaveGLB",
+                              "inputs":  {
+                                             "mesh":  [
+                                                          "28",
+                                                          0
+                                                      ],
+                                             "filename_prefix":  "whs-kubota/kubota-03-trellis-textured-223871ea-20"
+                                         }
+                          },
+                   "21":  {
+                              "class_type":  "VAELoader",
+                              "inputs":  {
+                                             "vae_name":  "trellis_2_texture_vae_bf16.safetensors"
+                                         }
+                          },
+                   "22":  {
+                              "class_type":  "Trellis2TextureStage",
+                              "inputs":  {
+                                             "positive":  [
+                                                              "15",
+                                                              0
+                                                          ],
+                                             "negative":  [
+                                                              "15",
+                                                              1
+                                                          ],
+                                             "shape_latent":  [
+                                                                  "18",
+                                                                  0
+                                                              ]
+                                         }
+                          },
+                   "23":  {
+                              "class_type":  "KSampler",
+                              "inputs":  {
+                                             "model":  [
+                                                           "7",
+                                                           0
+                                                       ],
+                                             "seed":  408,
+                                             "steps":  12,
+                                             "cfg":  1,
+                                             "sampler_name":  "euler",
+                                             "scheduler":  "normal",
+                                             "positive":  [
+                                                              "22",
+                                                              0
+                                                          ],
+                                             "negative":  [
+                                                              "22",
+                                                              1
+                                                          ],
+                                             "latent_image":  [
+                                                                  "22",
+                                                                  2
+                                                              ],
+                                             "denoise":  1
+                                         }
+                          },
+                   "24":  {
+                              "class_type":  "VaeDecodeTextureTrellis",
+                              "inputs":  {
+                                             "samples":  [
+                                                             "23",
+                                                             0
+                                                         ],
+                                             "vae":  [
+                                                         "21",
+                                                         0
+                                                     ],
+                                             "shape_subdivides":  [
+                                                                      "19",
+                                                                      1
+                                                                  ]
+                                         }
+                          },
+                   "25":  {
+                              "class_type":  "DecimateMesh",
+                              "inputs":  {
+                                             "mesh":  [
+                                                          "19",
+                                                          0
+                                                      ],
+                                             "target_face_count":  70000,
+                                             "placement_mode":  "midpoint"
+                                         }
+                          },
+                   "26":  {
+                              "class_type":  "UnwrapMesh",
+                              "inputs":  {
+                                             "mesh":  [
+                                                          "25",
+                                                          0
+                                                      ],
+                                             "segmenter":  "pec",
+                                             "resolution":  1024,
+                                             "padding":  2,
+                                             "weld_distance":  0
+                                         }
+                          },
+                   "27":  {
+                              "class_type":  "BakeTextureFromVoxel",
+                              "inputs":  {
+                                             "mesh":  [
+                                                          "26",
+                                                          0
+                                                      ],
+                                             "voxel_colors":  [
+                                                                  "24",
+                                                                  0
+                                                              ],
+                                             "texture_size":  1024
+                                         }
+                          },
+                   "28":  {
+                              "class_type":  "ApplyTextureToMesh",
+                              "inputs":  {
+                                             "mesh":  [
+                                                          "26",
+                                                          0
+                                                      ],
+                                             "base_color":  [
+                                                                "27",
+                                                                0
+                                                            ],
+                                             "metallic":  [
+                                                              "27",
+                                                              1
+                                                          ],
+                                             "roughness":  [
+                                                               "27",
+                                                               2
+                                                           ]
+                                         }
+                          },
+                   "29":  {
+                              "class_type":  "MaskToImage",
+                              "inputs":  {
+                                             "mask":  [
+                                                          "32",
+                                                          0
+                                                      ]
+                                         }
+                          },
+                   "30":  {
+                              "class_type":  "SaveImage",
+                              "inputs":  {
+                                             "images":  [
+                                                            "29",
+                                                            0
+                                                        ],
+                                             "filename_prefix":  "whs-kubota/kubota-03-trellis-textured-223871ea-30"
+                                         }
+                          },
+                   "31":  {
+                              "class_type":  "LoadImageMask",
+                              "inputs":  {
+                                             "image":  "whs-kubota-mask-4f83a4fa09da2a3d.png",
+                                             "channel":  "red"
+                                         }
+                          },
+                   "32":  {
+                              "class_type":  "MaskComposite",
+                              "inputs":  {
+                                             "destination":  [
+                                                                 "3",
+                                                                 0
+                                                             ],
+                                             "source":  [
+                                                            "31",
+                                                            0
+                                                        ],
+                                             "x":  0,
+                                             "y":  0,
+                                             "operation":  "multiply"
+                                         }
+                          },
+                   "34":  {
+                              "class_type":  "SaveImage",
+                              "inputs":  {
+                                             "images":  [
+                                                            "4",
+                                                            0
+                                                        ],
+                                             "filename_prefix":  "whs-kubota/kubota-03-trellis-textured-223871ea-34"
+                                         }
+                          },
+                   "35":  {
+                              "class_type":  "CreateCameraInfo",
+                              "inputs":  {
+                                             "mode":  "orbit",
+                                             "mode.yaw":  25,
+                                             "mode.pitch":  12,
+                                             "mode.distance":  1.6,
+                                             "target_x":  0,
+                                             "target_y":  0,
+                                             "target_z":  0,
+                                             "roll":  0,
+                                             "fov":  35,
+                                             "zoom":  1,
+                                             "camera_type":  "perspective",
+                                             "mesh":  [
+                                                          "28",
+                                                          0
+                                                      ]
+                                         }
+                          },
+                   "36":  {
+                              "class_type":  "CreateCameraOrbit",
+                              "inputs":  {
+                                             "camera_info":  [
+                                                                 "35",
+                                                                 0
+                                                             ],
+                                             "count":  4,
+                                             "yaw":  360,
+                                             "pitch":  0,
+                                             "poles":  "none"
+                                         }
+                          },
+                   "37":  {
+                              "class_type":  "RenderMesh",
+                              "inputs":  {
+                                             "mesh":  [
+                                                          "28",
+                                                          0
+                                                      ],
+                                             "mode":  "auto",
+                                             "width":  512,
+                                             "height":  512,
+                                             "background":  "#373e48",
+                                             "camera_info":  [
+                                                                 "36",
+                                                                 0
+                                                             ]
+                                         }
+                          },
+                   "38":  {
+                              "class_type":  "SaveImage",
+                              "inputs":  {
+                                             "images":  [
+                                                            "37",
+                                                            0
+                                                        ],
+                                             "filename_prefix":  "whs-kubota/kubota-03-trellis-textured-223871ea-38"
+                                         }
+                          }
+               },
+    "client_id":  "kubota-03-trellis-textured-223871ea"
+}

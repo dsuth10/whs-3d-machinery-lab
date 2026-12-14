@@ -1,0 +1,20 @@
+{
+  "id": "55-host",
+  "worker": "Codex",
+  "title": "Test course reporting",
+  "evidence": "Initial local-file host could not confirm LMS finish. Repeated over same-origin HTTP. Both forklift builds passed simulated Storyline, SCORM 1.2 and failed-commit handling.",
+  "stage": "Verification",
+  "scope": "System",
+  "status": "Passed",
+  "date": "2026-12-12",
+  "start": "2026-12-12T22:07:30+10:00",
+  "end": "2026-12-12T22:07:50+10:00",
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 20.0,
+  "logged": "2026-12-12T22:18:00+10:00"
+}

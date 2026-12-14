@@ -1,0 +1,20 @@
+{
+  "id": "33-transfer",
+  "worker": "Codex",
+  "title": "Reuse the inspection and compare scale",
+  "evidence": "The same lesson runs with both packages. Edge checks covered phone, tablet and desktop widths. Offline HTML passed without a network connection on phone and desktop layouts. The generated width exceeds the source by 220 mm at equal length.",
+  "stage": "Verification",
+  "scope": "Machine",
+  "status": "Passed",
+  "date": "2026-12-12",
+  "start": "2026-12-12T16:10:38+10:00",
+  "end": "2026-12-12T16:14:16+10:00",
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 218.0,
+  "logged": "2026-12-12T16:14:30+10:00"
+}

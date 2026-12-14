@@ -1,0 +1,20 @@
+{
+  "id": "59-docs",
+  "worker": "Codex",
+  "title": "Reconcile public guides with the current build",
+  "evidence": "Distinguished the seven original poses from 221 revised poses and 16 browser endpoint combinations. Updated scene controls, editor, headset and course reporting evidence.",
+  "stage": "Content",
+  "scope": "System",
+  "status": "Recorded",
+  "date": "2026-12-12",
+  "start": "2026-12-12T22:54:25+10:00",
+  "end": "2026-12-12T22:55:25+10:00",
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 60.0,
+  "logged": "2026-12-12T22:55:31+10:00"
+}

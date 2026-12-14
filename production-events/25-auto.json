@@ -1,0 +1,20 @@
+{
+  "id": "25-auto",
+  "worker": "Sol · ComfyUI",
+  "title": "Automatic foreground mask",
+  "evidence": "First pass on the Kubota image required additional isolation.",
+  "stage": "Modelling",
+  "scope": "Machine",
+  "status": "Recorded",
+  "date": "2026-12-12",
+  "start": "2026-12-12T16:02:59.855000+10:00",
+  "end": "2026-12-12T16:03:02.418000+10:00",
+  "compute": 1.366,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 2.563,
+  "logged": "2026-12-12T16:07:30+10:00"
+}

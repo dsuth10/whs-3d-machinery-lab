@@ -1,0 +1,19 @@
+{
+  "id": "72-chapters",
+  "worker": "Codex",
+  "title": "Test all three film chapters",
+  "evidence": "Verified chapter selection, scroll reversal, movement captions, four clickable poses and manual controls in Edge. Tested 1,440 and 390 CSS pixels and a 1,024 pixel reduced-motion layout. The combined film contains 292 frames. Existing forklift lesson and excavator rig checks also passed.",
+  "stage": "Verification",
+  "scope": "System",
+  "status": "Passed",
+  "date": "2026-12-13",
+  "start": null,
+  "end": null,
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": 9108698.0,
+  "logged": "2026-12-13T21:07:13+10:00"
+}

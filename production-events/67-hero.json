@@ -1,0 +1,20 @@
+{
+  "id": "67-hero",
+  "worker": "Sol Blender",
+  "title": "Render the forklift camera move",
+  "evidence": "After a framing test, replaced the hard horizon with a curved studio backdrop and repositioned the rail. The 84-frame render includes Eevee initialisation and JPEG writes. Preparation and previews are excluded.",
+  "stage": "Content",
+  "scope": "Machine",
+  "status": "Passed",
+  "date": "2026-12-13",
+  "start": "2026-12-13T20:43:29.575000+10:00",
+  "end": "2026-12-13T20:43:58.075000+10:00",
+  "compute": 28.499,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": 7799424.0,
+  "elapsed": 28.5,
+  "logged": "2026-12-13T20:45:29+10:00"
+}

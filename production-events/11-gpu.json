@@ -1,0 +1,20 @@
+{
+  "id": "11-gpu",
+  "worker": "Luna",
+  "title": "GPU rental research",
+  "evidence": "Compared Comfy Cloud, Hostinger GPU and RunPod. This window covers source research. No rental was started.",
+  "stage": "Research",
+  "scope": "System",
+  "status": "Recorded",
+  "date": "2026-12-12",
+  "start": "2026-12-12T15:18:36+10:00",
+  "end": "2026-12-12T15:22:54+10:00",
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 258.0,
+  "logged": "2026-12-12T15:23:14+10:00"
+}

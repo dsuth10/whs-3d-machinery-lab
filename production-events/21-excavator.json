@@ -1,0 +1,20 @@
+{
+  "id": "21-excavator",
+  "worker": "Codex",
+  "title": "Excavator evidence review",
+  "evidence": "Checked the base KX080-4 manual pages 2, 3 and 101 and two CC0 photographs. Published draft prepared with 18 proposed learning locations. Matching views remain incomplete.",
+  "stage": "Research",
+  "scope": "Machine",
+  "status": "Recorded",
+  "date": "2026-12-12",
+  "start": "2026-12-12T15:54:13+10:00",
+  "end": "2026-12-12T15:57:11+10:00",
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 178.0,
+  "logged": "2026-12-12T15:57:19+10:00"
+}

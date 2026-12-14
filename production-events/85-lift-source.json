@@ -1,0 +1,19 @@
+{
+  "id": "85-lift-source",
+  "worker": "Codex",
+  "title": "Select the GS-1932 for a build demonstration",
+  "evidence": "Saved the Australian 2026 sheet. Its drawing separates a 5.64 m platform floor from the 7.64 m working height. The workshop records seven machine studies and their remaining evidence gaps.",
+  "stage": "Research",
+  "scope": "Machine",
+  "status": "Recorded",
+  "date": "2026-12-13",
+  "start": null,
+  "end": null,
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "logged": "2026-12-13T22:08:45+10:00"
+}

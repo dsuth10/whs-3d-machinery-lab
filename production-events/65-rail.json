@@ -1,0 +1,19 @@
+{
+  "id": "65-rail",
+  "worker": "Sol Blender",
+  "title": "Assemble the barrier rail",
+  "evidence": "The rail spans 2,400 mm and stands 1,120 mm high. Its 38 meshes contain 6,760 triangles. These dimensions describe the model only.",
+  "stage": "Modelling",
+  "scope": "Machine",
+  "status": "Passed",
+  "date": "2026-12-13",
+  "start": null,
+  "end": null,
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": 6760.0,
+  "bytes": 309604.0,
+  "logged": "2026-12-13T20:41:16+10:00"
+}

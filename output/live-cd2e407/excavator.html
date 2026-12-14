@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kubota KX080-4 evidence review · Douglas Sutherland</title>
+<link rel="stylesheet" href="production/style.css"><link rel="stylesheet" href="project.css">
+<style>.photos{display:grid;grid-template-columns:2.28fr 1fr;gap:16px}figure{margin:0}figure img{width:100%;display:block;border-radius:12px}figcaption{margin-top:8px;font-size:.92rem}@media(max-width:640px){.photos{grid-template-columns:1fr}figure img{max-height:360px;object-fit:contain}}</style><script type="module" src="viewer.js"></script></head>
+<body class="report"><header><a href="./#research">← Project library</a><a href="production/">Production dashboard</a></header>
+<main><small>Excavator study · 13 December 2026</small><h1>Kubota KX080-4</h1>
+<p><a href="digger.html">Open the 3D lesson · Follow the moving parts →</a></p>
+<p>We chose the KX080-4 from nine candidates because its manual includes a dimensioned drawing and openly licensed photographs show the machine and bucket. We used the photograph for an AI reconstruction and the drawing for a separate articulated model.</p>
+<div class="photos">
+<figure><img src="kx080.jpg" alt="Orange KX080-4 seen from the side with another excavator behind it"><figcaption><a href="https://commons.wikimedia.org/wiki/File:A_Kubota_KX080-4_excavator.jpg">Machine profile</a> · W.carter, CC0</figcaption></figure>
+<figure><img src="linkage.jpg" alt="Hydraulic hoses and attachment between the arm and bucket"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Hydraulics_near_the_bucket_on_a_Kubota_KX080-4_excavator.jpg">Bucket detail</a> · W.carter, CC0</figcaption></figure></div>
+<h2>Compare the two models</h2>
+<p>Our first local TRELLIS.2 trial used the machine profile above. A guided outline helped separate the foreground machine from the excavator behind it. Drag to rotate, then inspect the far side that the camera could not see.</p>
+<div class="viewer">
+<div id="stage" data-initial="kubota"><img id="poster" src="production/kubota.png" alt="Generated orange excavator with distorted bucket detail"><button id="reset" hidden>Reset view</button></div>
+<div class="options"><button data-id="kubota">Single photograph</button><button data-id="excavator">Articulated study</button>
+<div id="joints" hidden></div><p id="details">Early reconstruction</p><p id="state" role="status">Preview</p><a id="download" href="kubota.glb" download>Download experimental GLB</a></div></div>
+<p>In the single-image version, the silhouette is recognisable. The bucket and blade merge visually, and the cab glazing is opaque. The result is suitable for discussing reconstruction errors. It needs separately modelled joints before we can animate the boom or assess its range.</p>
+<details><summary>See how the second boom was removed</summary>
+<div class="photos" style="grid-template-columns:1fr 1fr;margin-top:16px">
+<figure><img src="kubota-auto.png" alt="Automatic cut-out still includes the second boom above the cab"><figcaption>Automatic mask · rejected</figcaption></figure>
+<figure><img src="kubota-guided.png" alt="Guided foreground selection with the extra boom removed"><figcaption>Guided mask · used for generation</figcaption></figure></div>
+<p>Source photograph by W.carter, CC0. A traced boundary at the cab removed the extra boom. Both masks ran locally. The subsequent textured run took 71.054 seconds including four preview renders. This excludes tracing and review. Peak sampled GPU memory use was 9,727 MiB.</p></details>
+<h2>What we checked in the articulated model</h2>
+<p>We made a separate model in Blender from the manual and photographic reference. The updated model’s 149 mesh nodes sit in a hierarchy with four movable pivots. After export and reimport, the folded length, width, cab height and arm pin spacing each matched the drawing to the nearest millimetre.</p>
+<p>The GLB stores the folded pose. The browser moves rigid rods between the pins. We extended the model’s concealed arm shaft to 1,320 mm after the original ran short at long reach. We checked their endpoints across 16 combinations of slider settings. Hoses, linkage shapes and joint travel are simplified. Matching the four measurements cannot establish working limits.</p>
+<h2>How the Blender model moves</h2>
+<figure><img src="kubota-rigged.png" alt="Three-quarter Blender render with the upper structure turned and the boom, arm and bucket repositioned"><figcaption>Earlier study · Superseded bucket geometry with separate controls for the upper structure, boom, arm and bucket</figcaption></figure>
+<p>In the first editable model, moving the boom could leave its hydraulic cylinder behind. In a second copy, we attached each barrel and rod to its own pin and aimed them at one another. The shaft slides inside the barrel as the joint moves.</p>
+<p>We reopened the original rig in Blender with automatic scripts disabled. Across its seven initial poses, the largest measured gap at a cylinder pin was below 0.001 mm. That measures alignment inside the digital model. Hoses and simplified bucket links stay static, and the model has no collision or physical stroke limits.</p>
+<p>The downloadable GLB contains the folded model and joint hierarchy. The web viewer updates the rods in code. The editable Blender version uses native constraints and remains in the local project.</p>
+<h2>Three checks in one manual</h2>
+<p>Use the printed page numbers in <a href="https://cdn.bfldr.com/JXWPO0W5/as/jh2g9vvnrqm4vr43zg9h54/KX080-4-Operator-Manual-English#page=125">Kubota’s US KX080-4 operator manual (PDF)</a>. The main drawing appears on PDF page 125.</p>
+<ul>
+<li><strong>Page 2 · Configuration.</strong> The standard cab with rubber tracks weighs 8,290 kg including the operator. The standard blade measures 2,200 mm wide by 500 mm high.</li>
+<li><strong>Page 3 · Parts.</strong> The diagram identifies 18 parts. Use it to distinguish the boom from the arm and check the bucket links against the photograph.</li>
+<li><strong>Page 101 · Scale.</strong> The drawing shows the original bucket, rubber tracks and 2,100 mm arm. Match the illustrated pose, then compare overall length (Q, 6,450 mm), width (N, 2,200 mm) and height (M, 2,540 mm).</li>
+</ul>
+<p>These dimensions come directly from the base model manual. Keep the Super Series 2 and European α2 references separate. The Australian configuration still needs confirmation.</p>
+<h2>Where the photographs fall short</h2>
+<p>A second machine overlaps the boom in the wide view. The close-up shows a fitted attachment that may differ from the manual. We still need matching views from the opposite side, front, rear and inside the cab. The review found no verified open 3D model of this exact variant.</p>
+<p>The Cat 320 remains useful for Australian documentation. The Hyundai R235LCR-9A offers a reusable scan for comparison. Neither resolves the missing views of this Kubota.</p>
+<h2>Comparing the two models</h2>
+<p>Choose <strong>Articulated study</strong> above. Swing the upper structure and notice how the tracks remain stationary. Move the boom and follow the bucket. Now change just the bucket. The hierarchy in this separately authored Blender model lets the lesson isolate a relationship that the single-mesh reconstruction cannot show.</p>
+<h2>How much does the model move?</h2>
+<p>Open the <a href="digger.html">moving parts lesson</a>. Choose Side and Play movement, then Above and adjust Upper structure. The assembly can turn through a full circle. The boom moves from −65° to +7° relative to folded, the arm opens through 125° and the bucket rotates from −69° to +36°. Choose <a href="digger.html#teeth-down">Teeth down</a> to see the cutting edge point down in Reach. A display aid raises the boom when an attachment would dip below the ground plane.</p>
+<p>These are model offsets. The <a href="https://cdn.bfldr.com/JXWPO0W5/as/jh2g9vvnrqm4vr43zg9h54/KX080-4-Operator-Manual-English#page=26">KX080-4 manual, printed page 2</a> gives 70° left and 60° right for lateral boom swing, a different joint held fixed here. The <a href="https://cdn.bfldr.com/JXWPO0W5/as/jh2g9vvnrqm4vr43zg9h54/KX080-4-Operator-Manual-English#page=125">working envelope on printed page 101</a> shows reach and height. We could not verify independent lift, arm and bucket angles from those drawings.</p>
+<p>The revised rig uses a 1,320 mm arm rod in place of the original 935.44 mm rod. The revision preserved the folded pose. Before rebuilding the bucket, we checked 221 poses, including a full turn at 10° intervals in folded, low reach and high positions. The largest measured cylinder pin gap in those samples was 0.0007 mm. The new mounting ears sit above the bucket. We checked 144 film frames and sampled 106 bucket settings at each of four preset poses. The five teeth moved towards the cab during the filmed curl. The upper slider runs from −180° to +180°. The arm readout shows positive outward movement. Other combinations can intersect the model or scenery. The orange circle tracks the current bucket edge radius. The teal ring is a fixed reference near the tail. Neither defines a safe working area.</p>
+<details><summary>18 proposed learning locations</summary>
+<p>These candidate topics are separate from the manual’s numbered parts and the <a href="machinery.html">original 41 locations</a>. Each needs technical review before use in training.</p>
+<ol><li>HS-01 · Space above the boom and arm</li>
+<li>HS-02 · Swing area around the upper structure</li>
+<li>HS-03 · Dozer blade</li>
+<li>HS-04 · Tracks, sprocket and idler</li>
+<li>HS-05 · Cab protection and seat belt</li>
+<li>HS-06 · Control lock lever and console</li>
+<li>HS-07 · Steps and handrail</li>
+<li>HS-08 · Hydraulic cylinders and hoses</li>
+<li>HS-09 · Attachment and cab front</li>
+<li>HS-10 · Bucket links and quick hitch</li>
+<li>HS-11 · Front cab window</li>
+<li>HS-12 · Exhaust and particulate filter</li>
+<li>HS-13 · Radiator and coolant tank</li>
+<li>HS-14 · Battery and fuel filler</li>
+<li>HS-15 · Rear utility box</li>
+<li>HS-16 · Cab roof hooks</li>
+<li>HS-17 · Load chart inside the cab</li>
+<li>HS-18 · Site access and children</li></ol></details>
+<p>Research candidate only. Any operating guidance or exclusion distances require separate assessment by a qualified reviewer.</p>
+<a href="workflow.html">Explore the production workflow →</a></main></body></html>

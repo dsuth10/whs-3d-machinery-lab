@@ -1,0 +1,20 @@
+{
+  "id": "40-release",
+  "worker": "Codex",
+  "title": "Articulated study live",
+  "evidence": "Release 8d62b11. Live Edge checks passed after waiting for the first render. All 46 files checked, including two recompressed photographs. Four joint controls, pose reset, model swap and filters passed.",
+  "stage": "Deployment",
+  "scope": "System",
+  "status": "Passed",
+  "date": "2026-12-12",
+  "start": "2026-12-12T16:20:38+10:00",
+  "end": "2026-12-12T16:26:54+10:00",
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 376.0,
+  "logged": "2026-12-12T16:27:13+10:00"
+}

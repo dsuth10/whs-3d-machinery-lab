@@ -1,0 +1,20 @@
+{
+  "id": "19-hub",
+  "worker": "Codex",
+  "title": "Project library and 3D comparison",
+  "evidence": "Assembled the research library, 41 proposed hotspot locations and a Three.js viewer for four calibration files. Checked all seven pages at desktop and phone widths. Excavator selection is under investigation.",
+  "stage": "Design",
+  "scope": "System",
+  "status": "Recorded",
+  "date": "2026-12-12",
+  "start": "2026-12-12T15:37:27+10:00",
+  "end": "2026-12-12T15:40:50+10:00",
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 203.0,
+  "logged": "2026-12-12T15:41:06+10:00"
+}

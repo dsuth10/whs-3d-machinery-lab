@@ -1,0 +1,20 @@
+{
+  "id": "48-docs-live",
+  "worker": "Codex",
+  "title": "Verify the refreshed website",
+  "evidence": "Live documentation release 2f0b8f1 passed. All ten pages opened at 390 and 1280 px after styles loaded. Checked 47 served files including two recompressed JPEGs. Offline presentation retested.",
+  "stage": "Deployment",
+  "scope": "System",
+  "status": "Passed",
+  "date": "2026-12-12",
+  "start": "2026-12-12T18:14:06+10:00",
+  "end": "2026-12-12T18:19:15+10:00",
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 309.0,
+  "logged": "2026-12-12T18:19:25+10:00"
+}

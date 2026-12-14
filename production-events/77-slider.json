@@ -1,0 +1,19 @@
+{
+  "id": "77-slider",
+  "worker": "Codex",
+  "title": "Extend the interactive bucket range",
+  "evidence": "Added a Teeth down preset and extended the left stop to −69°. The right stop remains +36°. The display floor check can lift the boom. Tested slider endpoints, reset, playback and the five exported tooth edges. The film retains its original 36° curl.",
+  "stage": "Refinement",
+  "scope": "System",
+  "status": "Passed",
+  "date": "2026-12-13",
+  "start": null,
+  "end": null,
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "logged": "2026-12-13T21:26:04+10:00"
+}

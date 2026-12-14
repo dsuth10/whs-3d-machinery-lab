@@ -1,0 +1,19 @@
+{
+  "id": "73-bucket-review",
+  "worker": "Douglas",
+  "title": "Flag the reversed digging bucket",
+  "evidence": "The stick appeared to connect to the base of the scoop. The tip direction also needed checking relative to the cab. Earlier cylinder and framing tests did not verify how the attachment was built.",
+  "stage": "Verification",
+  "scope": "Machine",
+  "status": "Failed",
+  "date": "2026-12-13",
+  "start": null,
+  "end": null,
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "logged": "2026-12-13T21:11:53+10:00"
+}

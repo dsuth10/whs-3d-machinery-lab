@@ -1,0 +1,32 @@
+{
+  "cone": {
+    "dimensions_mm": [
+      390.0,
+      390.0,
+      720.0
+    ],
+    "meshes": 10,
+    "triangles": 3032,
+    "bytes": 113420
+  },
+  "bollard": {
+    "dimensions_mm": [
+      300.0,
+      300.0,
+      1090.0
+    ],
+    "meshes": 14,
+    "triangles": 3444,
+    "bytes": 112932
+  },
+  "rail": {
+    "dimensions_mm": [
+      2400.0,
+      420.0,
+      1120.0
+    ],
+    "meshes": 38,
+    "triangles": 6760,
+    "bytes": 309604
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "13-texture",
+  "worker": "Sol · ComfyUI",
+  "title": "TRELLIS.2 · textured export",
+  "evidence": "The texture pass reused 19 cached nodes including the shape. Simplification and a 1,024 px texture atlas produced one mesh with two embedded images. Sampled GPU peak 9,234 MiB. This is an incremental timing.",
+  "stage": "Modelling",
+  "scope": "Machine",
+  "status": "Passed",
+  "date": "2026-12-12",
+  "start": "2026-12-12T15:23:27.408000+10:00",
+  "end": "2026-12-12T15:23:50.435000+10:00",
+  "compute": 21.566,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": 67405.0,
+  "bytes": 2966280.0,
+  "elapsed": 23.027,
+  "logged": "2026-12-12T15:24:28+10:00"
+}

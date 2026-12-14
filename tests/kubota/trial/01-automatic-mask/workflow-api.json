@@ -1,0 +1,83 @@
+﻿{
+    "extra_data":  {
+                       "extra_pnginfo":  {
+                                             "input_sha256":  "9cb7a7f40de12cb22daa39bc68e30113f6611ab4f8871a6f4d645224fb039548",
+                                             "trial":  "kubota-01-automatic-mask-a85cc0e6"
+                                         }
+                   },
+    "prompt":  {
+                   "1":  {
+                             "class_type":  "LoadImage",
+                             "inputs":  {
+                                            "image":  "whs-kubota-profile-9cb7a7f40de12cb2.jpg"
+                                        }
+                         },
+                   "2":  {
+                             "class_type":  "LoadBackgroundRemovalModel",
+                             "inputs":  {
+                                            "bg_removal_name":  "birefnet.safetensors"
+                                        }
+                         },
+                   "3":  {
+                             "class_type":  "RemoveBackground",
+                             "inputs":  {
+                                            "bg_removal_model":  [
+                                                                     "2",
+                                                                     0
+                                                                 ],
+                                            "image":  [
+                                                          "1",
+                                                          0
+                                                      ]
+                                        }
+                         },
+                   "4":  {
+                             "class_type":  "ImageCropToMask",
+                             "inputs":  {
+                                            "images":  [
+                                                           "1",
+                                                           0
+                                                       ],
+                                            "masks":  [
+                                                          "3",
+                                                          0
+                                                      ],
+                                            "width":  512,
+                                            "height":  512,
+                                            "pad_factor":  1.05,
+                                            "grow_mask":  0,
+                                            "background":  "#000000"
+                                        }
+                         },
+                   "29":  {
+                              "class_type":  "MaskToImage",
+                              "inputs":  {
+                                             "mask":  [
+                                                          "3",
+                                                          0
+                                                      ]
+                                         }
+                          },
+                   "30":  {
+                              "class_type":  "SaveImage",
+                              "inputs":  {
+                                             "images":  [
+                                                            "29",
+                                                            0
+                                                        ],
+                                             "filename_prefix":  "whs-kubota/kubota-01-automatic-mask-a85cc0e6-30"
+                                         }
+                          },
+                   "34":  {
+                              "class_type":  "SaveImage",
+                              "inputs":  {
+                                             "images":  [
+                                                            "4",
+                                                            0
+                                                        ],
+                                             "filename_prefix":  "whs-kubota/kubota-01-automatic-mask-a85cc0e6-34"
+                                         }
+                          }
+               },
+    "client_id":  "kubota-01-automatic-mask-a85cc0e6"
+}

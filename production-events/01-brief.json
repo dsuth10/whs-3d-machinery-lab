@@ -1,0 +1,19 @@
+{
+  "id": "01-brief",
+  "worker": "Douglas",
+  "title": "Starting materials",
+  "evidence": "The project owner supplied the meeting brief, workflow notes and delivery options. A later research pack covered six machines and 41 proposed hotspots.",
+  "stage": "Research",
+  "scope": "System",
+  "status": "Reconstructed",
+  "date": "2026-12-12",
+  "start": null,
+  "end": null,
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "logged": "2026-12-12T15:21:21+10:00"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "58-live-extended",
+  "worker": "Codex",
+  "title": "Verify extended production release",
+  "evidence": "b8063f1 verified on all 54 public files and twelve pages. Two viewport widths passed browser QA. All three iframe examples loaded. Physical XR and host course testing remain open.",
+  "stage": "Deployment",
+  "scope": "System",
+  "status": "Passed",
+  "date": "2026-12-12",
+  "start": "2026-12-12T22:18:18+10:00",
+  "end": "2026-12-12T22:25:29+10:00",
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 431.0,
+  "logged": "2026-12-12T22:25:29+10:00"
+}

@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "file": "kubota-kx080-4.glb",
+  "bytes": 5007076,
+  "sha256": "79418ab89a08719a818d6e9922c272997ac01cc2f72fc3cdfc0dee5e7d90d0a2",
+  "vertices_in_export": 86353,
+  "triangles": 65666,
+  "mesh_count": 1,
+  "primitive_count": 1,
+  "nodes": [
+    null
+  ],
+  "bounds_min": [
+    -0.4992337226867676,
+    -0.2972249984741211,
+    -0.22718334197998047
+  ],
+  "bounds_max": [
+    0.48790550231933594,
+    0.29826927185058594,
+    0.22533512115478516
+  ],
+  "unscaled_extents": [
+    0.9871392250061035,
+    0.595494270324707,
+    0.4525184631347656
+  ],
+  "uv_primitive_count": 1,
+  "pbr_textured_primitive_count": 1,
+  "embedded_pngs": [
+    {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1449688
+    },
+    {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1034717
+    }
+  ]
+}

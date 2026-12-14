@@ -1,0 +1,20 @@
+{
+  "id": "51-digger",
+  "worker": "Codex",
+  "title": "Turn the articulated excavator into a 3D lesson",
+  "evidence": "Seven mesh callouts and three questions passed in Edge at 390 and 1280 pixels with WebGL enabled and disabled. Centred the bucket close-up and kept the model visible during narrow-screen scrolling. Technical review remains outstanding.",
+  "stage": "Design",
+  "scope": "Machine",
+  "status": "Passed",
+  "date": "2026-12-12",
+  "start": "2026-12-12T21:42:00+10:00",
+  "end": "2026-12-12T21:46:48+10:00",
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 288.0,
+  "logged": "2026-12-12T21:46:55+10:00"
+}

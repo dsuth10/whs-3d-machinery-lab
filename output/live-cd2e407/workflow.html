@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Building a reusable lesson · Douglas Sutherland</title>
+<link rel="stylesheet" href="production/style.css"><link rel="stylesheet" href="project.css"></head>
+<body class="report"><header><a href="./">← 3D machinery pilot</a><a href="production/">Production dashboard</a></header>
+<main><small>Research notes · 12 December 2026</small><h1>Building a reusable lesson</h1>
+<p>The production question is how quickly an instructional designer can create a useful learning activity for a newly introduced machine. The first experiment used a known Blender render. A <a href="excavator.html">separate excavator trial</a> uses a real photograph.</p>
+<h2>From references to a lesson</h2>
+<ol>
+<li>Identify the exact machine, attachments and regional variant. Collect dimensions, line drawings, a manual and photographs from several angles.</li>
+<li>Compare a Blender model built with Python, an image-based TRELLIS.2 model and a copy of that generated model refined in Blender. Keep each original.</li>
+<li>Check geometry from multiple sides. Restore scale, separate selectable parts and assign stable names for hotspots.</li>
+<li>Draft prompts, camera positions, media and feedback. Link each item to its evidence for human review.</li>
+<li>Load the GLB, media and JSON into the reusable viewer. Test touch and desktop interaction. Record preparation, correction and review separately from inference.</li>
+</ol>
+<h2>From a named part to a pop-up</h2>
+<p>In <a href="lesson.html">Explore</a>, select <strong>Front tyre</strong>. The lesson reads the part name, position, camera and explanation from its JSON file. The viewer highlights the tyre and draws a line from the label to its position on the model. Dragging the model updates the line. Close the label with × or Escape.</p>
+<p>The <a href="toyota.html">8FG25 study</a> reuses the lesson code with a different model, eight new anchor positions and a different eye point. Its single-image reconstruction was about 220 mm wider at the same length. We retained the measured Blender geometry for the lesson.</p>
+<h2>What happens without graphics acceleration?</h2>
+<p>The forklift lessons use WebGL when available. The models, lesson data and viewer travel together in one page. If WebGL is unavailable, a software renderer draws the same geometry. Drag or choose Left and Right to change the viewing angle. The selected label stays attached to the model.</p>
+<p>We checked both lessons in Edge, including simulated touch and a 320 px keyboard exercise. A separate offline presentation kit contains both forklift activities, the articulated excavator lesson, three comparison viewers, a presenter guide and a dashboard snapshot. The kit runs locally. Source links need a connection.</p>
+<h2>The local experiment</h2>
+<p>The saved API graphs adapt the installed native template <code>3d_pixal3d_trellis2_image_to_model.json</code> to TRELLIS.2 INT8 with a 512-pixel crop, 32-voxel structure grid, batch size one and no high-resolution shape cascade. The textured runs target 70,000 triangles and bake 1,024 × 1,024 base colour and packed metallic–roughness textures. The graph uses BiRefNet, DINOv3-L, and the native TRELLIS.2 shape and texture VAEs. Each run folder preserves the submitted prompt, server history, system stats, GPU samples, original export and GLB validation.</p>
+<ul>
+<li><strong>Shape run.</strong> Structure seed 56 and shape seed 42. No nodes were cached.</li>
+<li><strong>First textured run.</strong> Structure and shape seeds stayed at 56 and 42. Texture seed 43. History marks nodes 1–19 cached, including both samplers and mesh decode. Its elapsed time measures adding texture and exporting with a cached shape.</li>
+<li><strong>Reseeded textured run.</strong> Structure, shape and texture seeds are 156, 142 and 143. History marks nodes 1–12, 16–17 and 21 cached. These cover image preparation and conditioning, model loaders, the empty latent and model configuration. Samplers 13, 18 and 23 and their downstream decode and mesh stages ran again. This measures a warm application with fresh sampling.</li>
+</ul>
+<h2>What the reverse view revealed</h2>
+<ul>
+<li><strong>Textured GLB.</strong> The main view recovers the orange counterweight and engine
+  cover, black tyres, dark guard and mast, and both forks. The forks are darker
+  than the reference steel and have softened tips and uneven edges. The engine
+  cover and counterweight show irregular seams and openings where the
+  reference has clean panels and small vents. Thin orange or light flecks
+  appear along some guard rails.</li>
+<li><strong>Textured opposite and rear three-quarter views.</strong> Both show small holes or
+  missing patches in the visible wheel faces. The rim and hub outlines are
+  irregular, and the body openings and rough seams remain visible. The rear
+  view exposes a dark inset patch on the counterweight in place of the
+  reference's small individual lamps. These views were inspected separately
+  from the dashboard view.</li>
+<li><strong>Shape GLB.</strong> The silhouette retains the two fork blades, upright mast,
+  open roof guard, seat and larger front tyres. The fork tips and panel edges
+  are softened, the mast and carriage details are simplified, and the side
+  body has irregular gaps. The opposite-front inspection also showed small
+  wheel-face holes. The grey finish comes from the single untextured material.</li>
+</ul>
+<h2>Scale</h2>
+<p>The imported bounds in length × width × height order are about
+<code>1.00015 × 0.36779 × 0.58375</code> Blender units for shape and
+<code>0.99991 × 0.36775 × 0.58346</code> for texture. Both exports have a longest
+dimension of about one unit. Their physical scale was unverified.</p>
+<p>As a proportional check only, fitting each to the source object's 3,830 mm
+length gives about 1,408–1,409 mm width and 2,235 mm height. The calibration
+source is 1,330 mm wide and 2,290 mm high. Fork clearances, wheel geometry
+and other safety-critical measurements need separate validation for training.
+These assets support the calibration demonstration.</p>
+<h2>Second textured reconstruction</h2>
+<p>The repeat imported cleanly as one mesh with 62,007 vertices, 66,934
+triangles, one UV layer and two embedded 1,024 × 1,024 images. The original
+3,008,652-byte GLB matched its recorded SHA-256 after rendering. Its long
+axis changed from Blender Y to X, so the previews align the cameras to
+the forklift's orientation. Both PNGs are 512 × 512 with transparency.</p>
+<p>Fitting the bounds to the calibration object's 3,830 mm length gives about
+1,329 mm width and 2,298 mm height, closer to the calibration
+1,330 × 2,290 mm than the first textured result at 1,409 × 2,235 mm.
+This comparison measures proportions only. The reseed has a clear
+fork, mast and guard silhouette, and the visible wheel faces show less
+obvious off-centre damage. It introduces two broad dark rear slots absent
+from the input. The opposite rear view also exposes faceted paint edges
+and irregular vent openings.</p>
+<h2>What changed in Blender</h2>
+<p>The refinement script aligns a copy of the reseeded GLB with the original, trims the generated blades and beacon, then fits clean replacements. The original textures remain embedded. We separated the body, upper mast, guard roof, two blades and two beacon parts into seven meshes.</p>
+<p>At 3,830 × 1,329 × 2,290 mm, the new bounding box is within 1 mm of the reference on each axis. The script used that reference for alignment. This result tells us little about the accuracy of internal parts. The hybrid file grew from 3.01 MB to 8.01 MB as the export split vertices for surface normals.</p>
+<p>The script took 4.85 seconds including reimport and two CPU renders. That excludes writing and reviewing the script. The <a href="lesson.html">interactive inspection</a> uses the original 64-part model for its component anchors. The <a href="forklift.json">lesson package</a> defines the camera positions, prompts and assessment separately.</p>
+<h2>What still needs review</h2>
+<p>The <a href="excavator.html">excavator study</a> shows why joint placement needs its own check. The first rig was checked in seven poses. For the earlier long-reach study, we extended the concealed arm rod and checked 221 poses in Blender, including three full turns sampled every 10°. The browser checks covered 16 combinations of slider endpoints. A later side-view check revealed a reversed bucket. We rebuilt the shell and mounting ears, checked tooth travel towards the cab and tested the new slider in four poses. These checks establish digital alignment only. In the <a href="digger.html">moving parts lesson</a>, each label follows a point on a mesh as its parent joints turn. Seven part prompts, three practice questions and a yard observation reuse the same model. Exact equipment variants, site conditions, prompts and feedback still require qualified review. Physical device testing and an evaluation with learners remain open.</p>
+<h2>Delivery options</h2>
+<p>We tested the lesson in Three.js. The same viewer reads different machine packages and can move the cartons independently of the forklift. Our alternative tool review is based on documentation only.</p>
+<ul><li><a href="https://ggnome.com/doc/pano2vr/guide/model/">Pano2VR supports GLB models</a> and <a href="https://ggnome.com/doc/pano2vr/guide/model/3dmodel-tour/">tour hotspots and orbit pivots</a>. A practical evaluation would check whether a label follows a moving fork, whether hidden labels stay readable, and how easily another machine can reuse the inspection sequence.</li>
+<li><a href="https://ggnome.com/object2vr/">Object2VR</a> creates interactive spins from multiple photographs. That works for a fixed set of views. Our exercise needs a camera inside the cab and a stack of cartons that moves separately.</li></ul>
+<p>The <a href="delivery.html">lesson editor and delivery guide</a> covers portable drafts, WebXR and private course packages. Physical headset and platform acceptance remain open.</p>
+<p><a href="./#compare">View the models</a> · <a href="production/">Browse measurements and decisions</a> · <a href="https://ggnome.com/">Garden Gnome tools</a></p>
+</main><footer><a href="./#research">Return to the project library</a></footer></body></html>

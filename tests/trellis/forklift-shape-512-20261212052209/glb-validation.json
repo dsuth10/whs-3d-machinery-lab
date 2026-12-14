@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "file": "forklift-shape-512-20261212052209_00001_.glb",
+  "bytes": 24832412,
+  "sha256": "b58362b805dceae460c21d2e2f99c36121ddb7ef37a03d1e4ad89f18e74823c3",
+  "vertices_in_export": 685248,
+  "triangles": 1383784,
+  "mesh_count": 1,
+  "primitive_count": 1,
+  "nodes": [
+    null
+  ],
+  "bounds_min": [
+    -0.1838226318359375,
+    -0.2915496826171875,
+    -0.5000820159912109
+  ],
+  "bounds_max": [
+    0.18396568298339844,
+    0.29219818115234375,
+    0.5000729560852051
+  ],
+  "unscaled_extents": [
+    0.36778831481933594,
+    0.5837478637695312,
+    1.000154972076416
+  ],
+  "uv_primitive_count": 0,
+  "pbr_textured_primitive_count": 0,
+  "embedded_pngs": []
+}

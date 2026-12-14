@@ -1,0 +1,20 @@
+{
+  "id": "26-guide",
+  "worker": "Sol · ComfyUI",
+  "title": "Guided foreground mask",
+  "evidence": "Added an outline to separate machinery before reconstruction.",
+  "stage": "Modelling",
+  "scope": "Machine",
+  "status": "Recorded",
+  "date": "2026-12-12",
+  "start": "2026-12-12T16:03:46.802000+10:00",
+  "end": "2026-12-12T16:03:49.257000+10:00",
+  "compute": 0.157,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 2.455,
+  "logged": "2026-12-12T16:07:30+10:00"
+}

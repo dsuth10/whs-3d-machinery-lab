@@ -1,0 +1,20 @@
+{
+  "id": "45-native-check",
+  "worker": "Sol · Blender",
+  "title": "Verify the hydraulic rig in seven poses",
+  "evidence": "Seven poses checked with automatic scripts disabled. Maximum pin gap below 0.001 mm. Hoses and bucket links remain static. Includes posed preview.",
+  "stage": "Verification",
+  "scope": "Machine",
+  "status": "Passed",
+  "date": "2026-12-12",
+  "start": "2026-12-12T17:13:08.656000+10:00",
+  "end": "2026-12-12T17:13:30.331000+10:00",
+  "compute": 21.675,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 21.675,
+  "logged": "2026-12-12T17:14:42+10:00"
+}

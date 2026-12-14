@@ -1,0 +1,158 @@
+{
+  "checked_frames": 144,
+  "tip_inward_travel_mm": 387.38,
+  "side_measurements": {
+    "89": {
+      "tooth_upper_x_mm": -5654.027,
+      "tooth_from_pivot_x_mm": 522.0,
+      "tooth_from_cab_x_mm": -5349.429,
+      "tooth_from_pivot_z_mm": -636.0,
+      "mouth_normal_upper_xz": [
+        0.9995,
+        -0.0308
+      ],
+      "cut_direction_upper_xz": [
+        0.934,
+        -0.3573
+      ]
+    },
+    "110": {
+      "tooth_upper_x_mm": -5528.87,
+      "tooth_from_pivot_x_mm": 313.243,
+      "tooth_from_cab_x_mm": -5224.272,
+      "tooth_from_pivot_z_mm": -760.828,
+      "mouth_normal_upper_xz": [
+        0.9469,
+        -0.3216
+      ],
+      "cut_direction_upper_xz": [
+        0.7887,
+        -0.6148
+      ]
+    },
+    "144": {
+      "tooth_upper_x_mm": -5141.49,
+      "tooth_from_pivot_x_mm": 700.622,
+      "tooth_from_cab_x_mm": -4836.892,
+      "tooth_from_pivot_z_mm": -431.404,
+      "mouth_normal_upper_xz": [
+        0.9551,
+        0.2963
+      ],
+      "cut_direction_upper_xz": [
+        0.9994,
+        -0.0338
+      ]
+    }
+  },
+  "max_stick_bore_radial_gap_mm": 0.000142,
+  "max_cylinder_pin_gap_mm": 0.0006,
+  "minimum_cylinder_overlap_mm": 182.12,
+  "minimum_ground_mm": 175.447,
+  "projected_xy": [
+    0.3998,
+    0.9699,
+    0.1793,
+    0.9061
+  ],
+  "stationary_undercarriage_objects": 43,
+  "timeline": [
+    [
+      1,
+      8,
+      "Establish folded machine"
+    ],
+    [
+      9,
+      30,
+      "Upper slew"
+    ],
+    [
+      31,
+      53,
+      "Boom lift"
+    ],
+    [
+      54,
+      89,
+      "Arm extension"
+    ],
+    [
+      90,
+      110,
+      "Raised reposition"
+    ],
+    [
+      111,
+      144,
+      "Bucket curl"
+    ]
+  ],
+  "interactive_gltf_degrees": {
+    "extended": {
+      "upper": 28,
+      "boom": -30,
+      "arm": -103,
+      "bucket": 0
+    },
+    "curl_start": {
+      "upper": 28,
+      "boom": -45,
+      "arm": -105,
+      "bucket": 0
+    },
+    "curl_end": {
+      "upper": 28,
+      "boom": -45,
+      "arm": -105,
+      "bucket": 36
+    }
+  },
+  "folded_dimensions_mm": {
+    "folded_length_mm": 6450.0,
+    "width_mm": 2200.0,
+    "cab_height_mm": 2540.0,
+    "arm_pin_spacing_mm": 2100.0
+  },
+  "glb_nodes": 177,
+  "source_hashes": {
+    "Kubota-KX080-4-motion.blend": "65aab2f672fe8b239435270c17051aa9d5e418612bbdacaf1727bd2cf6633fd8",
+    "motion.json": "fb59ef332f50fd1d78a77c3ad248f198b9ca8c3f71af45c543c906cb4b2a46f9",
+    "check_motion.py": "3993c6fc7574154c59316953653068240843334bcefbbface97be4b7fbd39f55",
+    "build_excavator.py": "d1490c6ddc3fa0d5ada68466949d79a97e3bdad4768377e2d855c7826bdafcdf",
+    "profile.jpg": "9cb7a7f40de12cb22daa39bc68e30113f6611ab4f8871a6f4d645224fb039548",
+    "build_kubota_shot.py": "636cf42acebcdd5fe25d087ee61310409d2026675ca864c98b0c5c6c75c082ee",
+    "build_scroll_film.py": "3d4b4de077e311da46c049f8a293b9d79e316c3800af8ff6fd39a984bba900b9"
+  },
+  "build_start_aest": "2026-12-13T21:15:10.468+10:00",
+  "build_end_aest": "2026-12-13T21:15:15.519+10:00",
+  "reopened_tooth_travel": {
+    "bucket_tooth_1": {
+      "upper_x_start_mm": -5528.87,
+      "upper_x_end_mm": -5141.49,
+      "inward_mm": 387.38
+    },
+    "bucket_tooth_2": {
+      "upper_x_start_mm": -5528.87,
+      "upper_x_end_mm": -5141.49,
+      "inward_mm": 387.38
+    },
+    "bucket_tooth_3": {
+      "upper_x_start_mm": -5528.87,
+      "upper_x_end_mm": -5141.49,
+      "inward_mm": 387.38
+    },
+    "bucket_tooth_4": {
+      "upper_x_start_mm": -5528.87,
+      "upper_x_end_mm": -5141.49,
+      "inward_mm": 387.38
+    },
+    "bucket_tooth_5": {
+      "upper_x_start_mm": -5528.87,
+      "upper_x_end_mm": -5141.49,
+      "inward_mm": 387.38
+    }
+  },
+  "verified_aest": "2026-12-13T21:16:57.234+10:00",
+  "native_asset_nodes_preserved": 151
+}

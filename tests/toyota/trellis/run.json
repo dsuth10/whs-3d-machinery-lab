@@ -1,0 +1,47 @@
+﻿{
+    "phase":  "textured-reseed",
+    "started_aest":  "2026-12-12T16:11:18.6888181+10:00",
+    "status":  "success",
+    "prompt_id":  "9eabd9b8-6471-4330-b198-5710f8b4a0cb",
+    "endpoint":  "http://127.0.0.1:8189",
+    "input":  {
+                  "file":  "tests/toyota/model/toyota.png",
+                  "name":  "whs-toyota-source-851aafda6def9b42.png",
+                  "sha256":  "851aafda6def9b42ac761fe3c1cc946c4a3f3b847062b871969ac333453a976d",
+                  "bytes":  683786
+              },
+    "expected_input_sha256":  "53B1C680CA3AC4BCE1E2B7C49025A383002B9F296EE3E86394C1CFC798496D20",
+    "input_changed":  true,
+    "registered_sha256":  "851aafda6def9b42ac761fe3c1cc946c4a3f3b847062b871969ac333453a976d",
+    "submitted_aest":  "2026-12-12T16:11:18.8623698+10:00",
+    "validation_warnings":  {
+
+                            },
+    "history_status":  "success",
+    "cached_nodes":  [
+                         "2",
+                         "5",
+                         "7",
+                         "8",
+                         "9",
+                         "10",
+                         "11",
+                         "12",
+                         "16",
+                         "17",
+                         "21"
+                     ],
+    "execution_start_aest":  "2026-12-12T16:11:18.8710000+10:00",
+    "execution_end_aest":  "2026-12-12T16:12:23.9900000+10:00",
+    "execution_ms":  65119,
+    "sampled_peak_gpu_mib":  9792,
+    "outputs":  {
+                    "generated.glb":  {
+                                          "bytes":  3795504,
+                                          "sha256":  "999426a4f39bbfc6c15b68a4696283a61406581f62a25d6f31ad535669e3c1eb"
+                                      },
+                    "generated.png":  54511,
+                    "generated-reverse.png":  54092
+                },
+    "finished_aest":  "2026-12-12T16:12:25.1238236+10:00"
+}

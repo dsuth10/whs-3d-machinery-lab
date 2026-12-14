@@ -1,0 +1,20 @@
+{
+  "id": "37-pins",
+  "worker": "Codex",
+  "title": "Keep the cylinder rods aligned",
+  "evidence": "Static rods would separate from the pins during movement. The viewer now updates them for the displayed pose. Tested all 16 slider endpoint combinations and the five validated generation trials on the dashboard.",
+  "stage": "Verification",
+  "scope": "Machine",
+  "status": "Passed",
+  "date": "2026-12-12",
+  "start": "2026-12-12T16:18:30+10:00",
+  "end": "2026-12-12T16:20:22+10:00",
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 112.0,
+  "logged": "2026-12-12T16:20:33+10:00"
+}

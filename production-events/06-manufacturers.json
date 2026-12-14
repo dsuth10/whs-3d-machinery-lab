@@ -1,0 +1,19 @@
+{
+  "id": "06-manufacturers",
+  "worker": "Luna",
+  "title": "Manufacturer survey",
+  "evidence": "Reviewed six target machines. No public manufacturer download for an exact match was identified. Worker session lasted 88 seconds.",
+  "stage": "Research",
+  "scope": "Machine",
+  "status": "Reconstructed",
+  "date": "2026-12-12",
+  "start": null,
+  "end": null,
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "logged": "2026-12-12T15:21:21+10:00"
+}

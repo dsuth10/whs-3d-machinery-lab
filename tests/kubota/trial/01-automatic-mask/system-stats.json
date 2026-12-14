@@ -1,0 +1,71 @@
+﻿{
+    "system":  {
+                   "os":  "win32",
+                   "ram_total":  68483510272,
+                   "ram_free":  27959726080,
+                   "comfyui_version":  "0.47.3",
+                   "required_frontend_version":  "1.59.15",
+                   "installed_templates_version":  "0.11.126",
+                   "required_templates_version":  "0.11.126",
+                   "comfy_package_versions":  [
+                                                  {
+                                                      "name":  "comfyui-frontend-package",
+                                                      "installed":  "1.61.16",
+                                                      "required":  "1.59.15"
+                                                  },
+                                                  {
+                                                      "name":  "comfyui-workflow-templates",
+                                                      "installed":  "0.11.126",
+                                                      "required":  "0.11.126"
+                                                  },
+                                                  {
+                                                      "name":  "comfyui-embedded-docs",
+                                                      "installed":  "0.5.18",
+                                                      "required":  "0.5.18"
+                                                  },
+                                                  {
+                                                      "name":  "comfy-aimdo",
+                                                      "installed":  "0.6.0",
+                                                      "required":  "0.6.0"
+                                                  },
+                                                  {
+                                                      "name":  "comfy-kitchen",
+                                                      "installed":  "0.2.42",
+                                                      "required":  "0.2.42"
+                                                  }
+                                              ],
+                   "python_version":  "3.13.12 (main, Feb 12 2026, 00:38:53) [MSC v.1944 64 bit (AMD64)]",
+                   "pytorch_version":  "2.12.1+cu130",
+                   "embedded_python":  false,
+                   "deploy_environment":  "local-desktop2-standalone",
+                   "argv":  [
+                                "ComfyUI\\main.py",
+                                "--feature-flag",
+                                "show_signin_button=true",
+                                "--feature-flag",
+                                "enable_telemetry=true",
+                                "--enable-assets",
+                                "--enable-agent",
+                                "--enable-manager",
+                                "--extra-model-paths-config",
+                                "C:\\Users\\dsuth\\AppData\\Roaming\\Comfy Desktop\\instance-model-paths\\inst-1787919560065.yaml",
+                                "--input-directory",
+                                "C:\\Users\\dsuth\\AppData\\Local\\Comfy-Desktop\\ComfyUI-Shared\\input",
+                                "--output-directory",
+                                "C:\\Users\\dsuth\\AppData\\Local\\Comfy-Desktop\\ComfyUI-Shared\\output",
+                                "--port",
+                                "8189"
+                            ]
+               },
+    "devices":  [
+                    {
+                        "name":  "cuda:0 NVIDIA GeForce RTX 3080 : cudaMallocAsync",
+                        "type":  "cuda",
+                        "index":  0,
+                        "vram_total":  10736893952,
+                        "vram_free":  4765364694,
+                        "torch_vram_total":  1644167168,
+                        "torch_vram_free":  12169686
+                    }
+                ]
+}

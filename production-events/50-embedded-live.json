@@ -1,0 +1,20 @@
+{
+  "id": "50-embedded-live",
+  "worker": "Codex",
+  "title": "Verify rotation on the live lesson",
+  "evidence": "Release dfcbe98. Both models passed rotation, part picking and callout checks with WebGL, software rendering and secondary requests blocked after the hosting browser check. Verified all 47 assets.",
+  "stage": "Deployment",
+  "scope": "System",
+  "status": "Passed",
+  "date": "2026-12-12",
+  "start": "2026-12-12T18:23:04+10:00",
+  "end": "2026-12-12T18:29:40+10:00",
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 396.0,
+  "logged": "2026-12-12T18:30:01+10:00"
+}

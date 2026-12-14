@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D learning environments · Douglas Sutherland</title>
+<link rel="stylesheet" href="production/style.css"><link rel="stylesheet" href="project.css"></head>
+<body class="report"><header><a href="./">← 3D machinery pilot</a><a href="production/">Production dashboard</a></header>
+<main><small>Research notes · 12 December 2026</small><h1>3D learning environments</h1>
+<p>The <a href="lesson.html">generic forklift</a> and <a href="lesson.html?machine=toyota">8FG25</a> share one Three.js scene. The studio isolates the machine for inspection. The warehouse adds racks, cartons, markings and a pedestrian.</p>
+<h2>Try the sightline exercise</h2>
+<ol><li>Select <strong>Warehouse</strong>, then <strong>Driver’s seat</strong>. Predict where a pedestrian could be hidden.</li>
+<li>Choose <strong>Overhead</strong> to locate the pedestrian. Return to the seat and choose <strong>Move cartons</strong>. Compare what you can see.</li>
+<li>Choose <strong>Sightline</strong> to mark a direction in blue. Choose <strong>Rear swing</strong> and drag the slider. The orange sector illustrates how the rear moves around a fixed pivot.</li></ol>
+<p>The colours are teaching aids. This exercise does not calculate blind spots, steering geometry or safe distances.</p>
+<h2>Compare two other settings</h2>
+<p>In either forklift lesson choose <strong>Loading dock</strong>. Use <strong>Move truck</strong> to compare an obstructed view with the view after the truck moves. Switch to <strong>Overhead</strong> to locate the figure.</p>
+<p>In the <a href="digger.html">excavator lesson</a>, choose <strong>Yard</strong> and compare <strong>Cab view</strong> with <strong>Overhead view</strong>. Try <strong>Construction yard observation</strong> under Explore parts. Select <strong>Sweep layer</strong> and adjust the arm. The orange circle changes with the radius of the bucket edge. The teal reference stays fixed.</p>
+<h2>What to build and what to reuse</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Best use in the demonstration</th>
+<th>Trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Procedural Three.js</td>
+<td>Create the floor, walls, markings and studio lighting. Store positions and dimensions in metres so an aisle can be widened without editing a model.</td>
+<td>Simple geometry is quick to change. Detailed props take more work. <a href="https://threejs.org/docs/pages/RoomEnvironment.html">RoomEnvironment</a></td>
+</tr>
+<tr>
+<td>Modular Blender assets</td>
+<td>Export the forklift and bespoke props as separate GLBs. Preserve part names and pivots for selection and animation.</td>
+<td>Check scale, materials and pivots after export. <a href="https://docs.blender.org/manual/en/3.3/addons/import_export/scene_gltf2.html">Blender glTF export</a> and <a href="https://threejs.org/docs/pages/GLTFLoader.html">Three.js GLTFLoader</a></td>
+</tr>
+<tr>
+<td>Existing warehouse kit</td>
+<td>Select a rack bay, pallet and cartons. The publisher lists individual GLBs in metres under CC0.</td>
+<td>The publisher describes AI-generated assets. Inspect shapes, labels, dimensions and origins before use. <a href="https://3dassets.dev/packs/hardware-store-and-diy-warehouse">Hardware Store and DIY Warehouse</a></td>
+</tr>
+<tr>
+<td>Panorama</td>
+<td>Introduce a real workplace from a fixed viewpoint or provide a distant backdrop.</td>
+<td>A photograph alone lacks the depth needed to see around a rack from another position. Model nearby obstructions in 3D. <a href="https://ggnome.com/doc/pano2vr/toc/">Pano2VR tours and hotspots</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Try a turn at a warehouse corner</h2>
+<ol>
+<li>Open the <a href="lesson.html">forklift</a>, select Path lab and choose Warehouse corner. The exercise places a stationary pedestrian beyond a stack of cartons at the end of a rack. Let the learner switch between an overhead camera and the operator’s seat at the same point in the turn.</li>
+<li>Move the forklift with Run illustration, Pause or the position slider. Ask the learner to predict which area the rear will pass through before revealing the answer.</li>
+<li>Choose Reveal sweep to see sampled strips for the rear and fork tips. These approximate traces omit the spaces between them. A single radius cannot describe every part of the vehicle.</li>
+<li>Compare the model’s bounding boxes with the stack. Three rays from the seat test whether the cartons intersect sample lines to the pedestrian. The test excludes the mast, racks and other obstructions. A single blocked point cannot establish that a person is completely hidden. <a href="https://threejs.org/docs/pages/Raycaster.html">Three.js Raycaster</a></li>
+<li>Choose View from seat, then Shift stack. Replay the same path and compare how many of the three lines intersect the cartons. The exercise is unscored.</li>
+</ol>
+<p>The route, eye position and overlays are illustrative. A measured clearance or visibility claim requires a verified machine configuration, load, steering path and site layout. Keep the original research identifiers FL-02, FL-06, FL-07 and FL-08 when linking the exercise to the <a href="machinery.html">forklift hotspot map</a>.</p>
+<h2>Reuse and testing</h2>
+<p>The warehouse uses the named Blender models. The <a href="./#compare">separate comparison viewer</a> shows the AI and hybrid meshes. Try selecting the tyre in both lessons to see how each machine supplies its own part position.</p>
+<p>Keep environment layout, machinery and lesson data separate. The environment supplies floor level, object placements, obstructions and scene landmarks. The machinery supplies dimensions, parts and camera anchors. The lesson supplies the route, prompts, visible layers and feedback.</p>
+<p>Load only selected props. Reuse identical meshes and materials for repeated racks to reduce draw calls. Check touch selection, label visibility, loading and smooth playback on a phone and computer. Keep targets independent of the input device so future headset controllers can select them. <a href="https://threejs.org/docs/pages/InstancedMesh.html">InstancedMesh</a>, <a href="https://threejs.org/docs/pages/OrbitControls.html">OrbitControls</a> and <a href="https://threejs.org/docs/pages/WebXRManager.html">WebXRManager</a></p>
+<p>Browser tests covered desktop, tablet and phone layouts, including simulated touch. Try the <a href="lesson.html">loading dock</a> and <a href="digger.html">construction yard</a> as well. Real devices, headset controls and measured geometry still require review.</p>
+</main><footer><a href="./#research">Return to the project library</a></footer></body></html>

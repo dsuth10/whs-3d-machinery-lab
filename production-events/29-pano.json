@@ -1,0 +1,20 @@
+{
+  "id": "29-pano",
+  "worker": "Luna",
+  "title": "Pano2VR and Object2VR review",
+  "evidence": "Official documentation confirms Pano2VR GLB orbit and Object2VR image sequences. Hands-on comparison pending.",
+  "stage": "Research",
+  "scope": "System",
+  "status": "Recorded",
+  "date": "2026-12-12",
+  "start": "2026-12-12T16:06:27+10:00",
+  "end": "2026-12-12T16:07:47+10:00",
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 80.0,
+  "logged": "2026-12-12T16:14:30+10:00"
+}

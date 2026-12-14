@@ -1,0 +1,195 @@
+{
+  "source_targets_mm": {
+    "wheelbase": 3350,
+    "tread_centre_spacing": 2140,
+    "loaded_width_over_tyres": 2824,
+    "rops_height": 3456,
+    "hood_height": 2695,
+    "beacon_height": 3736,
+    "axle_centre_height": 734,
+    "rear_axle_to_hitch": 1675,
+    "rear_axle_to_counterweight": 1942,
+    "bare_length": 6797,
+    "level_bucket_length": 8238,
+    "bucket_width": 2927,
+    "belly_guard_clearance": 354
+  },
+  "native_mm": {
+    "wheelbase": 3350.0,
+    "tread_centre_spacing": 2140.0,
+    "loaded_width_over_tyres": 2824.0,
+    "rops_height": 3456.0,
+    "hood_height": 2695.0,
+    "beacon_height": 3736.0,
+    "axle_centre_height": 734.0,
+    "rear_axle_to_hitch": 1675.0,
+    "rear_axle_to_counterweight": 1942.0,
+    "bare_length": 6797.0,
+    "level_bucket_length": 8238.0,
+    "bucket_width": 2927.0,
+    "bucket_pin_height_in_study_pose": 624.0,
+    "belly_guard_clearance": 354.0,
+    "measured_tyre_vertical_height": 1541.592,
+    "exhaust_height": 3408.0
+  },
+  "glb_reimport_mm": {
+    "wheelbase": 3350.0,
+    "tread_centre_spacing": 2140.0,
+    "loaded_width_over_tyres": 2824.0,
+    "rops_height": 3456.0,
+    "hood_height": 2695.0,
+    "beacon_height": 3736.0,
+    "axle_centre_height": 734.0,
+    "rear_axle_to_hitch": 1675.0,
+    "rear_axle_to_counterweight": 1942.0,
+    "bare_length": 6797.0,
+    "level_bucket_length": 8238.0,
+    "bucket_width": 2927.0,
+    "bucket_pin_height_in_study_pose": 624.0,
+    "belly_guard_clearance": 354.0,
+    "measured_tyre_vertical_height": 1541.592,
+    "exhaust_height": 3408.0
+  },
+  "pivots": {
+    "rear_frame": {
+      "parent": null,
+      "origin_blender_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_gltf": null
+    },
+    "front_frame": {
+      "parent": "rear_frame",
+      "origin_blender_m": [
+        0.0,
+        0.0,
+        0.966
+      ],
+      "axis_gltf": "+Y"
+    },
+    "rear_axle_oscillation": {
+      "parent": "rear_frame",
+      "origin_blender_m": [
+        1.675,
+        0.0,
+        0.734
+      ],
+      "axis_gltf": "+X"
+    },
+    "front_axle": {
+      "parent": "front_frame",
+      "origin_blender_m": [
+        -1.675,
+        0.0,
+        0.734
+      ],
+      "axis_gltf": null
+    },
+    "lift_arms": {
+      "parent": "front_frame",
+      "origin_blender_m": [
+        -0.696,
+        0.0,
+        1.963
+      ],
+      "axis_gltf": "-Z"
+    },
+    "tilt_bellcrank": {
+      "parent": "lift_arms",
+      "origin_blender_m": [
+        -2.323,
+        0.0,
+        1.445
+      ],
+      "axis_gltf": "-Z"
+    },
+    "bucket": {
+      "parent": "lift_arms",
+      "origin_blender_m": [
+        -3.043,
+        0.0,
+        0.624
+      ],
+      "axis_gltf": "-Z"
+    },
+    "tilt_link": {
+      "parent": "tilt_bellcrank",
+      "origin_blender_m": [
+        -2.657,
+        0.0,
+        1.063
+      ],
+      "axis_gltf": "-Z"
+    },
+    "wheel_front_left": {
+      "parent": "front_axle",
+      "origin_blender_m": [
+        -1.675,
+        -1.07,
+        0.734
+      ],
+      "axis_gltf": "-Z"
+    },
+    "wheel_front_right": {
+      "parent": "front_axle",
+      "origin_blender_m": [
+        -1.675,
+        1.07,
+        0.734
+      ],
+      "axis_gltf": "-Z"
+    },
+    "wheel_rear_left": {
+      "parent": "rear_axle_oscillation",
+      "origin_blender_m": [
+        1.675,
+        -1.07,
+        0.734
+      ],
+      "axis_gltf": "-Z"
+    },
+    "wheel_rear_right": {
+      "parent": "rear_axle_oscillation",
+      "origin_blender_m": [
+        1.675,
+        1.07,
+        0.734
+      ],
+      "axis_gltf": "-Z"
+    }
+  },
+  "mesh_nodes": 366,
+  "total_nodes": 389,
+  "triangles": 169834,
+  "material_count": 24,
+  "glb_bytes": 5707340,
+  "blend_bytes": 1295501,
+  "build_start_aest": "2026-12-13T21:54:34.334+10:00",
+  "geometry_checked_aest": "2026-12-13T21:54:38.637+10:00",
+  "glb_exported_aest": "2026-12-13T21:54:39.486+10:00",
+  "native_saved_aest": "2026-12-13T21:54:39.625+10:00",
+  "verify_end_aest": "2026-12-13T21:54:40.716+10:00",
+  "elapsed_s": 6.383,
+  "hero_render": {
+    "start_aest": "2026-12-13T21:54:42.601+10:00",
+    "end_aest": "2026-12-13T21:55:04.637+10:00",
+    "elapsed_s": 22.035,
+    "bytes": 205763
+  },
+  "camera_conservative_screen_bounds_xy": [
+    0.1034,
+    0.8659,
+    0.0793,
+    0.9201
+  ],
+  "native_pivot_witness_displacement_mm": {
+    "front_frame": 424.54,
+    "rear_axle_oscillation": 93.35,
+    "lift_arms": 329.92,
+    "tilt_bellcrank": 61.96,
+    "bucket": 211.76
+  },
+  "final_native_qa_aest": "2026-12-13T21:55:32.681+10:00"
+}

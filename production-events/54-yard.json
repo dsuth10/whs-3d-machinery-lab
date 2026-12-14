@@ -1,0 +1,20 @@
+{
+  "id": "54-yard",
+  "worker": "Luna",
+  "title": "Stage the construction yard",
+  "evidence": "Direct website writes unavailable in worker workspace. Switched to staged files and passed static checks. Coordinator integrated the yard and revised the sweep overlay.",
+  "stage": "Content",
+  "scope": "Machine",
+  "status": "Recorded",
+  "date": "2026-12-12",
+  "start": "2026-12-12T22:07:43+10:00",
+  "end": "2026-12-12T22:11:35+10:00",
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 232.0,
+  "logged": "2026-12-12T22:18:00+10:00"
+}

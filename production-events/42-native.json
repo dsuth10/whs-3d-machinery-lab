@@ -1,0 +1,20 @@
+{
+  "id": "42-native",
+  "worker": "Sol · Blender",
+  "title": "Editable excavator study",
+  "evidence": "Created native Blender geometry collections and four pivot controls. Original GLB preserved. Final scripted build and save only.",
+  "stage": "Modelling",
+  "scope": "Machine",
+  "status": "Recorded",
+  "date": "2026-12-12",
+  "start": "2026-12-12T17:09:33.871000+10:00",
+  "end": "2026-12-12T17:09:34.736000+10:00",
+  "compute": 0.865,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 0.865,
+  "logged": "2026-12-12T17:12:38+10:00"
+}

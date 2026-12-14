@@ -1,0 +1,20 @@
+{
+  "id": "35-meeting",
+  "worker": "Codex",
+  "title": "Offline presentation checks",
+  "evidence": "A single-page guide includes five links and a QR code. Decoded the QR from the rendered document and confirmed the public lesson address.",
+  "stage": "Content",
+  "scope": "System",
+  "status": "Passed",
+  "date": "2026-12-12",
+  "start": "2026-12-12T16:14:47+10:00",
+  "end": "2026-12-12T16:15:41+10:00",
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 54.0,
+  "logged": "2026-12-12T16:20:33+10:00"
+}

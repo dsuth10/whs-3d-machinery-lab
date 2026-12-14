@@ -1,0 +1,19 @@
+{
+  "id": "66-player",
+  "worker": "Codex",
+  "title": "Connect the camera to the scroll position",
+  "evidence": "Added manual seeking, reverse and double-speed playback, side entrances and reduced-motion controls. The asset viewer uses the three exported GLBs. Production entries feed the filterable timeline.",
+  "stage": "Design",
+  "scope": "System",
+  "status": "Recorded",
+  "date": "2026-12-13",
+  "start": null,
+  "end": null,
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "logged": "2026-12-13T20:41:16+10:00"
+}

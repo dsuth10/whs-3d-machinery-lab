@@ -1,0 +1,20 @@
+{
+  "id": "88-cat-motion",
+  "worker": "Blender operator",
+  "title": "Rig Cat 950 hydraulics and verify 11 poses",
+  "evidence": "Preserved the original model and exported a motion-ready GLB with rigid barrel and rod frames on all five cylinders, 13 tracking anchors, 0.000 mm delta on 14 rest dimensions, and zero rod separation across full lift, dump, steering and rear-axle poses.",
+  "stage": "Refinement",
+  "scope": "Machine",
+  "status": "Passed",
+  "date": "2026-12-14",
+  "start": "2026-12-14T09:16:32+10:00",
+  "end": "2026-12-14T09:16:40+10:00",
+  "compute": 7.571,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": 169834.0,
+  "bytes": 5706236.0,
+  "elapsed": 8.0,
+  "logged": "2026-12-14T09:25:17+10:00"
+}

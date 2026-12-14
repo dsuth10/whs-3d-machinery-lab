@@ -1,0 +1,87 @@
+[
+  [
+    "Purpose",
+    "Build a repeatable production workflow",
+    "Demonstrate it first with a forklift so the next machine can reuse the viewer and lesson structure."
+  ],
+  [
+    "Learning",
+    "Offer three modes",
+    "Exploration, guided inspection and scenario assessment use one machine."
+  ],
+  [
+    "Delivery",
+    "Start in the browser",
+    "Support mouse and touch first. Extend to VR and then Storyline and Rise."
+  ],
+  [
+    "Hosting",
+    "Use douglassutherland.com",
+    "A direct web link makes the demonstration easy to share."
+  ],
+  [
+    "Access",
+    "Allow public access",
+    "Anyone with the link can open it and pass it on. No advertising is planned."
+  ],
+  [
+    "Fidelity",
+    "Start generic and progress to a specific model",
+    "Test the workflow before verifying the geometry of an exact configuration."
+  ],
+  [
+    "Comparison",
+    "Test three modelling routes",
+    "Compare procedural Blender, image-based ComfyUI and a Blender refinement of the same generated mesh."
+  ],
+  [
+    "References",
+    "Share one reference pack",
+    "Give both operators the same images, dimensions, drawings and component inventory."
+  ],
+  [
+    "Milestone",
+    "Prioritise a working generic demo",
+    "Aim for both models and a production walkthrough. Protect all three learning modes in the first release."
+  ],
+  [
+    "Viewer",
+    "Build in Three.js",
+    "Control the interactions and extend the viewer. Evaluate Pano2VR separately."
+  ],
+  [
+    "Reuse",
+    "Load machinery packages",
+    "Keep GLB models, media and JSON lesson data independent of the viewer. A visual editor can follow."
+  ],
+  [
+    "Hotspots",
+    "Change prompts by learning mode",
+    "Each component can have its own camera, explanation, media, assessment and reviewed feedback."
+  ],
+  [
+    "Hazards",
+    "Make spatial layers selectable",
+    "Compare the operator and external views. Start with overlays and animations before interactive simulation."
+  ],
+  [
+    "Setting",
+    "Swap environments",
+    "Use the studio for inspection and a warehouse for spatial scenarios. Reuse suitable scenery."
+  ],
+  [
+    "Production",
+    "Automate repeatable steps",
+    "Generate draft geometry and lessons, then have a person verify the details before release."
+  ],
+  [
+    "Scope",
+    "Demonstrate custom AI creation",
+    "Show the path from images and specifications to an original asset, including corrections."
+  ],
+  [
+    "Evidence",
+    "Measure production from the outset",
+    "Distinguish one-off system work from each machine’s costs. Record failed trials and separate machine time from human review."
+  ]
+]

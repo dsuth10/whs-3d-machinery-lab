@@ -1,0 +1,20 @@
+{
+  "id": "18-review",
+  "worker": "Sol · Blender",
+  "title": "Reverse view of the repeat",
+  "evidence": "At 3,830 mm length the repeat is about 1,329 mm wide and 2,298 mm high. The reference is 1,330 mm wide and 2,290 mm high. The long axis changed and the generated rear has two invented slots. The import retained 66,934 triangles.",
+  "stage": "Verification",
+  "scope": "Machine",
+  "status": "Recorded",
+  "date": "2026-12-12",
+  "start": "2026-12-12T15:27:15.152000+10:00",
+  "end": "2026-12-12T15:27:17.360000+10:00",
+  "compute": 2.208,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 2.208,
+  "logged": "2026-12-12T15:28:10+10:00"
+}

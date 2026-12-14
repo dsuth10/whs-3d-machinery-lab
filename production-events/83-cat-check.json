@@ -1,0 +1,19 @@
+{
+  "id": "83-cat-check",
+  "worker": "Codex",
+  "title": "Measure the exported Cat 950",
+  "evidence": "Independent mesh and pivot checks confirm 8,238 mm length, 2,927 mm width, 3,736 mm beacon height and 3,350 mm wheelbase. The static study still needs linkage travel and clearance review.",
+  "stage": "Verification",
+  "scope": "Machine",
+  "status": "Passed",
+  "date": "2026-12-13",
+  "start": null,
+  "end": null,
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "logged": "2026-12-13T21:55:19+10:00"
+}

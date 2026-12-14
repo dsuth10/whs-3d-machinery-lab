@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build a scissor lift · Machinery workshop</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10151a;color:#f8fafb;font:16px/1.55 system-ui,sans-serif}
+main,nav{width:min(1120px,90%);margin:auto}nav{display:flex;justify-content:space-between;gap:1rem;padding:1.25rem 0;border-bottom:1px solid #39414b}
+a{color:inherit;text-underline-offset:4px}a:hover,small,output{color:#ffca47}
+h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.052em;line-height:1.05}h1{font-size:clamp(2.6rem,6.2vw,5rem)}h2{font-size:clamp(2rem,4vw,3.7rem)}
+small{display:block;font:bold .77rem/1.45 monospace;text-transform:uppercase;letter-spacing:.12em;margin-bottom:.7rem}
+p{color:#c2ccd4;margin-top:.65rem;max-width:66ch}
+header{padding:3rem 0 1.8rem}
+.lab{display:grid;grid-template-columns:1.05fr 1fr;background:#1b232b}
+svg{width:100%;height:100%;max-height:610px;display:block;background:#101e29}
+.panel{align-self:center;padding:clamp(1.2rem,3vw,2.6rem)}
+button{border:1px solid #748495;color:white;background:transparent;padding:.6rem .92rem;font:inherit;font-weight:bold;cursor:pointer}
+button[aria-pressed=true],button:hover{background:#ffca47;color:#111;border-color:#ffca47}
+.steps{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.2rem 0}
+h3{font-size:1.4rem;letter-spacing:-.025em}
+label{display:flex;justify-content:space-between;margin-top:1.2rem;font-weight:bold}
+input{width:100%;height:28px;margin:0;accent-color:#ffca47;cursor:pointer}
+.panel a{display:inline-block;margin-top:1.4rem}
+aside{padding:1.5rem 0 4rem;color:#becbd5}
+#list{scroll-margin:2rem}
+.cards{margin:2rem 0 4rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));gap:1rem}
+article{padding:1.5rem;background:#1b232b;border-top:2px solid #5b7180}
+article a{display:inline-block;margin:1rem .75rem 0 0}
+@media(max-width:730px){.lab{display:block}svg{height:42svh;min-height:310px}header{padding:1.6rem 0}nav{font-size:.88rem}.panel{padding:1rem}.steps{margin:.65rem 0}button{padding:.45rem .6rem}}
+</style><link rel="stylesheet" href="nav.css">
+</head><body>
+<nav class="whs-nav" data-theme="dark" aria-label="Primary navigation"><div class="whs-nav-inner"><a class="whs-brand" href="./">WHS 3D Lab</a><div class="whs-links"><a href="./">Overview</a><a href="library.html#lessons">Lessons</a><a href="library.html#machines" aria-current="page">Machines</a><a href="library.html#research">Research</a><a href="production/">Production</a></div></div></nav>
+
+<main><header><small>Build walkthrough &nbsp; / &nbsp; Genie GS-1932</small><h1>Build a scissor lift</h1>
+<p>Start with the wheelbase. Add the crossed arms, then check how far the platform travels. Use this side view to rehearse the build in Blender.</p></header>
+<div class="lab">
+<svg viewBox="0 0 460 610" role="img" aria-label="Schematic side elevation of a scissor lift and platform floor scale in metres">
+<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse" y="5"><path d="M0 40V0H40" fill="none" stroke="#244050"/></pattern></defs>
+<rect width="460" height="610" fill="url(#grid)"/>
+<g fill="#aad0e7" font-family="monospace" font-size="14"><text x="23" y="30">SIDE / m</text><g id="ticks"></g></g>
+<path d="M40 565H430" stroke="#98aeba" stroke-width="2"/>
+<g transform="translate(122 565) scale(80 -80)">
+<rect y=".14" width="1.88" height=".31" fill="#198ad0" rx=".04"/>
+<rect x=".08" y=".42" width="1.72" height=".13" fill="#7091a3"/>
+<g id="arms"></g>
+<g id="platform">
+<path d="M0 0V1.1H1.88V0M0 .55H1.88M.65 0V1.1M1.3 0V1.1" fill="none" stroke="#50b9ff" stroke-width=".04"/>
+<rect y="-.08" width="1.88" height=".15" fill="#268bca"/>
+<g id="deck"><path d="M0 0V1.1H.91V0M0 .55H.91" fill="none" stroke="#ffcb55" stroke-width=".04"/><rect width=".91" height=".08" fill="#ffcb55"/></g></g>
+<g fill="#192027" stroke="#8ea3af" stroke-width=".04"><circle cx=".165" cy=".165" r=".15"/><circle cx="1.715" cy=".165" r=".15"/></g>
+<g fill="#ccd6dc"><circle cx=".165" cy=".165" r=".06"/><circle cx="1.715" cy=".165" r=".06"/></g></g>
+<g id="marker"><path d="M40 0H445" stroke="#ffca47" stroke-dasharray="5 5"/><text id="height" x="444" y="-9" fill="#ffca47" font-family="monospace" font-size="17" text-anchor="end"/></g>
+<path d="M135 579v12m0-6h124m0-6v12" stroke="#a9baca"/><text x="197" y="604" text-anchor="middle" font-family="monospace" fill="#dae9f0">1.55 m</text>
+</svg>
+<div class="panel"><small>01–03 / Select a build stage</small>
+<div class="steps"><button>1 Base</button><button>2 Arms</button><button>3 Deck</button></div>
+<h3 id="step"></h3><p id="explain"></p>
+<label for="lift">Floor height <output id="floor"></output></label><input id="lift" type="range" min="89" max="564" value="328">
+<label for="extend">Deck extension <output id="distance"></output></label><input id="extend" type="range" min="0" max="91" value="0">
+<p id="length"></p><button id="reset">Start from the base</button><br>
+<a href="https://www.genielift.com/docs/default-source/product-specifications/slab-scissor-lifts-%28ansi%29-or-electric-and-bi-energy-lifts-%28ce%29/en-au/2026/gs-1932-product-specifications-2026-en-au.pdf#page=1" target="_blank" rel="noopener noreferrer">Check the drawing · Genie Australia, p. 1 ↗</a></div></div>
+<aside>Standard GS-1932 with fixed rails. The floor rises 4.75 m. The published 7.64 m working height includes a 2 m allowance for a person. The diagram uses illustrative link lengths, pivots and wheel sizes. It demonstrates modelling concepts only.</aside>
+<section style="border-left:3px solid #ffca47;padding:0 1.5rem;margin-bottom:4rem"><small>Inside the Blender rehearsal</small><h3>How we checked the movement</h3><p>Three crossed pairs on each side give 12 links. In the rehearsal each link stays 1.82 m long as the platform rises. We checked 719 positions through the lift, extension and return. All four corners of the floor stayed level in the model.</p><p>The arm length is a modelling assumption. The measured floor heights and deck extension come from the specification sheet. The check tests the animation’s internal consistency. It does not establish the real machine’s clearances.</p></section>
+<section id="list"><small>Research notebook / animation candidates</small><h2>What could we build next?</h2>
+<p>Each study pairs a movement with its source and the detail we still need to check. The two Genie boom lifts have different specifications.</p><div class="cards"><article><small>Static Blender model</small><h3>Cat 950 wheel loader</h3><p>Track the bucket pin through a 9.8 s cycle. Verify hydraulic travel before animating the lift.</p><a href="https://www.cat.com/en_AU/products/new/equipment/wheel-loaders/medium-wheel-loaders/130307.html" target="_blank" rel="noopener noreferrer">Source ↗</a><a href="cat-950.html">Open model →</a></article>
+<article><small>Build walkthrough</small><h3>Genie GS-1932</h3><p>Use a level floor as the reference for the 4.75 m rise. Confirm the actual arm and slider geometry before detailed rigging.</p><a href="https://www.genielift.com/docs/default-source/product-specifications/slab-scissor-lifts-%28ansi%29-or-electric-and-bi-energy-lifts-%28ce%29/en-au/2026/gs-1932-product-specifications-2026-en-au.pdf#page=1" target="_blank" rel="noopener noreferrer">Source ↗</a></article>
+<article><small>Reference available</small><h3>Genie Z-45/25J RT</h3><p>Trace the platform along the reach diagram. Use the 2019 RT configuration and verify boom offsets and levelling.</p><a href="https://www.genielift.com/docs/default-source/product-specifications/articulated-boom-lift/en-au/z-4525j-rt-product-specifications-2019.pdf#page=1" target="_blank" rel="noopener noreferrer">Source ↗</a></article>
+<article><small>Reference available</small><h3>Kubota SVL75-3</h3><p>Follow the lift arms on a standard-track compact loader. Check the 3,117 mm maximum hinge height and intermediate path.</p><a href="https://media.kubota.io/uploads/SVL75_3_KAU_low-2.pdf#page=12" target="_blank" rel="noopener noreferrer">Source ↗</a></article>
+<article><small>Resolve reach first</small><h3>Genie Z-45/25J DC</h3><p>Compare the electric boom with the RT. Resolve the 6.75 m and 7.65 m horizontal reach figures with Genie before deciding the geometry.</p><a href="https://www.genielift.com/docs/default-source/product-specifications/articulated-boom-lift/en-au/2025/z-4525j-dc-product-specifications-2025.pdf#page=1" target="_blank" rel="noopener noreferrer">Source ↗</a><a href="https://www.genielift.com/en-au/EWP-products/articulated-boom-lifts/z-45-25j-dc" target="_blank" rel="noopener noreferrer">Product page ↗</a></article>
+<article><small>Drawing needed</small><h3>Manitou MT 625 H</h3><p>Animate telescopic extension separately from boom lift. Obtain the matching dimensioned drawing and load chart.</p><a href="https://www.manitou.com/en-AU/our-machines/fixed-telehandlers/mt-625-h" target="_blank" rel="noopener noreferrer">Source ↗</a></article>
+<article><small>Confirm variant</small><h3>JCB 3CX</h3><p>Move from the front loader to the backhoe and show the difference in bucket motion. Match the Australian variant to its drawing first.</p><a href="https://www.jcb.com/en-AU/products/machines/backhoe-loaders/3cx/" target="_blank" rel="noopener noreferrer">Source ↗</a></article>
+</div></section></main>
+<script>
+const $=id=>document.getElementById(id),buttons=[...document.querySelectorAll('.steps button')];
+let stage=2;
+const notes=[
+ ['Set the scale','Use metres in Blender. Block out a 1.88 m × 0.81 m machine and place the axles 1.55 m apart. Compare the outer size with the drawing.'],
+ ['Connect the arms','Count three pairs of crossed links in the drawing. Place the pivots before adding detail. As the crossed links open, their ends slide inward. Drag the height control and watch the gap change.'],
+ ['Keep the deck level','Raise the floor from 0.89 m to 5.64 m. Extend the yellow section independently. Reverse both controls to check the return path.']
+];
+$('ticks').innerHTML=Array.from({length:7},(_,i)=>'<text x="20" y="'+(570-i*80)+'">'+i+'</text>').join('');
+function draw(){
+ const h=Number($('lift').value)/100,e=Number($('extend').value)/100;
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===stage));
+ $('step').textContent=notes[stage][0]; $('explain').textContent=notes[stage][1];
+ $('lift').disabled=stage===0; $('extend').disabled=stage!==2;
+ $('floor').textContent=stage?h.toFixed(2)+' m':'—';
+ $('distance').textContent=stage===2?e.toFixed(2)+' m':'—';
+ $('length').textContent=stage===2?'Overall length '+(1.88+e).toFixed(2)+' m.':'';
+ const rise=(h-.63)/3,span=Math.sqrt(1.82**2-rise**2),x=.032;
+ let links='';
+ for(let i=0;i<3;i++){
+  const y=.55+i*rise;
+  links+='<path d="M'+x+' '+y+'l'+span+' '+rise+'" stroke="#739bb5" stroke-width=".07"/><path d="M'+(x+span)+' '+y+'l-'+span+' '+rise+'" stroke="#d6e7ec" stroke-width=".065"/>';
+  for(const [a,b] of [[x,y],[x+span,y],[x+span/2,y+rise/2]])links+='<circle cx="'+a+'" cy="'+b+'" r=".038" fill="#102b40" stroke="#91aec3" stroke-width=".012"/>';
+ }
+ $('arms').innerHTML=stage?links:'';
+ $('platform').style.display=stage===2?'':'none';
+ $('platform').setAttribute('transform','translate(0 '+h+')');
+ $('deck').setAttribute('transform','translate('+(.97+e)+' 0)');
+ $('marker').style.display=stage?'':'none';
+ $('marker').setAttribute('transform','translate(0 '+(565-80*h)+')');
+ $('height').textContent=h.toFixed(2)+' m';
+}
+buttons.forEach((b,i)=>b.onclick=()=>{stage=i;draw()});
+$('reset').onclick=()=>{stage=0;$('lift').value=89;$('extend').value=0;draw()};
+$('lift').oninput=$('extend').oninput=draw;draw();
+</script></body></html>

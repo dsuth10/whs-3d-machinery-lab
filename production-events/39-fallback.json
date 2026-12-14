@@ -1,0 +1,20 @@
+{
+  "id": "39-fallback",
+  "worker": "Codex",
+  "title": "No WebGL fallback",
+  "evidence": "At 320 px with networking and WebGL disabled, both lesson images loaded and keyboard activation reached all three correct scenario responses.",
+  "stage": "Verification",
+  "scope": "System",
+  "status": "Passed",
+  "date": "2026-12-12",
+  "start": "2026-12-12T16:23:14+10:00",
+  "end": "2026-12-12T16:23:35+10:00",
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 21.0,
+  "logged": "2026-12-12T16:27:13+10:00"
+}

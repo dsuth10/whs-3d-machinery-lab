@@ -1,0 +1,19 @@
+{
+  "id": "04-preview",
+  "worker": "Sol · ComfyUI",
+  "title": "Local API check",
+  "evidence": "A 16 × 16 image passed through the queue and returned a verified PNG. This measures preview processing only.",
+  "stage": "Verification",
+  "scope": "System",
+  "status": "Passed",
+  "date": "2026-12-12",
+  "start": null,
+  "end": null,
+  "compute": 0.053,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": 505.0,
+  "logged": "2026-12-12T15:21:21+10:00"
+}

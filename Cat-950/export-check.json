@@ -1,0 +1,70 @@
+{
+  "file": "Cat-950.glb",
+  "sha256": "fe3f971e0bf0dc1aead60db1573cf0a95f4c33e9a8956e4bc964b3b76a4ed69c",
+  "bytes": 5707340,
+  "triangles": 169834,
+  "instances": 366,
+  "reference": "AEXQ4424-00 pp. 4 and 11, Standard Lift, 3.1 m³ GP pin-on BOCE",
+  "dimensions_mm": {
+    "overall length": {
+      "target": 8238,
+      "measured": 8238.0,
+      "delta": 0.0
+    },
+    "overall height including beacon": {
+      "target": 3736,
+      "measured": 3736.0,
+      "delta": -0.0
+    },
+    "overall width including cutting edge": {
+      "target": 2927,
+      "measured": 2927.0,
+      "delta": 0.0
+    },
+    "lowest surface": {
+      "target": 0,
+      "measured": 0.0,
+      "delta": 0.0
+    },
+    "wheelbase": {
+      "target": 3350,
+      "measured": 3350.0,
+      "delta": -0.0
+    },
+    "rear axle to hitch": {
+      "target": 1675,
+      "measured": 1675.0,
+      "delta": -0.0
+    },
+    "front track": {
+      "target": 2140,
+      "measured": 2140.0,
+      "delta": 0.0
+    },
+    "front left axle height": {
+      "target": 734,
+      "measured": 734.0,
+      "delta": 0.0
+    },
+    "front right axle height": {
+      "target": 734,
+      "measured": 734.0,
+      "delta": 0.0
+    },
+    "rear track": {
+      "target": 2140,
+      "measured": 2140.0,
+      "delta": 0.0
+    },
+    "rear left axle height": {
+      "target": 734,
+      "measured": 734.0,
+      "delta": 0.0
+    },
+    "rear right axle height": {
+      "target": 734,
+      "measured": 734.0,
+      "delta": 0.0
+    }
+  }
+}

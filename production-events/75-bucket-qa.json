@@ -1,0 +1,19 @@
+{
+  "id": "75-bucket-qa",
+  "worker": "Codex",
+  "title": "Check tooth direction in the film and lesson",
+  "evidence": "The original attachment failed a direction test. All five teeth in the new export move towards the cab. Compared the embedded lesson with the corrected GLB, checked the side views, all seven hotspots, movement presets, playback and the close-up link. The linkage is illustrative and technical review remains pending.",
+  "stage": "Verification",
+  "scope": "Machine",
+  "status": "Passed",
+  "date": "2026-12-13",
+  "start": null,
+  "end": null,
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "logged": "2026-12-13T21:18:25+10:00"
+}

@@ -1,0 +1,50 @@
+﻿{
+    "phase":  "03-trellis-textured",
+    "started_aest":  "2026-12-12T16:04:33.5108511+10:00",
+    "status":  "success",
+    "prompt_id":  "2090b2a0-c514-4114-8833-73965b22a4cc",
+    "endpoint":  "http://127.0.0.1:8189",
+    "input":  {
+                  "file":  "tests/kubota/profile.jpg",
+                  "name":  "whs-kubota-profile-9cb7a7f40de12cb2.jpg",
+                  "sha256":  "9cb7a7f40de12cb22daa39bc68e30113f6611ab4f8871a6f4d645224fb039548",
+                  "bytes":  223292
+              },
+    "guide_mask":  {
+                       "file":  "tests/kubota/trial/foreground-guide.png",
+                       "name":  "whs-kubota-mask-4f83a4fa09da2a3d.png",
+                       "sha256":  "4f83a4fa09da2a3d619b5551f55920046b2c3e5357825ecbce9a5702e44bb457",
+                       "bytes":  13406
+                   },
+    "submitted_aest":  "2026-12-12T16:04:33.7150468+10:00",
+    "validation_warnings":  {
+
+                            },
+    "history_status":  "success",
+    "cached_nodes":  [
+                         "1",
+                         "2",
+                         "3",
+                         "4",
+                         "29",
+                         "31",
+                         "32"
+                     ],
+    "execution_start_aest":  "2026-12-12T16:04:33.7230000+10:00",
+    "execution_end_aest":  "2026-12-12T16:05:44.7770000+10:00",
+    "execution_ms":  71054,
+    "sampled_peak_gpu_mib":  9727,
+    "outputs":  {
+                    "kubota-kx080-4.glb":  {
+                                               "bytes":  5007076,
+                                               "sha256":  "79418ab89a08719a818d6e9922c272997ac01cc2f72fc3cdfc0dee5e7d90d0a2"
+                                           },
+                    "mask-preview.png":  53627,
+                    "model-input-preview.png":  239854,
+                    "glb-preview-01.png":  132288,
+                    "glb-preview-02.png":  105162,
+                    "glb-preview-03.png":  130791,
+                    "glb-preview-04.png":  114765
+                },
+    "finished_aest":  "2026-12-12T16:05:46.1924986+10:00"
+}

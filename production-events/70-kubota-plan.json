@@ -1,0 +1,19 @@
+{
+  "id": "70-kubota-plan",
+  "worker": "Codex",
+  "title": "Add the articulated excavator to the film",
+  "evidence": "Use the existing KX080-4 motion study. Keep the tracks stationary to make the turn visible. Add chapter selection and movement captions to the scroll timeline.",
+  "stage": "Design",
+  "scope": "System",
+  "status": "Recorded",
+  "date": "2026-12-13",
+  "start": null,
+  "end": null,
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "logged": "2026-12-13T21:03:14+10:00"
+}

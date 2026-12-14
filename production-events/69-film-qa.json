@@ -1,0 +1,19 @@
+{
+  "id": "69-film-qa",
+  "worker": "Codex",
+  "title": "Test the presentation in Edge",
+  "evidence": "The local 1,280 × 720 film has 148 frames at 24 fps. Checked scrolling, reverse, double speed, seeking, gallery controls, linked notes and stage filtering at 1,440 and 390 CSS pixels. A 1,024 pixel reduced-motion layout used manual controls. Physical devices remain untested.",
+  "stage": "Verification",
+  "scope": "System",
+  "status": "Passed",
+  "date": "2026-12-13",
+  "start": null,
+  "end": null,
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": 5079709.0,
+  "logged": "2026-12-13T20:45:09+10:00"
+}

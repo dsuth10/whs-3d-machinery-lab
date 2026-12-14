@@ -1,0 +1,20 @@
+{
+  "id": "20-release",
+  "worker": "Codex",
+  "title": "Website deployment and verification",
+  "evidence": "GitHub Actions passed. Hostinger served the expected deploy revision. All 23 assets matched after normalising text line endings and checking decoded PNGs. Tested seven pages at two browser widths and verified rotation, reset, download and filters.",
+  "stage": "Deployment",
+  "scope": "System",
+  "status": "Passed",
+  "date": "2026-12-12",
+  "start": "2026-12-12T15:41:33+10:00",
+  "end": "2026-12-12T15:47:30+10:00",
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 357.0,
+  "logged": "2026-12-12T15:47:36+10:00"
+}

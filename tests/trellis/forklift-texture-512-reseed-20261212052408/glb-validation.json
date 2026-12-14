@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "file": "forklift-texture-512-reseed-20261212052408_00001_.glb",
+  "bytes": 3008652,
+  "sha256": "daf25d444a28cce0b3d475f55f4079e1eb578824b0210754aab53c6b8f198c11",
+  "vertices_in_export": 62007,
+  "triangles": 66944,
+  "mesh_count": 1,
+  "primitive_count": 1,
+  "nodes": [
+    null
+  ],
+  "bounds_min": [
+    -0.5000303983688354,
+    -0.2983192205429077,
+    -0.17343056201934814
+  ],
+  "bounds_max": [
+    0.5001029968261719,
+    0.3018512725830078,
+    0.1737346649169922
+  ],
+  "unscaled_extents": [
+    1.0001333951950073,
+    0.6001704931259155,
+    0.34716522693634033
+  ],
+  "uv_primitive_count": 1,
+  "pbr_textured_primitive_count": 1,
+  "embedded_pngs": [
+    {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 539937
+    },
+    {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 419219
+    }
+  ]
+}

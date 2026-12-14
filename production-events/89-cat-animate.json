@@ -1,0 +1,20 @@
+{
+  "id": "89-cat-animate",
+  "worker": "Coordinator",
+  "title": "Animate the Cat 950 study in Three.js",
+  "evidence": "Added real-time 9.8 s hydraulic cycle playback (5.3 s raise, 1.5 s dump, 3.0 s lower), Z-bar four-bar solver, five-cylinder pin tracking, six pose presets and four joint sliders to cat-950.html. Passed local loader, lesson, rig and offline meeting QA at desktop and phone widths.",
+  "stage": "Content",
+  "scope": "Machine",
+  "status": "Passed",
+  "date": "2026-12-14",
+  "start": "2026-12-14T09:18:10+10:00",
+  "end": "2026-12-14T09:24:27+10:00",
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 377.0,
+  "logged": "2026-12-14T09:25:17+10:00"
+}

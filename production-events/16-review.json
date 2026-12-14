@@ -1,0 +1,20 @@
+{
+  "id": "16-review",
+  "worker": "Sol · Blender",
+  "title": "Inspection of the generated mesh",
+  "evidence": "The first two GLBs imported. Wheels have holes and fork tips are softened. At the reference length of 3,830 mm the textured model is about 79 mm wider and 55 mm lower. Import retained 67,398 of 67,405 triangles. The single mesh needs named parts. Timings cover three import and render jobs.",
+  "stage": "Verification",
+  "scope": "Machine",
+  "status": "Recorded",
+  "date": "2026-12-12",
+  "start": "2026-12-12T15:23:53.271000+10:00",
+  "end": "2026-12-12T15:24:34.804000+10:00",
+  "compute": 8.708,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 41.533,
+  "logged": "2026-12-12T15:26:07+10:00"
+}

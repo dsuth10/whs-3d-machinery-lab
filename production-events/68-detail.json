@@ -1,0 +1,20 @@
+{
+  "id": "68-detail",
+  "worker": "Sol Blender",
+  "title": "Track the safety equipment",
+  "evidence": "The camera passes four cones towards the striped bollard. The moving light changes aim and intensity. The 64-frame render includes Eevee initialisation and JPEG writes. Both scene files were reopened to verify keyframes.",
+  "stage": "Content",
+  "scope": "Machine",
+  "status": "Passed",
+  "date": "2026-12-13",
+  "start": "2026-12-13T20:43:59.906000+10:00",
+  "end": "2026-12-13T20:44:22.359000+10:00",
+  "compute": 22.452,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": 4615540.0,
+  "elapsed": 22.453,
+  "logged": "2026-12-13T20:45:29+10:00"
+}

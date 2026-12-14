@@ -1,0 +1,124 @@
+{
+  "sample_count": 719,
+  "link_count": 12,
+  "simple_drivers": 66,
+  "link_length_mm": 1820.0,
+  "maximum_link_length_error_mm": 0.000168,
+  "maximum_pin_alignment_error_mm": 0.000267,
+  "maximum_platform_corner_height_difference_mm": 0,
+  "wheelbase_m": 1.55,
+  "main_platform_m": [
+    1.88,
+    0.78
+  ],
+  "visible_mesh_counts_by_reveal": [
+    [
+      23,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      23,
+      38,
+      0,
+      0,
+      0
+    ],
+    [
+      23,
+      38,
+      6,
+      0,
+      0
+    ],
+    [
+      23,
+      38,
+      6,
+      22,
+      0
+    ],
+    [
+      23,
+      38,
+      6,
+      22,
+      15
+    ]
+  ],
+  "camera_bounds_xy": {
+    "1": [
+      0.3788,
+      0.7129,
+      0.0576,
+      0.3492
+    ],
+    "132": [
+      0.3788,
+      0.7129,
+      0.0576,
+      0.9664
+    ],
+    "168": [
+      0.2478,
+      0.7129,
+      0.0576,
+      0.9697
+    ]
+  },
+  "endpoints": {
+    "1": {
+      "platform_floor_m": 0.89,
+      "deck_travel_m": -0.0,
+      "length_width_height_m": [
+        1.88,
+        0.81,
+        2.0
+      ]
+    },
+    "132": {
+      "platform_floor_m": 5.64,
+      "deck_travel_m": -0.0,
+      "length_width_height_m": [
+        1.88,
+        0.81,
+        6.75
+      ]
+    },
+    "168": {
+      "platform_floor_m": 5.64,
+      "deck_travel_m": 0.91,
+      "length_width_height_m": [
+        2.7899999,
+        0.81,
+        6.75
+      ]
+    },
+    "228": {
+      "platform_floor_m": 5.64,
+      "deck_travel_m": -0.0,
+      "length_width_height_m": [
+        1.88,
+        0.81,
+        6.75
+      ]
+    },
+    "348": {
+      "platform_floor_m": 0.89,
+      "deck_travel_m": -0.0,
+      "length_width_height_m": [
+        1.88,
+        0.81,
+        2.0
+      ]
+    }
+  },
+  "verify_start_aest": "2026-12-13T22:11:23.153+10:00",
+  "opened_aest": "2026-12-13T22:11:23.181+10:00",
+  "verify_end_aest": "2026-12-13T22:11:23.496+10:00",
+  "verify_seconds": 0.343,
+  "source_pdf_sha256": "1d68b70f2590ef3c74e24c2263bfcbb23c6bf44e8a9c4c9249c73efab6bb08f4",
+  "blend_bytes": 159549
+}

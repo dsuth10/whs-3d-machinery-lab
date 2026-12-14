@@ -1,0 +1,20 @@
+{
+  "id": "60-docs-live",
+  "worker": "Codex",
+  "title": "Verify the documentation release",
+  "evidence": "b87b7ea passed GitHub Actions. Verified 54 hosted files, 12 pages at two widths and the published 59-event snapshot. Technical acceptance remains pending.",
+  "stage": "Deployment",
+  "scope": "System",
+  "status": "Passed",
+  "date": "2026-12-12",
+  "start": "2026-12-12T22:56:14+10:00",
+  "end": "2026-12-12T23:02:21+10:00",
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 367.0,
+  "logged": "2026-12-12T23:02:21+10:00"
+}

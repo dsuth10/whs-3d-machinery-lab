@@ -1,0 +1,20 @@
+{
+  "id": "44-native-rig",
+  "worker": "Sol · Blender",
+  "title": "Native hydraulic constraints",
+  "evidence": "A separate Blender copy keeps three cylinder assemblies aligned with their pin centres. The original project was preserved.",
+  "stage": "Refinement",
+  "scope": "Machine",
+  "status": "Recorded",
+  "date": "2026-12-12",
+  "start": "2026-12-12T17:13:06.839000+10:00",
+  "end": "2026-12-12T17:13:07.056000+10:00",
+  "compute": 0.217,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 0.217,
+  "logged": "2026-12-12T17:14:42+10:00"
+}

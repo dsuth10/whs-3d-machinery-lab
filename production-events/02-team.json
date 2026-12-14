@@ -1,0 +1,19 @@
+{
+  "id": "02-team",
+  "worker": "Codex",
+  "title": "Herdr coordination",
+  "evidence": "Two Sol operators took exclusive ownership of Blender and ComfyUI. A separate software tab hosts Luna for research and development.",
+  "stage": "Design",
+  "scope": "System",
+  "status": "Reconstructed",
+  "date": "2026-12-12",
+  "start": null,
+  "end": null,
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "logged": "2026-12-12T15:21:21+10:00"
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Testing the 8FG25 proportions · Douglas Sutherland</title>
+<link rel="stylesheet" href="production/style.css"><link rel="stylesheet" href="project.css">
+<script type="module" src="viewer.js"></script></head>
+<body class="report"><header><a href="./">← Project library</a><a href="lesson.html?machine=toyota">Try the 8FG25 lesson →</a></header>
+<main><small>Forklift study · 12 December 2026</small><h1>How close is the reconstruction?</h1>
+<p>The generated forklift looks convincing from the front. When we matched its length to our Blender model, the generated body and wheels occupied <strong>220 mm more width</strong>. That difference matters if a learner is judging an aisle.</p>
+<div class="viewer"><div id="stage" data-initial="toyota"><img id="poster" src="production/toyota.png" alt="Original orange forklift study with an LPG cylinder"><button id="reset" hidden>Reset view</button></div>
+<div class="options"><button data-id="toyota">Blender study <span>2.16 MB</span></button><button data-id="reconstruction">AI reconstruction <span>3.80 MB</span></button><p id="details"></p><p id="state" role="status">Static preview</p><a id="download" href="toyota.glb" download>Download GLB</a></div></div>
+<p>Rotate to a rear view before switching models. Compare the cylinder, guard, wheel hubs and lights. The camera keeps its position. Both models are displayed at the same overall length.</p>
+<h2>Try the inspection</h2>
+<p>Open the <a href="lesson.html?machine=toyota">8FG25 lesson</a> and select <strong>Front tyre</strong>. Rotate the close-up to see the label follow the tyre. Choose <strong>Reset view</strong> and select <strong>Seat</strong>. Compare the illustrated belt and buckle with the simpler seat in the <a href="lesson.html">generic lesson</a>.</p>
+<p>We checked all eight label positions against their named surfaces after exporting the Blender model. The reconstruction combines everything into one mesh, so it needs further work before a lesson can select individual parts in the same way.</p>
+<h2>What we measured</h2>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Check</th><th>Blender study</th><th>Reconstruction</th></tr></thead>
+<tbody><tr><td>Length including forks</td><td>3,690 mm</td><td>3,690 mm by alignment</td></tr>
+<tr><td>Overall width</td><td>1,150 mm</td><td>1,370 mm</td></tr>
+<tr><td>Height including beacon</td><td>2,229 mm</td><td>2,292 mm</td></tr>
+<tr><td>Mesh nodes</td><td>125</td><td>1</td></tr>
+<tr><td>Triangles</td><td>55,816</td><td>64,276</td></tr></tbody></table></div>
+<p>The reconstruction has no verified physical scale. We aligned its longest axis with the original and applied one scale factor to all three axes. The difference in width is about 19%. It measures this particular reconstruction.</p>
+<h2>From catalogue to lesson</h2>
+<ol>
+<li><strong>Identify the variant.</strong> We used the 8FG25 column on page 1 of <a href="https://www.toyotamaterialhandling.com.au/media/ifjlxsxm/catalog-8fg_8fd10-35_e_2404.pdf#page=1">Toyota’s Australian catalogue</a>. The adjacent 8FGK25 has different dimensions. An <a href="https://www.toyotamaterialhandling.com.au/press-room/2024/clarksolutions-uses-toyota-material-handling-to-help-expand-business/">Australian dual-fuel example</a> informed the choice of configuration.</li>
+<li><strong>Build and measure.</strong> The exported Blender model matched the catalogue width of 1,150 mm, guard height of 2,110 mm and length to the fork face of 2,620 mm to the nearest millimetre. We chose the fork length and beacon height. The LPG fittings, mast, tyres and controls are approximate.</li>
+<li><strong>Reconstruct from one view.</strong> TRELLIS.2 received one original transparent render. Generation, export and previews took 65.119 seconds locally. The Blender script took 10.432 seconds to build, export, check and render four views. Neither figure includes preparing the inputs or writing the scripts.</li>
+<li><strong>Reuse the activity.</strong> The <a href="lesson.html?machine=toyota">8FG25 lesson</a> uses the measured Blender geometry, eight updated label positions and its own eye point. Compare it with the <a href="lesson.html">generic forklift</a>. Both use the same lesson code.</li></ol>
+<p>Independent visual study. This is an approximate configuration with illustrative activities. Any operational use needs the specific truck’s documentation and a qualified review.</p>
+</main></body></html>

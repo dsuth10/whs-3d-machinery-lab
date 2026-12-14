@@ -1,0 +1,19 @@
+{
+  "id": "84-film-live",
+  "worker": "Codex",
+  "title": "Check the published scroll film and 3D viewer",
+  "evidence": "The live server returned the requested 1,000 video bytes. Edge reached the excavator chapter. The live Cat model matched the verified GLB and its dimensions.",
+  "stage": "Deployment",
+  "scope": "System",
+  "status": "Passed",
+  "date": "2026-12-13",
+  "start": null,
+  "end": null,
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "logged": "2026-12-13T22:08:45+10:00"
+}

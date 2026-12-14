@@ -1,0 +1,19 @@
+{
+  "id": "03-blender",
+  "worker": "Sol · Blender",
+  "title": "Two-part GLB round trip",
+  "evidence": "Two named parts retained their metric dimensions and shared material. Timing covers the in-memory test. The later disk export was verified by the worker.",
+  "stage": "Verification",
+  "scope": "System",
+  "status": "Passed",
+  "date": "2026-12-12",
+  "start": null,
+  "end": null,
+  "compute": 0.486,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": 24.0,
+  "bytes": 3588.0,
+  "logged": "2026-12-12T15:21:21+10:00"
+}

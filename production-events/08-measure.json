@@ -1,0 +1,19 @@
+{
+  "id": "08-measure",
+  "worker": "Codex",
+  "title": "Production measurement began",
+  "evidence": "Started separate records for reusable system work and individual machinery. Earlier work was reconstructed from available reports.",
+  "stage": "Design",
+  "scope": "System",
+  "status": "Recorded",
+  "date": "2026-12-12",
+  "start": "2026-12-12T15:18:21+10:00",
+  "end": null,
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "logged": "2026-12-12T15:21:21+10:00"
+}

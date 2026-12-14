@@ -1,0 +1,20 @@
+{
+  "id": "15-reseed",
+  "worker": "Sol · ComfyUI",
+  "title": "TRELLIS.2 · repeat with new seeds",
+  "evidence": "All three samplers ran again. Model loading and image conditioning were cached. The output has a single mesh and two embedded images. Sampled GPU peak 9,467 MiB of 10,240 MiB. File integrity passed. Geometry still needs review.",
+  "stage": "Modelling",
+  "scope": "Machine",
+  "status": "Passed",
+  "date": "2026-12-12",
+  "start": "2026-12-12T15:24:09.408000+10:00",
+  "end": "2026-12-12T15:24:42.824000+10:00",
+  "compute": 32.563,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": 66944.0,
+  "bytes": 3008652.0,
+  "elapsed": 33.416,
+  "logged": "2026-12-12T15:24:59+10:00"
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D machinery for workplace learning · Douglas Sutherland</title>
+<link rel="stylesheet" href="production/style.css">
+<link rel="stylesheet" href="project.css">
+<script type="module" src="viewer.js"></script>
+</head>
+<body>
+<header><a href="./">← Film</a><a href="production/">Production dashboard ↗</a></header>
+<main>
+<section class="intro">
+<div>
+<small>Workplace learning · Research pilot</small>
+<h1>Explore 3D machinery</h1>
+<p>Inspect two forklifts, compare sightlines at a loading dock and move four excavator joints in a construction yard. Then compare our Blender models with the shapes AI reconstructed from one image.</p>
+<a href="lesson.html">Try the interactive forklift →</a> &nbsp; <a href="digger.html">Explore the excavator →</a> &nbsp; <a href="#compare">Compare models ↓</a>
+</div>
+<figure><img src="production/forklift.png" alt="Orange calibration forklift modelled in Blender"><figcaption>Original Blender reference · 64 named parts</figcaption></figure>
+</section>
+<nav aria-label="Project sections"><a href="#compare">Models</a><a href="#learning">Learning</a><a href="delivery.html">Design a lesson</a><a href="#research">Research</a><a href="production/">Work log</a></nav>
+<section id="compare">
+<small>Calibration trial</small>
+<h2>Inspect the reconstruction</h2>
+<p>Select a model, then drag to rotate and scroll or pinch to zoom. Look at the wheels, fork tips and the rear panel hidden from the original camera.</p>
+<div class="viewer">
+<div id="stage"><img id="poster" src="production/reseed.png" alt="Preview of the second textured reconstruction"><button id="reset" hidden>Reset view</button></div>
+<div class="options">
+<div role="group" aria-label="Model selection">
+<button data-id="hybrid">Hybrid refinement <span>8.01 MB</span></button>
+<button data-id="reference">Blender reference</button>
+<button data-id="shape">Raw shape <span>24.83 MB</span></button>
+<button data-id="texture">First texture</button>
+<button data-id="repeat" aria-pressed="true">Repeat with new seeds</button>
+</div>
+<p id="details">The rear slots were inferred from a single image. The original has small lights in their place.</p>
+<p id="state" role="status">Static preview</p>
+<a id="download" href="repeat.glb" download>Download GLB · 3.01 MB</a>
+</div></div>
+<p>These are experimental models. They have been aligned for visual comparison. Their dimensions and component boundaries still need review before training use.</p>
+<a href="production/#trials">See timings, GPU memory and geometry checks →</a>
+</section>
+<section id="learning"><small>Interactive lesson</small><h2>Two forklifts, three ways to learn</h2>
+<p><a href="lesson.html">Open the forklift study →</a> <a href="lesson.html?machine=toyota">Try the 8FG25 version →</a> Use the same eight locations for exploration and guided inspection, then try three decisions.</p>
+<div class="cards">
+<article><h3>Explore</h3>Select a number or part name. The view moves closer and a label points to the highlighted part. Drag or use Left and Right to rotate. Choose Reset view to see all eight markers.</article>
+<article><h3>Inspect</h3>Follow a guided pre-start sequence and reveal discussion notes after each prompt.</article>
+<article><h3>Decide</h3>Make three decisions and review the feedback. Try again to reset your score. No learner record is saved.</article>
+</div>
+<h3>Compare the warehouse and loading dock</h3>
+<p>Select Warehouse and switch between the driver’s seat and overhead view. Predict where the pedestrian is, move the cartons and compare sightlines. Select Loading dock and Move truck. What can you see now? In Path lab, choose Warehouse corner to predict where the tail will travel.</p>
+<p><a href="delivery.html">Edit either forklift lesson</a>, test the path lab and export your own portable activity. Both lessons use named Blender parts. The hybrid model is a separate experiment in correcting AI geometry. These demonstrations still need technical review before training use.</p>
+</section>
+<section id="research"><small>Project library</small><h2>Research and evidence</h2>
+<p>In the <a href="digger.html">excavator lesson</a>, choose Side and Play movement. Try Above, turn the upper structure and watch which parts stay fixed. Switch on Yard and Sweep layer to compare the bucket edge with the tail reference.</p>
+<p>The KX080-4 study follows a review of nine excavators. See what a single photograph captured and how a separately built Blender model moves.</p>
+<div class="cards">
+<a href="cat-950.html">Cat 950 wheel loader<span>Trace the standard lift model back to its measurements and cycle times</span></a>
+<a href="toyota.html">Toyota 8FG25 study<span>Compare the measured model and a single-image reconstruction</span></a>
+<a href="excavator.html">Kubota KX080-4<span>Move four joints and compare the result with a single-photo mesh</span></a>
+<a href="machinery.html">Machinery dossier<span>Six candidate machines and 41 proposed hotspots</span></a>
+<a href="workflow.html">Production workflow<span>Blender, ComfyUI, hybrid refinement and technical review</span></a>
+<a href="environments.html">3D environments<span>Compare the warehouse, loading dock and construction yard</span></a>
+<a href="manufacturers.html">Manufacturer research<span>Buyer tools, planning files and availability</span></a>
+<a href="compute.html">Compute options<span>Local measurements and cloud GPU rental research</span></a>
+<a href="production/#decisions">Wayfinder decisions<span>17 choices, the Herdr team and the production log</span></a>
+</div></section>
+</main>
+<footer>Douglas Sutherland · Independent research project · 13 December 2026</footer>
+</body></html>
