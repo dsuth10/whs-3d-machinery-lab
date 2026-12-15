@@ -1,0 +1,20 @@
+{
+  "id": "91-baloo-and-weld-demos",
+  "worker": "Coordinator",
+  "title": "Publish Kubota multi-angle renders, weld inspection concept and Baloo Build v1 preview",
+  "evidence": "Added 10-angle Kubota studio renders and 4 weld defect reference images under site/whs/baloo-assets/, published weld-inspection.html and baloo-preview.html with unified nav.css, and linked both demos plus the public GitHub repository (dsuth10/whs-3d-machinery-lab) from library.html.",
+  "stage": "Build",
+  "scope": "System",
+  "status": "Passed",
+  "date": "2026-12-15",
+  "start": "2026-12-15T11:10:00+10:00",
+  "end": "2026-12-15T14:04:00+10:00",
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": null,
+  "elapsed": 10440.0,
+  "logged": "2026-12-15T14:04:30+10:00"
+}

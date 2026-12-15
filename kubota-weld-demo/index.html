@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kubota KX080-4 · Structural Weld Inspection Concept</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0e1216;color:#f5f7f9;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+.app{position:relative;width:100%;height:100%;display:grid;grid-template-rows:auto 1fr auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 1.4rem;background:rgba(16,21,26,.92);border-bottom:1px solid rgba(255,255,255,.1);z-index:10;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.65rem}
+.dot{width:11px;height:11px;border-radius:3px;background:#ff9f1c;box-shadow:0 0 12px rgba(255,159,28,.6)}
+h1{margin:0;font-size:1.05rem;font-weight:750;letter-spacing:-.01em}
+.sub{font-size:.82rem;color:#9fb0be}
+.controls{display:flex;gap:.5rem;flex-wrap:wrap}
+button{font:inherit;font-size:.88rem;font-weight:650;border:0;border-radius:7px;padding:.48rem .92rem;cursor:pointer;transition:transform .12s ease,background .15s ease}
+.btn-primary{background:#ff9f1c;color:#101418}
+.btn-primary:hover{background:#ffbd59;transform:translateY(-1px)}
+.btn-ghost{background:#1f2830;color:#e7eef4;border:1px solid rgba(255,255,255,.12)}
+.btn-ghost:hover{background:#2a3640}
+#stage{position:relative;width:100%;height:100%;background:radial-gradient(circle at 50% 45%,#28333d 0%,#101418 72%);overflow:hidden}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:#b9c7d3;font-size:.95rem;pointer-events:none}
+/* 3D-tracked callout hotspot */
+#callout{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;display:none;align-items:center;gap:.55rem;padding:.45rem .85rem .45rem .5rem;border-radius:999px;background:rgba(16,21,26,.92);color:#fff;border:2px solid #ff9f1c;box-shadow:0 8px 26px rgba(0,0,0,.55),0 0 0 0 rgba(255,159,28,.55);animation:pulse 2.2s infinite;white-space:nowrap}
+#callout:hover{background:#ff9f1c;color:#101418;animation:none}
+#callout .badge{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#ff9f1c;color:#101418;font-weight:800;font-size:.8rem}
+#callout:hover .badge{background:#101418;color:#ff9f1c}
+@keyframes pulse{
+  0%{box-shadow:0 8px 26px rgba(0,0,0,.55),0 0 0 0 rgba(255,159,28,.65)}
+  70%{box-shadow:0 8px 26px rgba(0,0,0,.55),0 0 0 14px rgba(255,159,28,0)}
+  100%{box-shadow:0 8px 26px rgba(0,0,0,.55),0 0 0 0 rgba(255,159,28,0)}
+}
+footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 1.4rem;background:#10151a;border-top:1px solid rgba(255,255,255,.08);font-size:.82rem;color:#93a4b3;flex-wrap:wrap}
+
+/* Weld gallery modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(7,10,13,.82);backdrop-filter:blur(8px);display:none;place-items:center;padding:1.25rem;z-index:50}
+.modal-backdrop.open{display:grid}
+.modal{width:min(960px,100%);max-height:92vh;background:#151c22;border:1px solid rgba(255,255,255,.14);border-radius:16px;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;box-shadow:0 24px 64px rgba(0,0,0,.65)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.3rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.modal-head small{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#ff9f1c;font-weight:750}
+.modal-head h2{margin:.15rem 0 0;font-size:1.25rem}
+.modal-body{padding:1.15rem 1.3rem;overflow:auto;display:grid;gap:1rem}
+.hero-wrap{position:relative;background:#0b0f13;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.1);aspect-ratio:16/10;max-height:48vh;margin:0 auto;width:100%}
+.hero-wrap img{width:100%;height:100%;object-fit:contain;display:block}
+.nav-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(16,21,26,.82);color:#fff;border:1px solid rgba(255,255,255,.2);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:1.1rem;padding:0}
+.nav-arrow:hover{background:#ff9f1c;color:#101418}
+.nav-arrow.prev{left:12px}
+.nav-arrow.next{right:12px}
+.caption-box{background:#1b242c;border-left:4px solid #ff9f1c;border-radius:8px;padding:.85rem 1rem}
+.caption-box h3{margin:0 0 .25rem;font-size:1.05rem;color:#fff}
+.caption-box p{margin:0;font-size:.92rem;color:#c7d3dd}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem}
+.thumb-btn{padding:0;background:#0e1318;border:2px solid transparent;border-radius:9px;overflow:hidden;text-align:left;color:#cfdbe4;display:flex;flex-direction:column}
+.thumb-btn img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.thumb-btn span{padding:.38rem .5rem;font-size:.78rem;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thumb-btn.active{border-color:#ff9f1c;background:#212c36;color:#ffbd59}
+.modal-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 1.3rem;border-top:1px solid rgba(255,255,255,.08);font-size:.82rem;color:#93a4b3;flex-wrap:wrap}
+@media(max-width:680px){
+  .thumbs{grid-template-columns:repeat(2,1fr)}
+  header{padding:.7rem 1rem}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <span class="dot"></span>
+      <div>
+        <h1>Kubota KX080-4 · Weld Inspection Concept</h1>
+        <div class="sub">Drag to orbit · Scroll to zoom · Click the callout on the boom joint</div>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="open-callout" class="btn-primary" type="button">01 · Inspect boom weld</button>
+      <button id="zoom-weld" class="btn-ghost" type="button">Focus weld</button>
+      <button id="reset-view" class="btn-ghost" type="button">Reset view</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <div id="loading">Loading Kubota KX080-4 3D model…</div>
+    <button id="callout" type="button" aria-label="Inspect boom weld defects">
+      <span class="badge">1</span>
+      <span>Inspect boom weld</span>
+    </button>
+  </main>
+
+  <footer>
+    <span>Concept prototype · WHS Queensland 3D Machinery Lab</span>
+    <span>Illustrative weld defect examples for discussion only</span>
+  </footer>
+</div>
+
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <small>Callout 01 · Boom-to-arm structural weld</small>
+        <h2 id="modal-title">Examples of defective welds to flag</h2>
+      </div>
+      <button id="close-modal" class="btn-ghost" type="button">Close ✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="hero-wrap">
+        <img id="hero-img" src="images/weld-01-porosity.jpg" alt="Weld defect example">
+        <button id="prev-img" class="nav-arrow prev" type="button" aria-label="Previous image">‹</button>
+        <button id="next-img" class="nav-arrow next" type="button" aria-label="Next image">›</button>
+      </div>
+      <div class="caption-box">
+        <h3 id="defect-title"></h3>
+        <p id="defect-desc"></p>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <div class="modal-foot">
+      <span id="counter">Image 1 of 4</span>
+      <span>Use ← / → keys or click thumbnails · Esc to close</span>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import * as T from './three.module.js';
+
+const DEFECTS = [
+  {
+    src: 'images/weld-01-porosity.jpg',
+    short: '1. Porosity',
+    title: '01 · Severe Weld Porosity (Gas Pockets)',
+    desc: 'Clusters of pinholes and trapped gas pockets weaken the structural cross-section of a high-load excavator boom joint. Flag for NDT / qualified boilermaker assessment before returning to service.'
+  },
+  {
+    src: 'images/weld-02-crack.jpg',
+    short: '2. Longitudinal Crack',
+    title: '02 · Longitudinal Weld Crack',
+    desc: 'A linear fracture running along the weld bead—often highlighted by rust staining or flaking paint—indicates fatigue or hydrogen cracking. Immediate tag-out required.'
+  },
+  {
+    src: 'images/weld-03-undercut.jpg',
+    short: '3. Undercut & Cold Lap',
+    title: '03 · Undercut & Lack of Fusion',
+    desc: 'Deep melted grooves along the weld toe and cold-lapped edges create sharp stress risers on cyclic lifting components.'
+  },
+  {
+    src: 'images/weld-04-spatter.jpg',
+    short: '4. Spatter & Slag',
+    title: '04 · Heavy Spatter & Slag Inclusion',
+    desc: 'Irregular bead profile, trapped slag and excessive spatter point to poor weld procedure control and can conceal underlying cracks or incomplete penetration.'
+  }
+];
+
+const stage = document.getElementById('stage');
+const loading = document.getElementById('loading');
+const callout = document.getElementById('callout');
+const modal = document.getElementById('modal');
+const heroImg = document.getElementById('hero-img');
+const defectTitle = document.getElementById('defect-title');
+const defectDesc = document.getElementById('defect-desc');
+const thumbsEl = document.getElementById('thumbs');
+const counterEl = document.getElementById('counter');
+
+let currentIdx = 0;
+
+function renderGallery(idx) {
+  currentIdx = (idx + DEFECTS.length) % DEFECTS.length;
+  const item = DEFECTS[currentIdx];
+  heroImg.src = item.src;
+  heroImg.alt = item.title;
+  defectTitle.textContent = item.title;
+  defectDesc.textContent = item.desc;
+  counterEl.textContent = `Image ${currentIdx + 1} of ${DEFECTS.length}`;
+  [...thumbsEl.children].forEach((btn, i) => btn.classList.toggle('active', i === currentIdx));
+}
+
+DEFECTS.forEach((d, i) => {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'thumb-btn';
+  btn.innerHTML = `<img src="${d.src}" alt="${d.title}"><span>${d.short}</span>`;
+  btn.onclick = () => renderGallery(i);
+  thumbsEl.append(btn);
+});
+renderGallery(0);
+
+function openModal() {
+  modal.classList.add('open');
+  document.getElementById('close-modal').focus();
+}
+function closeModal() {
+  modal.classList.remove('open');
+}
+
+callout.onclick = openModal;
+document.getElementById('open-callout').onclick = openModal;
+document.getElementById('close-modal').onclick = closeModal;
+modal.onclick = e => { if (e.target === modal) closeModal(); };
+document.getElementById('prev-img').onclick = () => renderGallery(currentIdx - 1);
+document.getElementById('next-img').onclick = () => renderGallery(currentIdx + 1);
+window.addEventListener('keydown', e => {
+  if (!modal.classList.contains('open')) return;
+  if (e.key === 'Escape') closeModal();
+  if (e.key === 'ArrowLeft') renderGallery(currentIdx - 1);
+  if (e.key === 'ArrowRight') renderGallery(currentIdx + 1);
+});
+
+// 3D Kubota scene
+const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new T.Scene();
+const camera = new T.PerspectiveCamera(38, 1, 0.05, 100);
+const controls = new T.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.minDistance = 1.5;
+controls.maxDistance = 24;
+
+const key = new T.DirectionalLight(0xfff4e6, 2.3);
+key.position.set(5, 8, 6);
+const fill = new T.DirectionalLight(0xd8e8ff, 1.4);
+fill.position.set(-6, 4, -5);
+scene.add(key, fill, new T.HemisphereLight(0xffffff, 0x3b4854, 1.5));
+
+let anchorObj = null;
+let anchorWorld = new T.Vector3();
+let homePos = new T.Vector3(6.2, 3.4, 6.2);
+let homeTarget = new T.Vector3(0, 0.1, 0);
+
+function resize() {
+  const w = stage.clientWidth || window.innerWidth;
+  const h = stage.clientHeight || window.innerHeight;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h, false);
+}
+
+new T.GLTFLoader().load('excavator.glb', ({ scene: model }) => {
+  const box = new T.Box3().setFromObject(model, true);
+  const center = box.getCenter(new T.Vector3());
+  const size = box.getSize(new T.Vector3());
+  model.position.sub(center);
+  scene.add(model);
+  model.updateMatrixWorld(true);
+
+  // Anchor the single callout directly on the boom-to-arm joint weld area
+  anchorObj = model.getObjectByName('arm') || model.getObjectByName('boom') || model;
+  anchorObj.getWorldPosition(anchorWorld);
+
+  const dist = Math.max(size.x, size.y, size.z) * 1.45;
+  homePos.set(dist * 0.72, dist * 0.42, dist * 0.85);
+  homeTarget.set(0, 0, 0);
+
+  camera.position.copy(homePos);
+  controls.target.copy(homeTarget);
+  controls.update();
+
+  stage.prepend(renderer.domElement);
+  loading.style.display = 'none';
+  callout.style.display = 'inline-flex';
+  resize();
+
+  document.getElementById('reset-view').onclick = () => {
+    camera.position.copy(homePos);
+    controls.target.copy(homeTarget);
+    controls.update();
+  };
+  document.getElementById('zoom-weld').onclick = () => {
+    anchorObj.getWorldPosition(anchorWorld);
+    controls.target.copy(anchorWorld);
+    camera.position.copy(anchorWorld).add(new T.Vector3(1.8, 1.1, 2.2));
+    controls.update();
+  };
+
+  const proj = new T.Vector3();
+  function animate() {
+    requestAnimationFrame(animate);
+    controls.update();
+    renderer.render(scene, camera);
+
+    anchorObj.getWorldPosition(anchorWorld);
+    proj.copy(anchorWorld).project(camera);
+    const visible = proj.z >= -1 && proj.z <= 1;
+    callout.style.opacity = visible ? '1' : '0';
+    callout.style.pointerEvents = visible ? 'auto' : 'none';
+    if (visible) {
+      const x = (proj.x * 0.5 + 0.5) * stage.clientWidth;
+      const y = (-proj.y * 0.5 + 0.5) * stage.clientHeight;
+      callout.style.left = x + 'px';
+      callout.style.top = y + 'px';
+    }
+  }
+  animate();
+}, undefined, err => {
+  console.error(err);
+  loading.textContent = 'Could not load 3D model.';
+});
+
+window.addEventListener('resize', resize);
+</script>
+</body>
+</html>
