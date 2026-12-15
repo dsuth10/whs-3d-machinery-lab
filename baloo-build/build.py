@@ -187,6 +187,19 @@ def build() -> Path:
   </aside>
 </main>
 
+<div id="libModalBackdrop" class="modal-backdrop">
+  <div class="modal" role="dialog" aria-modal="true" style="width:min(820px,96vw);">
+    <div class="modal-head">
+      <div>
+        <h3 id="libModalTitle">Import Assets</h3>
+        <small id="libModalSub" style="color:var(--muted);">Choose from built-in open-licence samples or upload from your computer</small>
+      </div>
+      <button id="btnCloseLibModal" class="btn" type="button">Close ✕</button>
+    </div>
+    <div id="libModalBody" class="modal-body"></div>
+  </div>
+</div>
+
 <div id="toast" class="toast"></div>
 <input id="pickRing" type="file" accept="image/*" multiple hidden>
 <input id="pickTop" type="file" accept="image/*" hidden>

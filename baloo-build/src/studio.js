@@ -118,8 +118,8 @@ function remountStage() {
         </div>
       </div>`;
     $("emptyPickRing").addEventListener("click", () => $("pickRing").click());
-    $("emptyPickGlb").addEventListener("click", () => $("pickGlb").click());
-    $("emptyPickRoom").addEventListener("click", () => $("pickRoom").click());
+    $("emptyPickGlb").addEventListener("click", () => openLibraryModal("glb"));
+    $("emptyPickRoom").addEventListener("click", () => openLibraryModal("room"));
     $("emptyReopen").addEventListener("click", () => $("pickReopen").click());
     return;
   }
@@ -563,6 +563,143 @@ async function runExport(format) {
   }
 }
 
+const BUILTIN_GLB_LIBRARY = [
+  { id: "kubota", title: "Kubota KX080-4 Excavator", url: "excavator.glb", thumb: "kubota.jpg", badge: "WHS 3D Lab · Blender", desc: "Measured articulated mini-excavator model." },
+  { id: "cat950", title: "Cat 950 Wheel Loader", url: "cat-950.glb", thumb: "cat-950.jpg", badge: "WHS 3D Lab · Blender", desc: "Measured wheel loader with hydraulic Z-bar linkage." },
+  { id: "toyota", title: "Toyota 8FG25 Forklift", url: "toyota.glb", thumb: "production/toyota.png", badge: "WHS 3D Lab · Blender", desc: "Measured 2.5 t counterbalance forklift." },
+  { id: "forklift", title: "Generic Calibration Forklift", url: "reference.glb", thumb: "production/forklift.png", badge: "WHS 3D Lab · Blender", desc: "64-part reference calibration forklift." }
+];
+
+const BUILTIN_ROOM_LIBRARY = [
+  { id: "aircraft_workshop_01", title: "Aircraft Workshop (Scaffolding & Plant)", url: "baloo-assets/rooms/aircraft_workshop_01.jpg", thumb: "baloo-assets/rooms/aircraft_workshop_01.jpg", badge: "CC0 Public Domain · Poly Haven", desc: "4K equirectangular industrial hangar with scaffold & plant." },
+  { id: "auto_service", title: "Auto Service Workshop", url: "baloo-assets/rooms/auto_service.jpg", thumb: "baloo-assets/rooms/auto_service.jpg", badge: "CC0 Public Domain · Poly Haven", desc: "4K equirectangular vehicle service bay." },
+  { id: "boiler_room", title: "Industrial Boiler Room", url: "baloo-assets/rooms/boiler_room.jpg", thumb: "baloo-assets/rooms/boiler_room.jpg", badge: "CC0 Public Domain · Poly Haven", desc: "4K equirectangular plant room with pipework & machinery." },
+  { id: "carpentry_shop_01", title: "Carpentry Workshop (Panel Saw)", url: "baloo-assets/rooms/carpentry_shop_01.jpg", thumb: "baloo-assets/rooms/carpentry_shop_01.jpg", badge: "CC0 Public Domain · Poly Haven", desc: "4K equirectangular woodworking shop with Wadkin panel saw." }
+];
+
+let libSelectedRooms = new Set();
+
+function openLibraryModal(kind) {
+  const isGlb = kind === "glb";
+  $("libModalTitle").textContent = isGlb ? "Import 3D .glb Model" : "Import 360° Room Panorama Photo(s)";
+  $("libModalSub").textContent = isGlb
+    ? "Pick one of our WHS 3D Lab Blender models to test immediately, or upload your own .glb"
+    : "Select one or more Creative Commons (CC0) industrial rooms to import at once, or upload your own 360° photos";
+
+  const body = $("libModalBody");
+  if (isGlb) {
+    body.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+        <span style="font-size:12.5px;color:var(--muted);">Built-in WHS 3D Lab Blender models (1-click load)</span>
+        <button id="libUploadOwn" class="btn primary" type="button">Upload .glb from Computer…</button>
+      </div>
+      <div class="gallery-grid">
+        ${BUILTIN_GLB_LIBRARY.map(item => `
+          <div class="ev-card selectable" data-lib-glb="${item.id}">
+            <img src="${item.thumb}" alt="${escapeAttr(item.title)}" onerror="this.style.display='none'">
+            <div class="ev-card-body">
+              <span class="tag info">${escapeHtml(item.badge)}</span>
+              <strong style="display:block;margin-bottom:2px;">${escapeHtml(item.title)}</strong>
+              <span style="color:var(--muted);">${escapeHtml(item.desc)}</span>
+            </div>
+          </div>
+        `).join("")}
+      </div>`;
+    $("libUploadOwn").addEventListener("click", () => {
+      $("libModalBackdrop").classList.remove("open");
+      $("pickGlb").click();
+    });
+    body.querySelectorAll("[data-lib-glb]").forEach(card => {
+      card.addEventListener("click", async () => {
+        const item = BUILTIN_GLB_LIBRARY.find(x => x.id === card.getAttribute("data-lib-glb"));
+        if (!item) return;
+        $("libModalBackdrop").classList.remove("open");
+        showToast(`Loading ${item.title}…`);
+        try {
+          const res = await fetch(item.url);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const bytes = await res.arrayBuffer();
+          const file = new File([bytes], item.url.split("/").pop(), { type: "model/gltf-binary" });
+          await handleGlbFile(file);
+        } catch {
+          showToast("Built-in online models require the hosted site — use 'Upload .glb from Computer' when offline.");
+        }
+      });
+    });
+  } else {
+    libSelectedRooms = new Set([BUILTIN_ROOM_LIBRARY[0].id]);
+    renderRoomLibraryBody();
+  }
+  $("libModalBackdrop").classList.add("open");
+}
+
+function renderRoomLibraryBody() {
+  const body = $("libModalBody");
+  body.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+      <span style="font-size:12.5px;color:var(--muted);">Click cards to select one or multiple CC0 rooms:</span>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;">
+        <button id="libSelectAllRooms" class="btn" type="button">Select All 4</button>
+        <button id="libUploadOwnRoom" class="btn" type="button">Upload 360° Photo(s) from Computer…</button>
+      </div>
+    </div>
+    <div class="gallery-grid">
+      ${BUILTIN_ROOM_LIBRARY.map(item => {
+        const picked = libSelectedRooms.has(item.id);
+        return `
+          <div class="ev-card selectable ${picked ? "picked" : ""}" data-lib-room="${item.id}">
+            <img src="${item.thumb}" alt="${escapeAttr(item.title)}" onerror="this.style.display='none'">
+            <div class="ev-card-body">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                <span class="tag compliant">${escapeHtml(item.badge)}</span>
+                <strong style="font-size:12px;color:${picked ? "var(--accent)" : "var(--muted)"};">${picked ? "✓ Selected" : "Select"}</strong>
+              </div>
+              <strong style="display:block;margin-bottom:2px;">${escapeHtml(item.title)}</strong>
+              <span style="color:var(--muted);">${escapeHtml(item.desc)}</span>
+            </div>
+          </div>`;
+      }).join("")}
+    </div>
+    <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+      <small style="color:var(--muted);">All 360° sample rooms are CC0 Public Domain from Poly Haven.</small>
+      <button id="libImportRooms" class="btn primary" type="button" ${libSelectedRooms.size === 0 ? "disabled" : ""}>Import Selected Room(s) (${libSelectedRooms.size})</button>
+    </div>`;
+
+  body.querySelectorAll("[data-lib-room]").forEach(card => {
+    card.addEventListener("click", () => {
+      const id = card.getAttribute("data-lib-room");
+      libSelectedRooms.has(id) ? libSelectedRooms.delete(id) : libSelectedRooms.add(id);
+      renderRoomLibraryBody();
+    });
+  });
+  $("libSelectAllRooms").addEventListener("click", () => {
+    BUILTIN_ROOM_LIBRARY.forEach(x => libSelectedRooms.add(x.id));
+    renderRoomLibraryBody();
+  });
+  $("libUploadOwnRoom").addEventListener("click", () => {
+    $("libModalBackdrop").classList.remove("open");
+    $("pickRoom").click();
+  });
+  $("libImportRooms").addEventListener("click", async () => {
+    const items = BUILTIN_ROOM_LIBRARY.filter(x => libSelectedRooms.has(x.id));
+    if (!items.length) return;
+    $("libModalBackdrop").classList.remove("open");
+    showToast(`Downloading ${items.length} CC0 360° room(s)…`);
+    try {
+      const files = [];
+      for (const item of items) {
+        const res = await fetch(item.url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const bytes = await res.arrayBuffer();
+        files.push(new File([bytes], `${item.id}.jpg`, { type: "image/jpeg" }));
+      }
+      await handleRoomPhotos(files);
+    } catch {
+      showToast("Built-in online rooms require the hosted site — use 'Upload 360° Photo(s) from Computer' when offline.");
+    }
+  });
+}
+
 function escapeHtml(s) {
   return String(s || "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]));
 }
@@ -606,8 +743,10 @@ function bootStudio() {
   $("btnPickRing").addEventListener("click", () => $("pickRing").click());
   $("btnPickTop").addEventListener("click", () => $("pickTop").click());
   $("btnPickBottom").addEventListener("click", () => $("pickBottom").click());
-  $("btnPickGlb").addEventListener("click", () => $("pickGlb").click());
-  $("btnPickRoom").addEventListener("click", () => $("pickRoom").click());
+  $("btnPickGlb").addEventListener("click", () => openLibraryModal("glb"));
+  $("btnPickRoom").addEventListener("click", () => openLibraryModal("room"));
+  $("btnCloseLibModal").addEventListener("click", () => $("libModalBackdrop").classList.remove("open"));
+  $("libModalBackdrop").addEventListener("click", ev => { if (ev.target === $("libModalBackdrop")) $("libModalBackdrop").classList.remove("open"); });
   $("btnAttachRoomGlb").addEventListener("click", () => $("pickRoomGlb").click());
   $("btnAddEvidence").addEventListener("click", () => $("pickEvidence").click());
 
