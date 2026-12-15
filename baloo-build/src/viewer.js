@@ -17,6 +17,7 @@ export function mountViewer(rootEl, {
   const ui = {
     viewSlot: "ring", // "ring" | "top" | "bottom"
     ringIndex: 0,
+    roomNodeId: project.object.roomNodes?.[0]?.id || null,
     zoom: 1,
     panX: 0,
     panY: 0,
@@ -79,6 +80,15 @@ export function mountViewer(rootEl, {
         <div class="modal-body" data-el="modalBody"></div>
       </div>
     </div>
+    <div class="modal-backdrop" data-el="objModalBackdrop">
+      <div class="modal" role="dialog" aria-modal="true" style="width:min(1060px,96vw);height:86dvh;">
+        <div class="modal-head">
+          <div><h3 data-el="objModalTitle">Reusable Object Inspector</h3><small style="color:var(--muted);">Inspect this object up close, then close to return to the room</small></div>
+          <button class="btn" type="button" data-act="closeObjModal">Back to Room ✕</button>
+        </div>
+        <div style="flex:1;min-height:0;display:flex;flex-direction:column;" data-el="objModalHost"></div>
+      </div>
+    </div>
   `;
 
   const q = name => rootEl.querySelector(`[data-el="${name}"]`);
@@ -91,6 +101,8 @@ export function mountViewer(rootEl, {
   const pinLayer3d = q("pinLayer3d");
 
   let threeState = null;
+  let roomState = null;
+  let nestedObjViewer = null;
 
   function renderNotice() {
     const bar = q("notice");
@@ -449,11 +461,275 @@ export function mountViewer(rootEl, {
   }
 
   function dispose3d() {
-    if (!threeState) return;
-    cancelAnimationFrame(threeState.raf);
-    threeState.ro?.disconnect();
-    threeState.renderer?.dispose();
-    threeState = null;
+    if (threeState) {
+      cancelAnimationFrame(threeState.raf);
+      threeState.ro?.disconnect();
+      threeState.renderer?.dispose();
+      threeState = null;
+    }
+    if (roomState) {
+      cancelAnimationFrame(roomState.raf);
+      roomState.ro?.disconnect();
+      roomState.renderer?.dispose();
+      roomState = null;
+    }
+  }
+
+  // --- Stage 1: Multi-Node 360° Panorama Room + Reusable Object Pop-Out ---
+  async function initRoom360Mode() {
+    stageTransform.style.display = "none";
+    host3d.style.display = "block";
+    pinLayer3d.style.display = "block";
+    q("hudZoomChip").style.display = "none";
+    ["prev", "next", "ring", "top", "bottom", "zoomIn", "zoomOut"].forEach(k => { act(k).style.display = "none"; });
+
+    const nodes = project.object.roomNodes || [];
+    if (!nodes.length) {
+      host3d.innerHTML = `<div class="empty-stage"><p>No 360° room photos loaded.</p></div>`;
+      q("filmstrip").style.display = "none";
+      return;
+    }
+    if (!nodes.some(n => n.id === ui.roomNodeId)) ui.roomNodeId = nodes[0].id;
+    const activeNode = nodes.find(n => n.id === ui.roomNodeId) || nodes[0];
+    q("hudFrame").textContent = `360° Room: ${activeNode.label} (Drag to look · Scroll to zoom)`;
+
+    renderRoomFilmstrip(activeNode);
+
+    const T = threeLib || window.BALOO_THREE;
+    if (!T) {
+      host3d.innerHTML = `<div class="empty-stage"><p>3D runtime unavailable.</p></div>`;
+      return;
+    }
+
+    if (roomState && roomState.nodeId === activeNode.id) {
+      renderPinsRoomDom();
+      return;
+    }
+    dispose3d();
+
+    const w = host3d.clientWidth || 800;
+    const h = host3d.clientHeight || 500;
+    const scene = new T.Scene();
+    const camera = new T.PerspectiveCamera(72, w / h, 0.1, 200);
+    camera.position.set(0, 0, 0);
+
+    const renderer = new T.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(w, h);
+    if (T.SRGBColorSpace) renderer.outputColorSpace = T.SRGBColorSpace;
+    host3d.innerHTML = "";
+    host3d.appendChild(renderer.domElement);
+    renderer.domElement.addEventListener("webglcontextlost", ev => ev.preventDefault());
+
+    // Load equirectangular image onto CanvasTexture (works with existing three.module.js!)
+    const bytes = await resolveAssetBytes(activeNode.assetId);
+    const mime = project.assets?.[activeNode.assetId]?.mime || "image/jpeg";
+    const imgUrl = URL.createObjectURL(new Blob([bytes], { type: mime }));
+    const img = await new Promise((resolve, reject) => {
+      const im = new Image();
+      im.onload = () => { URL.revokeObjectURL(imgUrl); resolve(im); };
+      im.onerror = err => { URL.revokeObjectURL(imgUrl); reject(err); };
+      im.src = imgUrl;
+    });
+    const maxW = Math.min(img.naturalWidth || 2048, 4096);
+    const maxH = Math.round(maxW * ((img.naturalHeight || 1024) / (img.naturalWidth || 2048)));
+    const cvs = document.createElement("canvas");
+    cvs.width = maxW;
+    cvs.height = maxH;
+    cvs.getContext("2d").drawImage(img, 0, 0, maxW, maxH);
+    const tex = new T.CanvasTexture(cvs);
+    if (T.SRGBColorSpace) tex.colorSpace = T.SRGBColorSpace;
+
+    const geo = new T.SphereGeometry(50, 48, 32);
+    const mat = new T.MeshBasicMaterial({ map: tex, side: T.DoubleSide });
+    const sphere = new T.Mesh(geo, mat);
+    sphere.scale.set(-1, 1, 1);
+    scene.add(sphere);
+
+    const raycaster = new T.Raycaster();
+    const state = {
+      nodeId: activeNode.id,
+      T, scene, camera, renderer, sphere, raycaster,
+      yaw: 0, pitch: 0, fov: 72,
+      pinEls: new Map(),
+      raf: 0
+    };
+    roomState = state;
+
+    const ro = new ResizeObserver(() => {
+      if (!roomState) return;
+      const rw = host3d.clientWidth || 800;
+      const rh = host3d.clientHeight || 500;
+      camera.aspect = rw / rh;
+      camera.updateProjectionMatrix();
+      renderer.setSize(rw, rh);
+    });
+    ro.observe(host3d);
+    state.ro = ro;
+
+    let lookDrag = null;
+    renderer.domElement.addEventListener("pointerdown", ev => {
+      renderer.domElement.setPointerCapture(ev.pointerId);
+      lookDrag = { id: ev.pointerId, startX: ev.clientX, startY: ev.clientY, lastX: ev.clientX, lastY: ev.clientY, moved: false };
+    });
+    renderer.domElement.addEventListener("pointermove", ev => {
+      if (!lookDrag || lookDrag.id !== ev.pointerId) return;
+      if (!lookDrag.moved && Math.hypot(ev.clientX - lookDrag.startX, ev.clientY - lookDrag.startY) >= 6) {
+        lookDrag.moved = true;
+      }
+      if (!lookDrag.moved) return;
+      const dx = ev.clientX - lookDrag.lastX;
+      const dy = ev.clientY - lookDrag.lastY;
+      lookDrag.lastX = ev.clientX;
+      lookDrag.lastY = ev.clientY;
+      const sens = 0.0032 * (state.fov / 72);
+      state.yaw -= dx * sens;
+      state.pitch = Math.max(-1.35, Math.min(1.35, state.pitch + dy * sens));
+    });
+    renderer.domElement.addEventListener("pointerup", ev => {
+      if (!lookDrag || lookDrag.id !== ev.pointerId) return;
+      const wasClick = !lookDrag.moved;
+      lookDrag = null;
+      if (wasClick && authorHooks?.isPlacingPin?.()) {
+        const rect = renderer.domElement.getBoundingClientRect();
+        const ndc = new T.Vector2(
+          ((ev.clientX - rect.left) / rect.width) * 2 - 1,
+          -((ev.clientY - rect.top) / rect.height) * 2 + 1
+        );
+        raycaster.setFromCamera(ndc, camera);
+        const dir = raycaster.ray.direction.clone().normalize();
+        authorHooks.onPlacePinRoom?.({
+          nodeId: activeNode.id,
+          dir: [Number(dir.x.toFixed(4)), Number(dir.y.toFixed(4)), Number(dir.z.toFixed(4))]
+        });
+      }
+    });
+    renderer.domElement.addEventListener("wheel", ev => {
+      ev.preventDefault();
+      state.fov = Math.max(26, Math.min(85, state.fov + (ev.deltaY > 0 ? 4 : -4)));
+      camera.fov = state.fov;
+      camera.updateProjectionMatrix();
+    }, { passive: false });
+
+    renderPinsRoomDom();
+
+    const lookTarget = new T.Vector3();
+    const camDir = new T.Vector3();
+    const pinPos = new T.Vector3();
+
+    function animate() {
+      if (!roomState) return;
+      state.raf = requestAnimationFrame(animate);
+      lookTarget.set(
+        Math.cos(state.pitch) * Math.sin(state.yaw),
+        Math.sin(state.pitch),
+        Math.cos(state.pitch) * Math.cos(state.yaw)
+      );
+      camera.lookAt(lookTarget);
+      renderer.render(scene, camera);
+
+      const rw = host3d.clientWidth || 800;
+      const rh = host3d.clientHeight || 500;
+      camera.getWorldDirection(camDir);
+      project.pins.forEach(pin => {
+        const el = state.pinEls.get(pin.id);
+        const rm = pin.anchor?.room360;
+        if (!el || !rm || rm.nodeId !== state.nodeId) return;
+        pinPos.set(rm.dir[0] * 40, rm.dir[1] * 40, rm.dir[2] * 40);
+        if (pinPos.clone().normalize().dot(camDir) <= 0.05) {
+          el.style.display = "none";
+          return;
+        }
+        const proj = pinPos.clone().project(camera);
+        if (proj.z > 1) { el.style.display = "none"; return; }
+        el.style.display = "flex";
+        el.style.left = ((proj.x * 0.5 + 0.5) * rw) + "px";
+        el.style.top = ((-proj.y * 0.5 + 0.5) * rh) + "px";
+      });
+    }
+    animate();
+  }
+
+  function renderRoomFilmstrip(activeNode) {
+    const strip = q("filmstrip");
+    strip.style.display = "flex";
+    strip.innerHTML = "";
+    (project.object.roomNodes || []).forEach(node => {
+      const pinCount = project.pins.filter(p => p.anchor?.room360?.nodeId === node.id).length;
+      const d = document.createElement("div");
+      d.className = "thumb" + (activeNode && node.id === activeNode.id ? " active" : "");
+      d.innerHTML = `<img src="${resolveAssetUrl(node.assetId)}" alt="${escapeHtml(node.label)}"><span>${escapeHtml(node.label)}</span>` +
+        (pinCount ? `<div class="pin-dot">${pinCount}</div>` : "");
+      d.addEventListener("click", () => {
+        ui.roomNodeId = node.id;
+        render();
+      });
+      strip.appendChild(d);
+    });
+  }
+
+  function renderPinsRoomDom() {
+    if (!roomState) return;
+    pinLayer3d.innerHTML = "";
+    roomState.pinEls.clear();
+    project.pins.forEach(pin => {
+      if (pin.anchor?.room360?.nodeId !== roomState.nodeId) return;
+      const el = document.createElement("button");
+      el.type = "button";
+      const icon = pin.roomAction === "navigate" ? "➜" : (pin.roomAction === "object" ? "⬢" : String(pin.number));
+      el.className = "pin" +
+        (ui.viewedPinIds.has(pin.id) ? " viewed" : "") +
+        (authorHooks && ui.selectedPinId === pin.id ? " selected" : "");
+      el.innerHTML = `${icon}<span class="pin-label">${escapeHtml(pin.title)}</span>`;
+      el.addEventListener("click", ev => {
+        ev.stopPropagation();
+        ui.selectedPinId = pin.id;
+        if (authorHooks?.isAuthorMode?.()) {
+          authorHooks.onSelectPin?.(pin.id);
+        } else {
+          activateRoomPin(pin);
+        }
+      });
+      pinLayer3d.appendChild(el);
+      roomState.pinEls.set(pin.id, el);
+    });
+  }
+
+  function activateRoomPin(pin) {
+    ui.viewedPinIds.add(pin.id);
+    syncProgress();
+    if (pin.roomAction === "navigate" && pin.targetNodeId) {
+      ui.roomNodeId = pin.targetNodeId;
+      render();
+      return;
+    }
+    if (pin.roomAction === "object" && pin.embeddedGlbAssetId) {
+      openEmbeddedObjectModal(pin);
+      return;
+    }
+    openPinModal(pin.id);
+  }
+
+  function openEmbeddedObjectModal(pin) {
+    q("objModalTitle").textContent = `${pin.number} · ${pin.title} (3D Object Inspection)`;
+    q("objModalBackdrop").classList.add("open");
+    if (nestedObjViewer) { nestedObjViewer.dispose(); nestedObjViewer = null; }
+    const subProject = {
+      schemaVersion: 1,
+      app: "baloo-build",
+      meta: { title: pin.title, organisation: project.meta.organisation, instructions: "Drag to orbit 360° · Scroll to zoom" },
+      object: { mode: "glb", glbAssetId: pin.embeddedGlbAssetId, ringFrames: [] },
+      pins: [],
+      assets: project.assets
+    };
+    nestedObjViewer = mountViewer(q("objModalHost"), {
+      project: subProject,
+      resolveAssetUrl,
+      resolveAssetBytes,
+      courseMode: "standalone",
+      threeLib: threeLib || window.BALOO_THREE,
+      authorHooks: null
+    });
   }
 
   // --- Pointer Gestures for Turntable (1x Spin -> 5x Pan + 6px Threshold) ---
@@ -671,6 +947,10 @@ export function mountViewer(rootEl, {
   act("reset").addEventListener("click", resetZoom);
   act("closeModal").addEventListener("click", () => q("modalBackdrop").classList.remove("open"));
   q("modalBackdrop").addEventListener("click", ev => { if (ev.target === q("modalBackdrop")) q("modalBackdrop").classList.remove("open"); });
+  act("closeObjModal").addEventListener("click", () => {
+    q("objModalBackdrop").classList.remove("open");
+    if (nestedObjViewer) { nestedObjViewer.dispose(); nestedObjViewer = null; }
+  });
   act("tabRef").addEventListener("click", () => { ui.modalTab = "ref"; renderModalBody(); });
   act("tabSpot").addEventListener("click", () => { ui.modalTab = "spot"; renderModalBody(); });
 
@@ -678,6 +958,19 @@ export function mountViewer(rootEl, {
     const pin = project.pins.find(p => p.id === pinId);
     if (!pin) return;
     ui.selectedPinId = pinId;
+    if (project.object.mode === "room360") {
+      const rm = pin.anchor?.room360;
+      if (rm) {
+        ui.roomNodeId = rm.nodeId;
+        render();
+        if (roomState) {
+          roomState.yaw = Math.atan2(rm.dir[0], rm.dir[2]);
+          roomState.pitch = Math.asin(Math.max(-0.98, Math.min(0.98, rm.dir[1])));
+        }
+      }
+      if (openAfter) activateRoomPin(pin);
+      return;
+    }
     if (project.object.mode === "glb") {
       if (pin.anchor?.camera3d) glideCamera(pin.anchor.camera3d.pos, pin.anchor.camera3d.target);
       renderPins3dDom();
@@ -698,7 +991,9 @@ export function mountViewer(rootEl, {
 
   function render() {
     renderMeta();
-    if (project.object.mode === "glb") {
+    if (project.object.mode === "room360") {
+      initRoom360Mode();
+    } else if (project.object.mode === "glb") {
       init3dMode();
     } else {
       dispose3d();

@@ -122,10 +122,10 @@ function buildTinCanXml(project) {
 `;
 }
 
-function buildGgInfoJson() {
+function buildGgInfoJson(project) {
   return JSON.stringify({
     version: 1,
-    type: "object",
+    type: project?.object?.mode === "room360" ? "panorama" : "object",
     external: { js: [], css: [] },
     creationdate: new Date().toISOString(),
     preview: { img: "preview.jpg", width: 640, height: 480 }
@@ -180,15 +180,19 @@ function collectUsedAssetIds(project) {
   const ids = new Set();
   if (project.object.glbAssetId) ids.add(project.object.glbAssetId);
   (project.object.ringFrames || []).forEach(f => ids.add(f.assetId));
+  (project.object.roomNodes || []).forEach(n => ids.add(n.assetId));
   if (project.object.topFrame?.assetId) ids.add(project.object.topFrame.assetId);
   if (project.object.bottomFrame?.assetId) ids.add(project.object.bottomFrame.assetId);
-  (project.pins || []).forEach(p => (p.evidence || []).forEach(e => ids.add(e.assetId)));
+  (project.pins || []).forEach(p => {
+    if (p.embeddedGlbAssetId) ids.add(p.embeddedGlbAssetId);
+    (p.evidence || []).forEach(e => ids.add(e.assetId));
+  });
   return [...ids];
 }
 
 export async function exportPackage(format, project, assetStore, presetId) {
   const stem = safeStem(project.meta.title);
-  const needs3d = project.object.mode === "glb";
+  const needs3d = project.object.mode === "glb" || project.object.mode === "room360";
 
   if (format === "baloo-project") {
     const { exportProject, outAssets } = await prepareExportPayload(project, assetStore, { isDelivery: false, presetId: "original" });
@@ -236,12 +240,12 @@ export async function exportPackage(format, project, assetStore, presetId) {
 
   if (format === "ggpkg") {
     const html = buildViewerHtml({ project: exportProject, courseMode: "ggpkg", inlineAssetsObj: null, needs3d });
-    const firstFrameId = exportProject.object.ringFrames?.[0]?.assetId || null;
+    const firstFrameId = exportProject.object.ringFrames?.[0]?.assetId || exportProject.object.roomNodes?.[0]?.assetId || null;
     const firstAsset = firstFrameId ? outAssets.get(firstFrameId) : null;
     const previewBytes = await generatePreviewJpeg(firstAsset?.bytes, firstAsset?.mime, exportProject.meta.title);
     const entries = [
       { name: "index.html", data: html },
-      { name: "gginfo.json", data: buildGgInfoJson() },
+      { name: "gginfo.json", data: buildGgInfoJson(exportProject) },
       { name: "preview.jpg", data: previewBytes, store: true },
       { name: "baloo/project.json", data: JSON.stringify(exportProject, null, 2) }
     ];

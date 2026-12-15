@@ -1,0 +1,20 @@
+{
+  "id": "93-baloo-room-and-photo-to-glb",
+  "worker": "Coordinator",
+  "title": "Add Stage 1 360-degree Room mode, reusable 3D pop-out and local Photo-to-GLB CLI",
+  "evidence": "Extended Baloo Build v1 with multi-node 360-degree panorama room mode (drag-to-look, FOV zoom, walkaround node links, reusable 3D .glb object pop-out modals, .ggpkg type=panorama), created baloo-build/tools/photo_to_glb.py (RealityScan & Meshroom CLI wrapper) and normalize_glb.py (headless Blender normaliser), passed extended tests/baloo_qa.py and published updated site/whs/baloo-build.html.",
+  "stage": "Build",
+  "scope": "System",
+  "status": "Passed",
+  "date": "2026-12-15",
+  "start": "2026-12-15T18:37:00+10:00",
+  "end": "2026-12-15T18:41:00+10:00",
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": 1452842,
+  "elapsed": 240.0,
+  "logged": "2026-12-15T18:41:00+10:00"
+}

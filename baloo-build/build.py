@@ -75,13 +75,14 @@ def build() -> Path:
 
   <aside class="sidebar">
     <div id="sourceSection" class="side-section">
-      <h2>Inspection Object Source</h2>
+      <h2>Inspection Object / Room Source</h2>
       <div class="export-grid">
         <button id="btnPickRing" class="btn primary" type="button">+ Ring Photos</button>
         <button id="btnPickGlb" class="btn" type="button">+ 3D .glb Model</button>
         <button id="btnPickTop" class="btn" type="button">+ Top Photo</button>
         <button id="btnPickBottom" class="btn" type="button">+ Bottom Photo</button>
       </div>
+      <button id="btnPickRoom" class="btn" type="button" style="width:100%;justify-content:center;margin-top:6px;">+ 360° Room Panorama Photo(s)</button>
     </div>
 
     <div class="side-section">
@@ -94,6 +95,26 @@ def build() -> Path:
         <span>Edit Selected Pin</span>
         <button id="btnAlsoHere" class="btn" type="button" style="padding:3px 7px;font-size:11px;">+ Also pin here</button>
       </h2>
+      <div id="roomActionWrap" style="display:none;margin-bottom:9px;padding:8px;background:#0f1722;border:1px solid var(--border);border-radius:8px;">
+        <div class="field" style="margin-bottom:6px;">
+          <label>360° Room Hotspot Action</label>
+          <select id="edRoomAction">
+            <option value="callout">Open Inspection Callout &amp; Evidence</option>
+            <option value="object">Pop-Out Reusable 3D .glb Object</option>
+            <option value="navigate">Walk to Another 360° Room Node</option>
+          </select>
+        </div>
+        <div id="roomNavWrap" class="field" style="display:none;margin-bottom:0;">
+          <label>Destination Room Node</label>
+          <select id="edTargetNode"></select>
+        </div>
+        <div id="roomObjWrap" style="display:none;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;">
+            <span id="roomObjLabel" style="color:var(--muted);">None attached</span>
+            <button id="btnAttachRoomGlb" class="btn primary" type="button" style="padding:3px 8px;font-size:11px;">Attach .glb</button>
+          </div>
+        </div>
+      </div>
       <div class="field"><label>Pin Title</label><input id="edTitle" type="text"></div>
       <div class="field"><label>Inspector Check Notes</label><textarea id="edNotes"></textarea></div>
       <div class="field">
@@ -164,6 +185,8 @@ def build() -> Path:
 <input id="pickTop" type="file" accept="image/*" hidden>
 <input id="pickBottom" type="file" accept="image/*" hidden>
 <input id="pickGlb" type="file" accept=".glb,model/gltf-binary" hidden>
+<input id="pickRoom" type="file" accept="image/*" multiple hidden>
+<input id="pickRoomGlb" type="file" accept=".glb,model/gltf-binary" hidden>
 <input id="pickEvidence" type="file" accept="image/*" multiple hidden>
 <input id="pickReopen" type="file" accept=".zip,.ggpkg,.html,.htm" hidden>
 

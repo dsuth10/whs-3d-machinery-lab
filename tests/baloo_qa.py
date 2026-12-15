@@ -222,6 +222,34 @@ def main():
             assert any(n.endswith(".glb") for n in z.namelist())
         print(f"3D .glb raycast pinning & SCORM export PASSED ({fp3d.stat().st_size:,} bytes)")
 
+        # 11. Validate Stage 1 Multi-Node 360° Panorama Room + Reusable 3D Object Pop-Out + .ggpkg panorama
+        page.set_input_files("#pickRoom", [str(RENDERS / "01-front.png"), str(RENDERS / "05-rear.png")])
+        page.wait_for_selector('[data-el="host3d"] canvas')
+        page.wait_for_timeout(400)
+        page.click("#btnPlacePin")
+        rbox = page.locator('[data-el="host3d"] canvas').bounding_box()
+        page.mouse.click(rbox["x"] + rbox["width"] * 0.5, rbox["y"] + rbox["height"] * 0.5)
+        page.wait_for_timeout(200)
+        page.select_option("#edRoomAction", "object")
+        page.set_input_files("#pickRoomGlb", str(GLB_PATH))
+        page.wait_for_timeout(300)
+        proj_room = page.evaluate("window.__BALOO_QA__.getProject()")
+        assert proj_room["object"]["mode"] == "room360"
+        assert len(proj_room["object"]["roomNodes"]) == 2
+        room_pins = [pin for pin in proj_room["pins"] if pin["anchor"].get("room360")]
+        assert len(room_pins) >= 1 and room_pins[-1]["embeddedGlbAssetId"], room_pins
+
+        with page.expect_download() as dl_room_gg:
+            page.click('[data-export="ggpkg"]')
+        fp_room_gg = out_dir / ("room_" + dl_room_gg.value.suggested_filename)
+        dl_room_gg.value.save_as(str(fp_room_gg))
+        with zipfile.ZipFile(fp_room_gg) as z:
+            assert z.testzip() is None
+            gg_room = json.loads(z.read("gginfo.json"))
+            assert gg_room["type"] == "panorama", gg_room
+            assert any(n.endswith(".glb") for n in z.namelist())
+        print(f"360° Room + Reusable 3D .glb Pop-Out & .ggpkg (type=panorama) PASSED ({fp_room_gg.stat().st_size:,} bytes)")
+
         assert not errs, errs
         browser.close()
         print("ALL BALOO BUILD v1 QA CHECKS PASSED!")

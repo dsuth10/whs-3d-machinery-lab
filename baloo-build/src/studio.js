@@ -26,6 +26,7 @@ function createEmptyProject() {
     object: {
       mode: "turntable",
       ringFrames: [],
+      roomNodes: [],
       topFrame: null,
       bottomFrame: null,
       glbAssetId: null
@@ -84,9 +85,9 @@ async function addFileAsset(file) {
 }
 
 function hasObjectLoaded() {
-  return project.object.mode === "glb"
-    ? Boolean(project.object.glbAssetId)
-    : (project.object.ringFrames.length > 0 || Boolean(project.object.topFrame) || Boolean(project.object.bottomFrame));
+  if (project.object.mode === "glb") return Boolean(project.object.glbAssetId);
+  if (project.object.mode === "room360") return (project.object.roomNodes || []).length > 0;
+  return project.object.ringFrames.length > 0 || Boolean(project.object.topFrame) || Boolean(project.object.bottomFrame);
 }
 
 function remountStage() {
@@ -102,12 +103,14 @@ function remountStage() {
           <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
             <button class="btn primary" type="button" id="emptyPickRing">+ Import Ring Photos</button>
             <button class="btn" type="button" id="emptyPickGlb">+ Import 3D .glb</button>
+            <button class="btn" type="button" id="emptyPickRoom">+ 360° Room Photo(s)</button>
             <button class="btn good" type="button" id="emptyReopen">Open Existing Export</button>
           </div>
         </div>
       </div>`;
     $("emptyPickRing").addEventListener("click", () => $("pickRing").click());
     $("emptyPickGlb").addEventListener("click", () => $("pickGlb").click());
+    $("emptyPickRoom").addEventListener("click", () => $("pickRoom").click());
     $("emptyReopen").addEventListener("click", () => $("pickReopen").click());
     return;
   }
@@ -170,6 +173,27 @@ function remountStage() {
         viewer.setSelectedPin(selectedPinId);
         renderSidebar();
         showToast(`Placed 3D Pin ${num} on mesh surface.`);
+      },
+      onPlacePinRoom: ({ nodeId, dir }) => {
+        const num = project.pins.length + 1;
+        const id = nextId("p");
+        project.pins.push({
+          id,
+          number: num,
+          title: `Room Hotspot ${num}`,
+          notes: "Inspect this location or attach a reusable 3D object / walkaround link.",
+          roomAction: "callout",
+          targetNodeId: null,
+          embeddedGlbAssetId: null,
+          anchor: { primaryFrameId: null, frameCoords: {}, point3d: null, normal3d: null, camera3d: null, room360: { nodeId, dir } },
+          evidence: [],
+          spotCheck: { enabled: false, selectionMode: "single", prompt: "Select the compliant example.", shuffle: false, correctEvidenceIds: [] }
+        });
+        selectedPinId = id;
+        setPlacingMode(null);
+        viewer.setSelectedPin(selectedPinId);
+        renderSidebar();
+        showToast(`Placed 360° Room Hotspot ${num}.`);
       },
       onProgressChange: stats => updateScormPreview(stats)
     }
@@ -247,6 +271,16 @@ function renderSidebar() {
   $("pinEditorSection").style.display = (isAuthor && sel) ? "block" : "none";
   if (isAuthor && sel) {
     $("btnAlsoHere").style.display = project.object.mode === "turntable" ? "inline-flex" : "none";
+    const isRoom = project.object.mode === "room360";
+    $("roomActionWrap").style.display = isRoom ? "block" : "none";
+    if (isRoom) {
+      $("edRoomAction").value = sel.roomAction || "callout";
+      $("roomNavWrap").style.display = sel.roomAction === "navigate" ? "block" : "none";
+      $("roomObjWrap").style.display = sel.roomAction === "object" ? "block" : "none";
+      const navSel = $("edTargetNode");
+      navSel.innerHTML = (project.object.roomNodes || []).map(n => `<option value="${n.id}" ${sel.targetNodeId === n.id ? "selected" : ""}>${escapeHtml(n.label)}</option>`).join("");
+      $("roomObjLabel").textContent = sel.embeddedGlbAssetId ? (assetStore.get(sel.embeddedGlbAssetId)?.originalName || "Attached .glb") : "None attached";
+    }
     $("edTitle").value = sel.title || "";
     $("edNotes").value = sel.notes || "";
     $("edSpotToggle").checked = Boolean(sel.spotCheck?.enabled);
@@ -357,11 +391,45 @@ async function handleGlbFile(file) {
   project.object.mode = "glb";
   project.object.glbAssetId = assetId;
   project.object.ringFrames = [];
+  project.object.roomNodes = [];
   project.object.topFrame = null;
   project.object.bottomFrame = null;
   remountStage();
   renderSidebar();
   showToast(`Loaded 3D model: ${file.name}`);
+}
+
+async function handleRoomPhotos(fileList) {
+  const files = [...fileList].filter(f => (f.type || mimeFromName(f.name)).startsWith("image/"))
+    .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+  if (!files.length) return;
+  project.object.mode = "room360";
+  project.object.glbAssetId = null;
+  project.object.ringFrames = [];
+  project.object.topFrame = null;
+  project.object.bottomFrame = null;
+  if (!project.object.roomNodes) project.object.roomNodes = [];
+  for (const f of files) {
+    const assetId = await addFileAsset(f);
+    project.object.roomNodes.push({
+      id: nextId("n"),
+      label: f.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " "),
+      assetId
+    });
+  }
+  remountStage();
+  renderSidebar();
+  showToast(`Loaded ${files.length} 360° room photo(s).`);
+}
+
+async function handleRoomObjectGlb(file) {
+  const sel = project.pins.find(p => p.id === selectedPinId);
+  if (!sel || !file) return;
+  sel.embeddedGlbAssetId = await addFileAsset(file);
+  sel.roomAction = "object";
+  renderSidebar();
+  viewer?.render();
+  showToast(`Attached reusable 3D object "${file.name}" to Hotspot ${sel.number}.`);
 }
 
 async function handleEvidencePhotos(fileList) {
@@ -449,14 +517,33 @@ function bootStudio() {
   $("btnPickTop").addEventListener("click", () => $("pickTop").click());
   $("btnPickBottom").addEventListener("click", () => $("pickBottom").click());
   $("btnPickGlb").addEventListener("click", () => $("pickGlb").click());
+  $("btnPickRoom").addEventListener("click", () => $("pickRoom").click());
+  $("btnAttachRoomGlb").addEventListener("click", () => $("pickRoomGlb").click());
   $("btnAddEvidence").addEventListener("click", () => $("pickEvidence").click());
 
   $("pickRing").addEventListener("change", ev => { handleRingPhotos(ev.target.files); ev.target.value = ""; });
   $("pickTop").addEventListener("change", ev => { handleSlotPhoto("top", ev.target.files[0]); ev.target.value = ""; });
   $("pickBottom").addEventListener("change", ev => { handleSlotPhoto("bottom", ev.target.files[0]); ev.target.value = ""; });
   $("pickGlb").addEventListener("change", ev => { handleGlbFile(ev.target.files[0]); ev.target.value = ""; });
+  $("pickRoom").addEventListener("change", ev => { handleRoomPhotos(ev.target.files); ev.target.value = ""; });
+  $("pickRoomGlb").addEventListener("change", ev => { handleRoomObjectGlb(ev.target.files[0]); ev.target.value = ""; });
   $("pickEvidence").addEventListener("change", ev => { handleEvidencePhotos(ev.target.files); ev.target.value = ""; });
   $("pickReopen").addEventListener("change", ev => { if (ev.target.files[0]) handleReopenFile(ev.target.files[0]); ev.target.value = ""; });
+
+  $("edRoomAction").addEventListener("change", ev => {
+    const sel = project.pins.find(p => p.id === selectedPinId);
+    if (!sel) return;
+    sel.roomAction = ev.target.value;
+    if (sel.roomAction === "navigate" && !sel.targetNodeId) {
+      sel.targetNodeId = project.object.roomNodes?.[0]?.id || null;
+    }
+    viewer?.render();
+    renderSidebar();
+  });
+  $("edTargetNode").addEventListener("change", ev => {
+    const sel = project.pins.find(p => p.id === selectedPinId);
+    if (sel) sel.targetNodeId = ev.target.value;
+  });
 
   // Pin editor bindings
   $("edTitle").addEventListener("input", ev => {
