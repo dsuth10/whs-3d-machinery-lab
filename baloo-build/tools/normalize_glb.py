@@ -29,6 +29,8 @@ def parse_args():
     p.add_argument("--in", dest="inp", required=True, help="Input .glb, .gltf, .obj, or .fbx path")
     p.add_argument("--out", dest="out", required=True, help="Output normalised .glb path")
     p.add_argument("--max-tris", type=int, default=60000, help="Target triangle ceiling (default: 60000)")
+    p.add_argument("--max-tex-size", type=int, default=2048, help="Downscale embedded textures above this pixel size (0 = keep original; default: 2048)")
+    p.add_argument("--double-sided", action="store_true", help="Keep materials double-sided (useful for non-watertight shells)")
     p.add_argument("--scale", type=float, default=1.0, help="Optional uniform metric scale multiplier")
     p.add_argument("--strip-debris-ratio", type=float, default=0.01, help="Drop disconnected islands smaller than this fraction of largest island")
     return p.parse_args(argv)
@@ -150,15 +152,27 @@ def main():
         bpy.ops.object.modifier_apply(modifier=mod.name)
         recalc_outward_normals(obj)
 
-    # Enforce doubleSided: false (use_backface_culling = True) on all materials
+    # Enforce backface culling unless --double-sided is requested
     for mat in obj.data.materials:
         if mat:
-            mat.use_backface_culling = True
+            mat.use_backface_culling = not args.double_sided
+
+    # Downscale oversized 4K/8K scanner textures to stay within <15 MB Totara SCORM budget
+    resized_textures = 0
+    if args.max_tex_size and args.max_tex_size > 0:
+        for img in bpy.data.images:
+            w, h = img.size[0], img.size[1]
+            longest = max(w, h)
+            if longest > args.max_tex_size and w > 0 and h > 0:
+                s = args.max_tex_size / float(longest)
+                img.scale(max(1, int(round(w * s))), max(1, int(round(h * s))))
+                img.pack()
+                resized_textures += 1
 
     tris_after = count_tris(obj)
 
-    # Export uncompressed .glb (zero WASM Draco required in Totara LMS)
-    bpy.ops.export_scene.gltf(
+    # Export uncompressed .glb (zero WASM Draco required in Totara LMS; JPEG textures when --max-tex-size > 0)
+    export_kwargs = dict(
         filepath=str(out),
         export_format="GLB",
         export_yup=True,
@@ -168,6 +182,10 @@ def main():
         export_materials="EXPORT",
         export_draco_mesh_compression_enable=False,
     )
+    if args.max_tex_size and args.max_tex_size > 0:
+        export_kwargs["export_image_format"] = "JPEG"
+        export_kwargs["export_image_quality"] = 85
+    bpy.ops.export_scene.gltf(**export_kwargs)
 
     verts_final = [v.co for v in obj.data.vertices]
     dims = [
@@ -183,7 +201,9 @@ def main():
         "trisAfter": tris_after,
         "dimensionsMetresXYZ": dims,
         "groundedMinY": 0.0,
-        "backfaceCulling": True,
+        "backfaceCulling": not args.double_sided,
+        "maxTexSize": args.max_tex_size,
+        "resizedTextures": resized_textures,
         "dracoCompressed": False,
     }
     print("BALOO_NORMALIZE_JSON:" + json.dumps(summary))

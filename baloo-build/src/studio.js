@@ -43,6 +43,15 @@ let placingMode = null; // null | "new" | "also"
 let selectedPinId = null;
 let viewer = null;
 let idSeq = 1;
+const scormLogLines = [];
+
+function pushScormLog(call, result = '"true"') {
+  const ts = new Date().toLocaleTimeString("en-AU", { hour12: false });
+  scormLogLines.push(`[${ts}] API.${call} -> ${result}`);
+  if (scormLogLines.length > 60) scormLogLines.shift();
+  const pre = document.getElementById("scormLogPre");
+  if (pre) pre.textContent = scormLogLines.join("\n");
+}
 
 const nextId = prefix => `${prefix}_${Date.now().toString(36)}_${idSeq++}`;
 const $ = id => document.getElementById(id);
@@ -130,6 +139,29 @@ function remountStage() {
         remountStage();
         renderSidebar();
       },
+      onReorderFrame: (fromIdx, toIdx) => {
+        const arr = project.object.ringFrames;
+        const [moved] = arr.splice(fromIdx, 1);
+        if (moved) arr.splice(toIdx, 0, moved);
+        viewer?.render();
+        showToast("Reordered angle frame.");
+      },
+      onRenameFrame: (frameId, label) => {
+        const f = project.object.ringFrames.find(x => x.id === frameId);
+        if (f) { f.label = label; viewer?.render(); }
+      },
+      onReorderRoomNode: (fromIdx, toIdx) => {
+        const arr = project.object.roomNodes || [];
+        const [moved] = arr.splice(fromIdx, 1);
+        if (moved) arr.splice(toIdx, 0, moved);
+        viewer?.render();
+        renderSidebar();
+        showToast("Reordered 360° room node.");
+      },
+      onRenameRoomNode: (nodeId, label) => {
+        const n = (project.object.roomNodes || []).find(x => x.id === nodeId);
+        if (n) { n.label = label; viewer?.render(); renderSidebar(); }
+      },
       onPlacePin2d: (frameId, x, y) => {
         if (placingMode === "also" && selectedPinId) {
           const pin = project.pins.find(p => p.id === selectedPinId);
@@ -195,7 +227,16 @@ function remountStage() {
         renderSidebar();
         showToast(`Placed 360° Room Hotspot ${num}.`);
       },
-      onProgressChange: stats => updateScormPreview(stats)
+      onProgressChange: stats => {
+        updateScormPreview(stats);
+        if (stats.hasScore) {
+          pushScormLog(`LMSSetValue("cmi.core.score.min", "0")`);
+          pushScormLog(`LMSSetValue("cmi.core.score.max", "100")`);
+          pushScormLog(`LMSSetValue("cmi.core.score.raw", "${stats.scorePercent}")`);
+        }
+        pushScormLog(`LMSSetValue("cmi.core.lesson_status", "${stats.completed ? "completed" : "incomplete"}")`);
+        pushScormLog(`LMSCommit("")`);
+      }
     }
   });
 }
@@ -279,7 +320,9 @@ function renderSidebar() {
       $("roomObjWrap").style.display = sel.roomAction === "object" ? "block" : "none";
       const navSel = $("edTargetNode");
       navSel.innerHTML = (project.object.roomNodes || []).map(n => `<option value="${n.id}" ${sel.targetNodeId === n.id ? "selected" : ""}>${escapeHtml(n.label)}</option>`).join("");
-      $("roomObjLabel").textContent = sel.embeddedGlbAssetId ? (assetStore.get(sel.embeddedGlbAssetId)?.originalName || "Attached .glb") : "None attached";
+      $("roomObjLabel").textContent = sel.embeddedProject
+        ? `Turntable/Project: ${sel.embeddedProject.meta?.title || "Reusable Object"}`
+        : (sel.embeddedGlbAssetId ? (assetStore.get(sel.embeddedGlbAssetId)?.originalName || "Attached .glb") : "None attached");
     }
     $("edTitle").value = sel.title || "";
     $("edNotes").value = sel.notes || "";
@@ -422,10 +465,47 @@ async function handleRoomPhotos(fileList) {
   showToast(`Loaded ${files.length} 360° room photo(s).`);
 }
 
+function remapProjectAssetIds(subProj, subAssets, prefix) {
+  const idMap = new Map();
+  for (const [oldId, entry] of subAssets) {
+    const newId = `${prefix}_${oldId}`;
+    idMap.set(oldId, newId);
+    assetStore.set(newId, { ...entry, url: null });
+  }
+  const cloned = JSON.parse(JSON.stringify(subProj));
+  const mapId = id => (id && idMap.has(id) ? idMap.get(id) : id);
+  if (cloned.object.glbAssetId) cloned.object.glbAssetId = mapId(cloned.object.glbAssetId);
+  (cloned.object.ringFrames || []).forEach(f => { f.assetId = mapId(f.assetId); });
+  (cloned.object.roomNodes || []).forEach(n => { n.assetId = mapId(n.assetId); });
+  if (cloned.object.topFrame?.assetId) cloned.object.topFrame.assetId = mapId(cloned.object.topFrame.assetId);
+  if (cloned.object.bottomFrame?.assetId) cloned.object.bottomFrame.assetId = mapId(cloned.object.bottomFrame.assetId);
+  (cloned.pins || []).forEach(p => {
+    if (p.embeddedGlbAssetId) p.embeddedGlbAssetId = mapId(p.embeddedGlbAssetId);
+    (p.evidence || []).forEach(e => { e.assetId = mapId(e.assetId); });
+  });
+  cloned.assets = {};
+  return cloned;
+}
+
 async function handleRoomObjectGlb(file) {
   const sel = project.pins.find(p => p.id === selectedPinId);
   if (!sel || !file) return;
+  if (/\.(zip|ggpkg|html?)$/i.test(file.name)) {
+    try {
+      const { project: subProj, assets: subAssets } = await importReopenableFile(file);
+      sel.embeddedProject = remapProjectAssetIds(subProj, subAssets, nextId("sub"));
+      sel.embeddedGlbAssetId = null;
+      sel.roomAction = "object";
+      renderSidebar();
+      viewer?.render();
+      showToast(`Attached reusable object "${sel.embeddedProject.meta?.title || file.name}" to Hotspot ${sel.number}.`);
+    } catch (err) {
+      showToast(`Could not attach reusable object: ${err.message}`);
+    }
+    return;
+  }
   sel.embeddedGlbAssetId = await addFileAsset(file);
+  sel.embeddedProject = null;
   sel.roomAction = "object";
   renderSidebar();
   viewer?.render();
@@ -503,8 +583,18 @@ function bootStudio() {
     setPlacingMode(null);
     $("btnModeViewer").classList.add("active");
     $("btnModeAuthor").classList.remove("active");
+    pushScormLog(`LMSInitialize("")`);
+    pushScormLog(`LMSSetValue("cmi.core.lesson_status", "incomplete")`);
+    pushScormLog(`LMSCommit("")`);
     renderSidebar();
     viewer?.render();
+  });
+
+  $("btnSimFinish")?.addEventListener("click", () => {
+    pushScormLog(`LMSSetValue("cmi.core.exit", "")`);
+    pushScormLog(`LMSCommit("")`);
+    pushScormLog(`LMSFinish("")`);
+    showToast("Simulated LMSFinish() logged.");
   });
 
   $("btnPlacePin").addEventListener("click", () => setPlacingMode(placingMode === "new" ? null : "new"));

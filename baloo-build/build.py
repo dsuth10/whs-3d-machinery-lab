@@ -100,7 +100,7 @@ def build() -> Path:
           <label>360° Room Hotspot Action</label>
           <select id="edRoomAction">
             <option value="callout">Open Inspection Callout &amp; Evidence</option>
-            <option value="object">Pop-Out Reusable 3D .glb Object</option>
+            <option value="object">Pop-Out Reusable Object (.baloo.zip or .glb)</option>
             <option value="navigate">Walk to Another 360° Room Node</option>
           </select>
         </div>
@@ -111,7 +111,7 @@ def build() -> Path:
         <div id="roomObjWrap" style="display:none;">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;">
             <span id="roomObjLabel" style="color:var(--muted);">None attached</span>
-            <button id="btnAttachRoomGlb" class="btn primary" type="button" style="padding:3px 8px;font-size:11px;">Attach .glb</button>
+            <button id="btnAttachRoomGlb" class="btn primary" type="button" style="padding:3px 8px;font-size:11px;">Attach .baloo.zip / .glb</button>
           </div>
         </div>
       </div>
@@ -149,6 +149,13 @@ def build() -> Path:
         <div class="scorm-row"><span>cmi.core.score.raw</span><strong id="scormScore">—</strong></div>
         <div class="scorm-row"><span>cmi.core.lesson_status</span><span id="scormStatus" class="status-pill inc">incomplete</span></div>
       </div>
+      <details style="margin-top:8px;">
+        <summary style="cursor:pointer;font-size:11.5px;color:var(--accent);font-weight:600;">Live SCORM 1.2 API Call Log</summary>
+        <div style="margin-top:6px;">
+          <pre id="scormLogPre" style="margin:0;padding:8px;background:#090f18;border:1px solid var(--border);border-radius:7px;font-size:10.5px;color:#a5f3fc;max-height:130px;overflow:auto;white-space:pre-wrap;">Switch to Inspector Preview to log live SCORM 1.2 calls…</pre>
+          <button id="btnSimFinish" class="btn" type="button" style="margin-top:6px;font-size:11px;padding:4px 8px;">Simulate LMSFinish()</button>
+        </div>
+      </details>
     </div>
 
     <div id="metaSection" class="side-section">
@@ -186,7 +193,7 @@ def build() -> Path:
 <input id="pickBottom" type="file" accept="image/*" hidden>
 <input id="pickGlb" type="file" accept=".glb,model/gltf-binary" hidden>
 <input id="pickRoom" type="file" accept="image/*" multiple hidden>
-<input id="pickRoomGlb" type="file" accept=".glb,model/gltf-binary" hidden>
+<input id="pickRoomGlb" type="file" accept=".glb,.zip,.ggpkg,.html,.htm,model/gltf-binary" hidden>
 <input id="pickEvidence" type="file" accept="image/*" multiple hidden>
 <input id="pickReopen" type="file" accept=".zip,.ggpkg,.html,.htm" hidden>
 

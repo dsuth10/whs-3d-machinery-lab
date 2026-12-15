@@ -1,0 +1,20 @@
+{
+  "id": "94-baloo-polish-and-pilot-pack",
+  "worker": "Coordinator",
+  "title": "Add reusable Turntable room pop-out, filmstrip reorder, SCORM live log and Sunday Pilot Pack",
+  "evidence": "Extended Baloo Build v1 with 360-degree room pop-out for reusable .baloo.zip Photo Turntables, drag-to-reorder and double-click rename on filmstrips, and a collapsible Live SCORM 1.2 API Call Log. Passed all 12 Playwright checks in tests/baloo_qa.py, generated the verified Sunday Pilot Pack (baloo-build/pilot-pack/), and published updated site/whs/baloo-build.html.",
+  "stage": "Build",
+  "scope": "System",
+  "status": "Passed",
+  "date": "2026-12-15",
+  "start": "2026-12-15T21:06:00+10:00",
+  "end": "2026-12-15T21:22:00+10:00",
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": 1461123,
+  "elapsed": 960.0,
+  "logged": "2026-12-15T21:22:00+10:00"
+}

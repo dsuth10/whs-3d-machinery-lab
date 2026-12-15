@@ -250,6 +250,26 @@ def main():
             assert any(n.endswith(".glb") for n in z.namelist())
         print(f"360° Room + Reusable 3D .glb Pop-Out & .ggpkg (type=panorama) PASSED ({fp_room_gg.stat().st_size:,} bytes)")
 
+        # 12. Validate 360° Room -> Pop-Out Reusable .baloo.zip Photo Turntable + Live SCORM Log
+        page.set_input_files("#pickRoomGlb", str(exported["baloo-project"]))
+        page.wait_for_timeout(400)
+        proj_room2 = page.evaluate("window.__BALOO_QA__.getProject()")
+        emb_pins = [pin for pin in proj_room2["pins"] if pin.get("embeddedProject")]
+        assert len(emb_pins) >= 1 and emb_pins[-1]["embeddedProject"]["object"]["mode"] == "turntable", emb_pins
+        with page.expect_download() as dl_room_scorm:
+            page.click('[data-export="scorm-1.2"]')
+        fp_room_scorm = out_dir / ("room_turntable_" + dl_room_scorm.value.suggested_filename)
+        dl_room_scorm.value.save_as(str(fp_room_scorm))
+        with zipfile.ZipFile(fp_room_scorm) as z:
+            assert z.testzip() is None
+            assert len([n for n in z.namelist() if n.startswith("assets/sub_")]) >= 10
+        page.click("#btnModeViewer")
+        page.locator("details summary").click()
+        page.click("#btnSimFinish")
+        log_txt = page.locator("#scormLogPre").text_content() or ""
+        assert "LMSInitialize" in log_txt and "LMSFinish" in log_txt, log_txt
+        print(f"360° Room + Reusable .baloo.zip Turntable Pop-Out & Live SCORM Log PASSED ({fp_room_scorm.stat().st_size:,} bytes)")
+
         assert not errs, errs
         browser.close()
         print("ALL BALOO BUILD v1 QA CHECKS PASSED!")

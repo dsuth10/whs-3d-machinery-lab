@@ -230,9 +230,30 @@ export function mountViewer(rootEl, {
       const pinCount = project.pins.filter(p => p.anchor?.frameCoords?.[f.id]).length;
       const d = document.createElement("div");
       d.className = "thumb" + (currentFrame && f.id === currentFrame.id ? " active" : "");
-      d.innerHTML = `<img src="${resolveAssetUrl(f.assetId)}" alt="${escapeHtml(f.label)}"><span>${escapeHtml(f.label)}</span>` +
+      d.innerHTML = `<img src="${resolveAssetUrl(f.assetId)}" alt="${escapeHtml(f.label)}"><span title="Double-click to rename">${escapeHtml(f.label)}</span>` +
         (pinCount ? `<div class="pin-dot">${pinCount}</div>` : "");
       if (authorHooks?.isAuthorMode?.() && f.slot === "ring") {
+        d.draggable = true;
+        d.addEventListener("dragstart", ev => {
+          ev.dataTransfer.setData("text/baloo-frame-idx", String(f.idx));
+          d.style.opacity = "0.45";
+        });
+        d.addEventListener("dragend", () => { d.style.opacity = ""; });
+        d.addEventListener("dragover", ev => { ev.preventDefault(); d.style.borderColor = "var(--gold)"; });
+        d.addEventListener("dragleave", () => { d.style.borderColor = ""; });
+        d.addEventListener("drop", ev => {
+          ev.preventDefault();
+          d.style.borderColor = "";
+          const fromIdx = Number(ev.dataTransfer.getData("text/baloo-frame-idx"));
+          if (!Number.isNaN(fromIdx) && fromIdx !== f.idx) {
+            authorHooks.onReorderFrame?.(fromIdx, f.idx);
+          }
+        });
+        d.querySelector("span")?.addEventListener("dblclick", ev => {
+          ev.stopPropagation();
+          const next = window.prompt("Rename angle frame label:", f.label);
+          if (next && next.trim()) authorHooks.onRenameFrame?.(f.id, next.trim());
+        });
         const rm = document.createElement("button");
         rm.type = "button";
         rm.className = "rm-btn";
@@ -654,12 +675,35 @@ export function mountViewer(rootEl, {
     const strip = q("filmstrip");
     strip.style.display = "flex";
     strip.innerHTML = "";
-    (project.object.roomNodes || []).forEach(node => {
+    (project.object.roomNodes || []).forEach((node, idx) => {
       const pinCount = project.pins.filter(p => p.anchor?.room360?.nodeId === node.id).length;
       const d = document.createElement("div");
       d.className = "thumb" + (activeNode && node.id === activeNode.id ? " active" : "");
-      d.innerHTML = `<img src="${resolveAssetUrl(node.assetId)}" alt="${escapeHtml(node.label)}"><span>${escapeHtml(node.label)}</span>` +
+      d.innerHTML = `<img src="${resolveAssetUrl(node.assetId)}" alt="${escapeHtml(node.label)}"><span title="Double-click to rename">${escapeHtml(node.label)}</span>` +
         (pinCount ? `<div class="pin-dot">${pinCount}</div>` : "");
+      if (authorHooks?.isAuthorMode?.()) {
+        d.draggable = true;
+        d.addEventListener("dragstart", ev => {
+          ev.dataTransfer.setData("text/baloo-node-idx", String(idx));
+          d.style.opacity = "0.45";
+        });
+        d.addEventListener("dragend", () => { d.style.opacity = ""; });
+        d.addEventListener("dragover", ev => { ev.preventDefault(); d.style.borderColor = "var(--gold)"; });
+        d.addEventListener("dragleave", () => { d.style.borderColor = ""; });
+        d.addEventListener("drop", ev => {
+          ev.preventDefault();
+          d.style.borderColor = "";
+          const fromIdx = Number(ev.dataTransfer.getData("text/baloo-node-idx"));
+          if (!Number.isNaN(fromIdx) && fromIdx !== idx) {
+            authorHooks.onReorderRoomNode?.(fromIdx, idx);
+          }
+        });
+        d.querySelector("span")?.addEventListener("dblclick", ev => {
+          ev.stopPropagation();
+          const next = window.prompt("Rename 360° room node label:", node.label);
+          if (next && next.trim()) authorHooks.onRenameRoomNode?.(node.id, next.trim());
+        });
+      }
       d.addEventListener("click", () => {
         ui.roomNodeId = node.id;
         render();
@@ -703,7 +747,7 @@ export function mountViewer(rootEl, {
       render();
       return;
     }
-    if (pin.roomAction === "object" && pin.embeddedGlbAssetId) {
+    if (pin.roomAction === "object" && (pin.embeddedProject || pin.embeddedGlbAssetId)) {
       openEmbeddedObjectModal(pin);
       return;
     }
@@ -711,17 +755,20 @@ export function mountViewer(rootEl, {
   }
 
   function openEmbeddedObjectModal(pin) {
-    q("objModalTitle").textContent = `${pin.number} · ${pin.title} (3D Object Inspection)`;
+    const isEmbeddedProject = Boolean(pin.embeddedProject);
+    q("objModalTitle").textContent = `${pin.number} · ${pin.title} (${isEmbeddedProject ? "Reusable Inspection Object" : "3D Object Inspection"})`;
     q("objModalBackdrop").classList.add("open");
     if (nestedObjViewer) { nestedObjViewer.dispose(); nestedObjViewer = null; }
-    const subProject = {
-      schemaVersion: 1,
-      app: "baloo-build",
-      meta: { title: pin.title, organisation: project.meta.organisation, instructions: "Drag to orbit 360° · Scroll to zoom" },
-      object: { mode: "glb", glbAssetId: pin.embeddedGlbAssetId, ringFrames: [] },
-      pins: [],
-      assets: project.assets
-    };
+    const subProject = isEmbeddedProject
+      ? { ...pin.embeddedProject, assets: project.assets }
+      : {
+          schemaVersion: 1,
+          app: "baloo-build",
+          meta: { title: pin.title, organisation: project.meta.organisation, instructions: "Drag to orbit 360° · Scroll to zoom" },
+          object: { mode: "glb", glbAssetId: pin.embeddedGlbAssetId, ringFrames: [] },
+          pins: [],
+          assets: project.assets
+        };
     nestedObjViewer = mountViewer(q("objModalHost"), {
       project: subProject,
       resolveAssetUrl,

@@ -176,8 +176,8 @@ async function prepareExportPayload(project, assetStore, { isDelivery, presetId 
   return { exportProject: cloned, outAssets };
 }
 
-function collectUsedAssetIds(project) {
-  const ids = new Set();
+function collectUsedAssetIds(project, ids = new Set()) {
+  if (!project || !project.object) return [...ids];
   if (project.object.glbAssetId) ids.add(project.object.glbAssetId);
   (project.object.ringFrames || []).forEach(f => ids.add(f.assetId));
   (project.object.roomNodes || []).forEach(n => ids.add(n.assetId));
@@ -185,6 +185,7 @@ function collectUsedAssetIds(project) {
   if (project.object.bottomFrame?.assetId) ids.add(project.object.bottomFrame.assetId);
   (project.pins || []).forEach(p => {
     if (p.embeddedGlbAssetId) ids.add(p.embeddedGlbAssetId);
+    if (p.embeddedProject) collectUsedAssetIds(p.embeddedProject, ids);
     (p.evidence || []).forEach(e => ids.add(e.assetId));
   });
   return [...ids];

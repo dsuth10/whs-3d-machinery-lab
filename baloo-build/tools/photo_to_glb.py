@@ -82,7 +82,7 @@ def run_meshroom(photos_dir: Path, work_dir: Path) -> Path:
     return objs[0]
 
 
-def run_blender_normalise(raw_model: Path, final_glb: Path, max_tris: int, scale: float):
+def run_blender_normalise(raw_model: Path, final_glb: Path, max_tris: int, scale: float, max_tex_size: int = 2048, double_sided: bool = False):
     blender = find_exe("BLENDER_EXE", [
         r"C:\Program Files\Blender Foundation\Blender 4.4\blender.exe",
         r"C:\Program Files\Blender Foundation\Blender 4.3\blender.exe",
@@ -98,8 +98,11 @@ def run_blender_normalise(raw_model: Path, final_glb: Path, max_tris: int, scale
         "--in", str(raw_model),
         "--out", str(final_glb),
         "--max-tris", str(max_tris),
+        "--max-tex-size", str(max_tex_size),
         "--scale", str(scale),
     ]
+    if double_sided:
+        cmd.append("--double-sided")
     print("Running headless Blender normaliser:", " ".join(cmd))
     subprocess.run(cmd, check=True)
 
@@ -111,6 +114,8 @@ def main():
     p.add_argument("--in", dest="inp", help="Input .glb/.obj/.fbx (for normalize-only)")
     p.add_argument("--out", required=True, help="Final Baloo Build-ready .glb path")
     p.add_argument("--max-tris", type=int, default=60000, help="Triangle ceiling (default: 60000)")
+    p.add_argument("--max-tex-size", type=int, default=2048, help="Max texture dimension in px (0 = keep original; default: 2048)")
+    p.add_argument("--double-sided", action="store_true", help="Keep materials double-sided")
     p.add_argument("--scale", type=float, default=1.0, help="Uniform metric scale multiplier")
     args = p.parse_args()
 
@@ -133,7 +138,7 @@ def main():
                 p.error("--photos is required for --engine meshroom")
             raw_model = run_meshroom(Path(args.photos).resolve(), tmp_dir)
 
-        run_blender_normalise(raw_model, final_glb, args.max_tris, args.scale)
+        run_blender_normalise(raw_model, final_glb, args.max_tris, args.scale, args.max_tex_size, args.double_sided)
         print(f"Ready for Baloo Build: {final_glb} ({final_glb.stat().st_size:,} bytes)")
 
 
