@@ -1,0 +1,20 @@
+{
+  "id": "92-baloo-build-v1",
+  "worker": "Coordinator",
+  "title": "Build and publish Baloo Build v1 zero-install inspection authoring studio",
+  "evidence": "Compiled standalone single-file Baloo Build v1 studio (baloo-build/dist/baloo-build.html, 1.42 MB) supporting 8-36 photo turntables with 5x deep zoom, 3D .glb raycast pinning with back-face/ray occlusion, Evidence Galleries, Spot-Checks, deterministic Canvas compression, pure-JS ZIP writer/reader, universal drag-to-reopen, and all 5 exports (SCORM 1.2 .zip, xAPI .zip, Static HTML, Garden Gnome .ggpkg, .baloo.zip). Passed tests/baloo_qa.py on file:// and published to site/whs/baloo-build.html.",
+  "stage": "Build",
+  "scope": "System",
+  "status": "Passed",
+  "date": "2026-12-15",
+  "start": "2026-12-15T17:35:00+10:00",
+  "end": "2026-12-15T17:45:00+10:00",
+  "compute": null,
+  "labour": null,
+  "aud": null,
+  "usd": null,
+  "triangles": null,
+  "bytes": 1427136,
+  "elapsed": 600.0,
+  "logged": "2026-12-15T17:45:30+10:00"
+}

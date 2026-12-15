@@ -1,0 +1,546 @@
+// Baloo Build v1 — Browser-Only Authoring Studio (zero install, zero runtime AI, file:// safe).
+import * as THREE from "./vendor/three.module.js";
+import { mountViewer } from "./viewer.js";
+import {
+  PRESETS,
+  estimateDeliveryBytes,
+  formatBytes,
+  getImageDimensions,
+  mimeFromName
+} from "./media.js";
+import { exportPackage, importReopenableFile, triggerDownload } from "./exporters.js";
+
+function createEmptyProject() {
+  return {
+    schemaVersion: 1,
+    app: "baloo-build",
+    exportedFrom: "project",
+    meta: {
+      title: "New WHS Inspection Object",
+      subtitle: "Visual inspection reference",
+      organisation: "Workplace Health and Safety Queensland",
+      instructions: "Drag to rotate, scroll to zoom up to 5×, click numbered pins to inspect.",
+      disclaimer: "Training reference only — verify against current manufacturer documentation and WHS legislation."
+    },
+    compression: { preset: "high-detail", maxEdgePx: 2560, jpegQuality: 0.88 },
+    object: {
+      mode: "turntable",
+      ringFrames: [],
+      topFrame: null,
+      bottomFrame: null,
+      glbAssetId: null
+    },
+    pins: [],
+    assets: {}
+  };
+}
+
+let project = createEmptyProject();
+let assetStore = new Map(); // assetId -> { bytes, mime, originalName, width, height, url }
+let mode = "author"; // "author" | "viewer"
+let placingMode = null; // null | "new" | "also"
+let selectedPinId = null;
+let viewer = null;
+let idSeq = 1;
+
+const nextId = prefix => `${prefix}_${Date.now().toString(36)}_${idSeq++}`;
+const $ = id => document.getElementById(id);
+
+function showToast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(showToast._tid);
+  showToast._tid = setTimeout(() => t.classList.remove("show"), 3200);
+}
+
+function showDeliveryBanner(show) {
+  $("deliveryNotice").classList.toggle("show", Boolean(show));
+}
+
+function resolveAssetUrl(assetId) {
+  const entry = assetStore.get(assetId);
+  if (!entry) return "";
+  if (!entry.url) entry.url = URL.createObjectURL(new Blob([entry.bytes], { type: entry.mime }));
+  return entry.url;
+}
+
+async function resolveAssetBytes(assetId) {
+  const entry = assetStore.get(assetId);
+  if (!entry) throw new Error(`Missing asset ${assetId}`);
+  return entry.bytes;
+}
+
+async function addFileAsset(file) {
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const mime = file.type || mimeFromName(file.name);
+  let dims = {};
+  if (mime.startsWith("image/")) {
+    try { dims = await getImageDimensions(bytes, mime); } catch { dims = {}; }
+  }
+  const id = nextId("a");
+  assetStore.set(id, { bytes, mime, originalName: file.name, ...dims, url: null });
+  return id;
+}
+
+function hasObjectLoaded() {
+  return project.object.mode === "glb"
+    ? Boolean(project.object.glbAssetId)
+    : (project.object.ringFrames.length > 0 || Boolean(project.object.topFrame) || Boolean(project.object.bottomFrame));
+}
+
+function remountStage() {
+  const host = $("stageHost");
+  if (viewer) { viewer.dispose(); viewer = null; }
+
+  if (!hasObjectLoaded()) {
+    host.innerHTML = `
+      <div class="empty-stage">
+        <div class="empty-drop">
+          <h2>Drop photos, a 3D .glb, or a saved Baloo Build package</h2>
+          <p>Import <strong>8–36 photos</strong> for a 5× deep-zoom turntable (plus optional Top &amp; Bottom views), drop a <strong>.glb</strong> 3D model, or drag any previous <strong>.baloo.zip / SCORM / xAPI / .ggpkg / Static HTML</strong> export here to re-edit.</p>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn primary" type="button" id="emptyPickRing">+ Import Ring Photos</button>
+            <button class="btn" type="button" id="emptyPickGlb">+ Import 3D .glb</button>
+            <button class="btn good" type="button" id="emptyReopen">Open Existing Export</button>
+          </div>
+        </div>
+      </div>`;
+    $("emptyPickRing").addEventListener("click", () => $("pickRing").click());
+    $("emptyPickGlb").addEventListener("click", () => $("pickGlb").click());
+    $("emptyReopen").addEventListener("click", () => $("pickReopen").click());
+    return;
+  }
+
+  viewer = mountViewer(host, {
+    project,
+    resolveAssetUrl,
+    resolveAssetBytes,
+    courseMode: "standalone",
+    threeLib: THREE,
+    authorHooks: {
+      isAuthorMode: () => mode === "author",
+      isPlacingPin: () => mode === "author" && Boolean(placingMode),
+      onSelectPin: id => { selectedPinId = id; renderSidebar(); },
+      onRemoveFrame: id => {
+        project.object.ringFrames = project.object.ringFrames.filter(f => f.id !== id);
+        remountStage();
+        renderSidebar();
+      },
+      onPlacePin2d: (frameId, x, y) => {
+        if (placingMode === "also" && selectedPinId) {
+          const pin = project.pins.find(p => p.id === selectedPinId);
+          if (pin) {
+            pin.anchor.frameCoords[frameId] = { x, y };
+            showToast(`Also pinned "${pin.title}" on this angle.`);
+          }
+        } else {
+          const num = project.pins.length + 1;
+          const id = nextId("p");
+          project.pins.push({
+            id,
+            number: num,
+            title: `Inspection Point ${num}`,
+            notes: "Describe what the inspector should check at this location.",
+            anchor: { primaryFrameId: frameId, frameCoords: { [frameId]: { x, y } }, point3d: null, normal3d: null, camera3d: null },
+            evidence: [],
+            spotCheck: { enabled: false, selectionMode: "single", prompt: "Select the compliant example.", shuffle: false, correctEvidenceIds: [] }
+          });
+          selectedPinId = id;
+          showToast(`Placed Pin ${num}.`);
+        }
+        setPlacingMode(null);
+        viewer.setSelectedPin(selectedPinId);
+        renderSidebar();
+      },
+      onPlacePin3d: ({ point3d, normal3d, camera3d }) => {
+        const num = project.pins.length + 1;
+        const id = nextId("p");
+        project.pins.push({
+          id,
+          number: num,
+          title: `3D Inspection Point ${num}`,
+          notes: "Describe what the inspector should verify at this 3D location.",
+          anchor: { primaryFrameId: null, frameCoords: {}, point3d, normal3d, camera3d },
+          evidence: [],
+          spotCheck: { enabled: false, selectionMode: "single", prompt: "Select the compliant example.", shuffle: false, correctEvidenceIds: [] }
+        });
+        selectedPinId = id;
+        setPlacingMode(null);
+        viewer.setSelectedPin(selectedPinId);
+        renderSidebar();
+        showToast(`Placed 3D Pin ${num} on mesh surface.`);
+      },
+      onProgressChange: stats => updateScormPreview(stats)
+    }
+  });
+}
+
+function setPlacingMode(next) {
+  placingMode = next;
+  $("btnPlacePin").classList.toggle("active-tool", next === "new");
+  const alsoBtn = $("btnAlsoHere");
+  if (alsoBtn) alsoBtn.classList.toggle("active-tool", next === "also");
+  viewer?.setPlacingCursor(Boolean(next));
+  if (next === "new") showToast("Click on the object to place a new Callout Pin.");
+  if (next === "also") showToast("Click on this angle to also anchor the selected pin here.");
+}
+
+function updateScormPreview(stats) {
+  const s = stats || viewer?.getCompletionStats() || { viewed: 0, totalPins: project.pins.length, attempted: 0, spotCount: 0, completed: false, hasScore: false, scorePercent: 0 };
+  $("scormPins").textContent = `${s.viewed} / ${s.totalPins}`;
+  $("scormChecks").textContent = `${s.attempted} / ${s.spotCount}`;
+  $("scormScore").textContent = s.hasScore ? `${s.scorePercent} / 100` : "—";
+  const pill = $("scormStatus");
+  pill.textContent = s.completed ? "completed" : "incomplete";
+  pill.className = "status-pill " + (s.completed ? "done" : "inc");
+}
+
+function updateSizeEstimate() {
+  const presetId = $("presetSelect").value;
+  const est = estimateDeliveryBytes(assetStore, presetId);
+  $("estSize").textContent = formatBytes(est);
+}
+
+function renderSidebar() {
+  const isAuthor = mode === "author";
+  $("btnPlacePin").style.display = isAuthor ? "inline-flex" : "none";
+  $("btnPlacePin").disabled = !hasObjectLoaded();
+  $("sourceSection").style.display = isAuthor ? "block" : "none";
+  $("metaSection").style.display = isAuthor ? "block" : "none";
+  $("exportSection").style.display = isAuthor ? "block" : "none";
+
+  // Sync metadata inputs
+  $("metaTitle").value = project.meta.title || "";
+  $("metaSubtitle").value = project.meta.subtitle || "";
+  $("metaOrg").value = project.meta.organisation || "";
+  $("metaDisclaimer").value = project.meta.disclaimer || "";
+  $("presetSelect").value = project.compression?.preset || "high-detail";
+  updateSizeEstimate();
+
+  // Pin list
+  $("pinCount").textContent = project.pins.length;
+  const list = $("pinList");
+  list.innerHTML = "";
+  if (!project.pins.length) {
+    list.innerHTML = `<div style="font-size:12px;color:var(--muted);">No Callout Pins yet. Load an object and click <strong>+ Place Callout Pin</strong>.</div>`;
+  }
+  project.pins.forEach(pin => {
+    const card = document.createElement("div");
+    card.className = "pin-card" + (pin.id === selectedPinId ? " selected" : "");
+    card.innerHTML = `
+      <div class="pin-num">${pin.number}</div>
+      <div class="pin-card-body">
+        <strong>${escapeHtml(pin.title)}</strong>
+        <small>${pin.evidence.length} evidence${pin.spotCheck?.enabled ? " · Spot-Check" : ""}</small>
+      </div>`;
+    card.addEventListener("click", () => {
+      selectedPinId = pin.id;
+      viewer?.jumpToPin(pin.id, mode === "viewer");
+      renderSidebar();
+    });
+    list.appendChild(card);
+  });
+
+  // Selected Pin Editor
+  const sel = project.pins.find(p => p.id === selectedPinId);
+  $("pinEditorSection").style.display = (isAuthor && sel) ? "block" : "none";
+  if (isAuthor && sel) {
+    $("btnAlsoHere").style.display = project.object.mode === "turntable" ? "inline-flex" : "none";
+    $("edTitle").value = sel.title || "";
+    $("edNotes").value = sel.notes || "";
+    $("edSpotToggle").checked = Boolean(sel.spotCheck?.enabled);
+    $("edSpotMode").value = sel.spotCheck?.selectionMode || "single";
+    $("edSpotShuffle").checked = Boolean(sel.spotCheck?.shuffle);
+    $("edSpotPrompt").value = sel.spotCheck?.prompt || "";
+    $("spotFields").style.display = sel.spotCheck?.enabled ? "block" : "none";
+
+    // Render evidence list
+    const evHost = $("evMiniList");
+    evHost.innerHTML = "";
+    sel.evidence.forEach(ev => {
+      const isCorrect = (sel.spotCheck?.correctEvidenceIds || []).includes(ev.id);
+      const row = document.createElement("div");
+      row.className = "ev-mini";
+      row.innerHTML = `
+        <img src="${resolveAssetUrl(ev.assetId)}" alt="">
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <input type="text" data-ev-cap="${ev.id}" value="${escapeAttr(ev.caption)}" placeholder="Caption">
+          <div style="display:flex;gap:5px;align-items:center;">
+            <select data-ev-tag="${ev.id}" style="width:auto;padding:3px 5px;font-size:11px;">
+              <option value="compliant" ${ev.tag === "compliant" ? "selected" : ""}>Compliant</option>
+              <option value="defect" ${ev.tag === "defect" ? "selected" : ""}>Defect</option>
+              <option value="info" ${ev.tag === "info" ? "selected" : ""}>Info</option>
+            </select>
+            ${sel.spotCheck?.enabled ? `<label style="display:inline-flex;align-items:center;gap:3px;margin:0;font-size:11px;color:var(--green);"><input type="checkbox" data-ev-ok="${ev.id}" ${isCorrect ? "checked" : ""}>Correct</label>` : ""}
+          </div>
+        </div>
+        <button class="btn danger" type="button" data-ev-rm="${ev.id}" style="padding:3px 7px;">×</button>
+      `;
+      evHost.appendChild(row);
+    });
+
+    evHost.querySelectorAll("[data-ev-cap]").forEach(inp => {
+      inp.addEventListener("input", () => {
+        const ev = sel.evidence.find(x => x.id === inp.getAttribute("data-ev-cap"));
+        if (ev) ev.caption = inp.value;
+      });
+    });
+    evHost.querySelectorAll("[data-ev-tag]").forEach(selEl => {
+      selEl.addEventListener("change", () => {
+        const ev = sel.evidence.find(x => x.id === selEl.getAttribute("data-ev-tag"));
+        if (ev) ev.tag = selEl.value;
+      });
+    });
+    evHost.querySelectorAll("[data-ev-ok]").forEach(chk => {
+      chk.addEventListener("change", () => {
+        const id = chk.getAttribute("data-ev-ok");
+        const set = new Set(sel.spotCheck.correctEvidenceIds || []);
+        if (sel.spotCheck.selectionMode === "single" && chk.checked) {
+          sel.spotCheck.correctEvidenceIds = [id];
+          renderSidebar();
+        } else {
+          chk.checked ? set.add(id) : set.delete(id);
+          sel.spotCheck.correctEvidenceIds = [...set];
+        }
+      });
+    });
+    evHost.querySelectorAll("[data-ev-rm]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-ev-rm");
+        sel.evidence = sel.evidence.filter(x => x.id !== id);
+        sel.spotCheck.correctEvidenceIds = (sel.spotCheck.correctEvidenceIds || []).filter(x => x !== id);
+        renderSidebar();
+      });
+    });
+  }
+
+  updateScormPreview();
+}
+
+// --- Import Handlers ---
+async function handleRingPhotos(fileList) {
+  const files = [...fileList].filter(f => (f.type || mimeFromName(f.name)).startsWith("image/"))
+    .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+  if (!files.length) return;
+  project.object.mode = "turntable";
+  project.object.glbAssetId = null;
+  for (const f of files) {
+    const assetId = await addFileAsset(f);
+    project.object.ringFrames.push({
+      id: nextId("f"),
+      label: f.name.replace(/\.[^.]+$/, ""),
+      assetId
+    });
+  }
+  remountStage();
+  renderSidebar();
+  showToast(`Imported ${files.length} ring photo(s).`);
+}
+
+async function handleSlotPhoto(slot, file) {
+  if (!file) return;
+  project.object.mode = "turntable";
+  project.object.glbAssetId = null;
+  const assetId = await addFileAsset(file);
+  const frameObj = { id: slot, label: slot === "top" ? "Top" : "Bottom", assetId };
+  if (slot === "top") project.object.topFrame = frameObj;
+  else project.object.bottomFrame = frameObj;
+  remountStage();
+  renderSidebar();
+  showToast(`Set ${frameObj.label} view photo.`);
+}
+
+async function handleGlbFile(file) {
+  if (!file) return;
+  const assetId = await addFileAsset(file);
+  project.object.mode = "glb";
+  project.object.glbAssetId = assetId;
+  project.object.ringFrames = [];
+  project.object.topFrame = null;
+  project.object.bottomFrame = null;
+  remountStage();
+  renderSidebar();
+  showToast(`Loaded 3D model: ${file.name}`);
+}
+
+async function handleEvidencePhotos(fileList) {
+  const sel = project.pins.find(p => p.id === selectedPinId);
+  if (!sel) return;
+  const files = [...fileList].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+  for (const f of files) {
+    const assetId = await addFileAsset(f);
+    sel.evidence.push({
+      id: nextId("ev"),
+      assetId,
+      tag: "defect",
+      caption: f.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " "),
+      explanation: ""
+    });
+  }
+  renderSidebar();
+  showToast(`Added ${files.length} evidence photo(s) to Pin ${sel.number}.`);
+}
+
+async function handleReopenFile(file) {
+  try {
+    const { project: loaded, assets } = await importReopenableFile(file);
+    project = loaded;
+    assetStore = new Map();
+    for (const [id, entry] of assets) {
+      assetStore.set(id, { ...entry, url: null });
+    }
+    selectedPinId = project.pins[0]?.id || null;
+    showDeliveryBanner(project.exportedFrom === "delivery");
+    remountStage();
+    renderSidebar();
+    showToast(`Reopened "${project.meta.title}" from ${file.name}`);
+  } catch (err) {
+    showToast(`Could not open ${file.name}: ${err.message}`);
+  }
+}
+
+async function runExport(format) {
+  if (!hasObjectLoaded()) { showToast("Load photos or a .glb model before exporting."); return; }
+  const presetId = $("presetSelect").value;
+  showToast(`Building ${format} package…`);
+  try {
+    const pkg = await exportPackage(format, project, assetStore, presetId);
+    triggerDownload(pkg);
+    showToast(`Exported ${pkg.filename} (${formatBytes(pkg.bytes.length)})`);
+    return pkg;
+  } catch (err) {
+    showToast(`Export failed: ${err.message}`);
+    throw err;
+  }
+}
+
+function escapeHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]));
+}
+function escapeAttr(s) { return escapeHtml(s); }
+
+// --- Boot Studio UI ---
+function bootStudio() {
+  $("btnModeAuthor").addEventListener("click", () => {
+    mode = "author";
+    $("btnModeAuthor").classList.add("active");
+    $("btnModeViewer").classList.remove("active");
+    renderSidebar();
+    viewer?.render();
+  });
+
+  $("btnModeViewer").addEventListener("click", () => {
+    mode = "viewer";
+    setPlacingMode(null);
+    $("btnModeViewer").classList.add("active");
+    $("btnModeAuthor").classList.remove("active");
+    renderSidebar();
+    viewer?.render();
+  });
+
+  $("btnPlacePin").addEventListener("click", () => setPlacingMode(placingMode === "new" ? null : "new"));
+  $("btnAlsoHere").addEventListener("click", () => setPlacingMode(placingMode === "also" ? null : "also"));
+  $("btnReopenTop").addEventListener("click", () => $("pickReopen").click());
+  $("btnDismissNotice").addEventListener("click", () => showDeliveryBanner(false));
+
+  // Source pickers
+  $("btnPickRing").addEventListener("click", () => $("pickRing").click());
+  $("btnPickTop").addEventListener("click", () => $("pickTop").click());
+  $("btnPickBottom").addEventListener("click", () => $("pickBottom").click());
+  $("btnPickGlb").addEventListener("click", () => $("pickGlb").click());
+  $("btnAddEvidence").addEventListener("click", () => $("pickEvidence").click());
+
+  $("pickRing").addEventListener("change", ev => { handleRingPhotos(ev.target.files); ev.target.value = ""; });
+  $("pickTop").addEventListener("change", ev => { handleSlotPhoto("top", ev.target.files[0]); ev.target.value = ""; });
+  $("pickBottom").addEventListener("change", ev => { handleSlotPhoto("bottom", ev.target.files[0]); ev.target.value = ""; });
+  $("pickGlb").addEventListener("change", ev => { handleGlbFile(ev.target.files[0]); ev.target.value = ""; });
+  $("pickEvidence").addEventListener("change", ev => { handleEvidencePhotos(ev.target.files); ev.target.value = ""; });
+  $("pickReopen").addEventListener("change", ev => { if (ev.target.files[0]) handleReopenFile(ev.target.files[0]); ev.target.value = ""; });
+
+  // Pin editor bindings
+  $("edTitle").addEventListener("input", ev => {
+    const sel = project.pins.find(p => p.id === selectedPinId);
+    if (sel) { sel.title = ev.target.value; viewer?.render(); renderSidebar(); }
+  });
+  $("edNotes").addEventListener("input", ev => {
+    const sel = project.pins.find(p => p.id === selectedPinId);
+    if (sel) sel.notes = ev.target.value;
+  });
+  $("edSpotToggle").addEventListener("change", ev => {
+    const sel = project.pins.find(p => p.id === selectedPinId);
+    if (sel) { sel.spotCheck.enabled = ev.target.checked; renderSidebar(); }
+  });
+  $("edSpotMode").addEventListener("change", ev => {
+    const sel = project.pins.find(p => p.id === selectedPinId);
+    if (sel) { sel.spotCheck.selectionMode = ev.target.value; renderSidebar(); }
+  });
+  $("edSpotShuffle").addEventListener("change", ev => {
+    const sel = project.pins.find(p => p.id === selectedPinId);
+    if (sel) sel.spotCheck.shuffle = ev.target.checked;
+  });
+  $("edSpotPrompt").addEventListener("input", ev => {
+    const sel = project.pins.find(p => p.id === selectedPinId);
+    if (sel) sel.spotCheck.prompt = ev.target.value;
+  });
+  $("btnPreviewModal").addEventListener("click", () => { if (selectedPinId) viewer?.openPinModal(selectedPinId); });
+  $("btnDeletePin").addEventListener("click", () => {
+    if (!selectedPinId) return;
+    project.pins = project.pins.filter(p => p.id !== selectedPinId);
+    project.pins.forEach((p, i) => { p.number = i + 1; });
+    selectedPinId = project.pins[0]?.id || null;
+    viewer?.render();
+    renderSidebar();
+    showToast("Pin deleted.");
+  });
+
+  // Metadata bindings
+  $("metaTitle").addEventListener("input", ev => { project.meta.title = ev.target.value; viewer?.render(); });
+  $("metaSubtitle").addEventListener("input", ev => { project.meta.subtitle = ev.target.value; });
+  $("metaOrg").addEventListener("input", ev => { project.meta.organisation = ev.target.value; viewer?.render(); });
+  $("metaDisclaimer").addEventListener("input", ev => { project.meta.disclaimer = ev.target.value; });
+  $("presetSelect").addEventListener("change", ev => {
+    const p = PRESETS[ev.target.value] || PRESETS["high-detail"];
+    project.compression = { preset: p.id, maxEdgePx: p.maxEdgePx, jpegQuality: p.jpegQuality };
+    updateSizeEstimate();
+  });
+
+  // Export buttons
+  document.querySelectorAll("[data-export]").forEach(btn => {
+    btn.addEventListener("click", () => runExport(btn.getAttribute("data-export")));
+  });
+
+  // Global drag-and-drop (photos, .glb, or any reopenable export)
+  window.addEventListener("dragover", ev => ev.preventDefault());
+  window.addEventListener("drop", async ev => {
+    ev.preventDefault();
+    const files = [...(ev.dataTransfer?.files || [])];
+    if (!files.length) return;
+    if (files.length === 1 && /\.(zip|ggpkg|html?)$/i.test(files[0].name)) {
+      await handleReopenFile(files[0]);
+    } else if (files.length === 1 && /\.glb$/i.test(files[0].name)) {
+      await handleGlbFile(files[0]);
+    } else {
+      await handleRingPhotos(files);
+    }
+  });
+
+  // Expose lightweight QA hook for automated verification
+  window.__BALOO_QA__ = {
+    getProject: () => project,
+    exportBytes: async (fmt, preset) => {
+      const pkg = await exportPackage(fmt, project, assetStore, preset || $("presetSelect").value);
+      return { filename: pkg.filename, mime: pkg.mime, bytes: Array.from(pkg.bytes) };
+    },
+    reopenBytes: async (filename, byteArr) => {
+      const f = new File([new Uint8Array(byteArr)], filename);
+      await handleReopenFile(f);
+      return { title: project.meta.title, mode: project.object.mode, pins: project.pins.length, exportedFrom: project.exportedFrom };
+    }
+  };
+
+  remountStage();
+  renderSidebar();
+}
+
+bootStudio();
