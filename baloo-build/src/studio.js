@@ -9,6 +9,7 @@ import {
   mimeFromName
 } from "./media.js";
 import { exportPackage, importReopenableFile, triggerDownload } from "./exporters.js";
+import { createTutorial } from "./tutorial.js";
 
 function createEmptyProject() {
   return {
@@ -42,6 +43,7 @@ let mode = "author"; // "author" | "viewer"
 let placingMode = null; // null | "new" | "also"
 let selectedPinId = null;
 let viewer = null;
+let tutorial = null;
 let idSeq = 1;
 const scormLogLines = [];
 
@@ -393,6 +395,7 @@ function renderSidebar() {
   }
 
   updateScormPreview();
+  tutorial?.checkAutoAdvance();
 }
 
 // --- Import Handlers ---
@@ -530,9 +533,13 @@ async function handleEvidencePhotos(fileList) {
   showToast(`Added ${files.length} evidence photo(s) to Pin ${sel.number}.`);
 }
 
+let reopenSeq = 0;
+
 async function handleReopenFile(file) {
+  const mySeq = ++reopenSeq;
   try {
     const { project: loaded, assets } = await importReopenableFile(file);
+    if (mySeq !== reopenSeq) return;
     project = loaded;
     assetStore = new Map();
     for (const [id, entry] of assets) {
@@ -577,17 +584,102 @@ const BUILTIN_ROOM_LIBRARY = [
   { id: "carpentry_shop_01", title: "Carpentry Workshop (Panel Saw)", url: "baloo-assets/rooms/carpentry_shop_01.jpg", thumb: "baloo-assets/rooms/carpentry_shop_01.jpg", badge: "CC0 Public Domain · Poly Haven", desc: "4K equirectangular woodworking shop with Wadkin panel saw." }
 ];
 
+const BUILTIN_ROOM_OBJECT_LIBRARY = [
+  { id: "kubota_pinned_3d", title: "Kubota KX080-4 (Pre-Pinned 3D .glb)", url: "baloo-assets/kubota_pinned_3d.baloo.zip", thumb: "kubota.jpg", badge: "Pre-Pinned 3D · 2 Inner Hotspots", desc: "3D excavator with inner boom-weld & undercarriage 3D callouts + 4 weld defect photos." },
+  { id: "kubota_turntable", title: "Kubota KX080-4 (10-Angle Photo Turntable)", url: "baloo-assets/kubota_turntable_sample.baloo.zip", thumb: "baloo-assets/02-front-right.png", badge: "Pre-Pinned Turntable · 5× Zoom", desc: "10 studio angles + Top/Bottom views + boom-weld Spot-Check." },
+  { id: "cat950_raw", title: "Cat 950 Wheel Loader (Raw 3D .glb)", url: "cat-950.glb", thumb: "cat-950.jpg", badge: "WHS 3D Lab · Blender", desc: "Measured wheel loader 3D model." },
+  { id: "toyota_raw", title: "Toyota 8FG25 Forklift (Raw 3D .glb)", url: "toyota.glb", thumb: "production/toyota.png", badge: "WHS 3D Lab · Blender", desc: "Measured counterbalance forklift 3D model." }
+];
+
+const SAMPLE_WELD_EVIDENCE = [
+  { url: "baloo-assets/weld-01-porosity.jpg", name: "weld-01-porosity.jpg", tag: "defect", caption: "Surface porosity clusters", explanation: "Trapped gas pockets reduce effective weld throat thickness." },
+  { url: "baloo-assets/weld-02-crack.jpg", name: "weld-02-crack.jpg", tag: "defect", caption: "Longitudinal toe crack", explanation: "Immediate tag-out defect — fatigue failure risk under load." },
+  { url: "baloo-assets/weld-03-undercut.jpg", name: "weld-03-undercut.jpg", tag: "defect", caption: "Severe weld undercut", explanation: "Groove melted into parent plate creates a sharp stress riser." },
+  { url: "baloo-assets/weld-04-spatter.jpg", name: "weld-04-spatter.jpg", tag: "defect", caption: "Excessive weld spatter", explanation: "Indicates poor heat/shielding control and incomplete fusion." }
+];
+
+async function handleSampleWelds() {
+  const sel = project.pins.find(p => p.id === selectedPinId);
+  if (!sel) return;
+  showToast("Loading 4 sample macro weld photos…");
+  try {
+    for (const item of SAMPLE_WELD_EVIDENCE) {
+      const res = await fetch(item.url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const bytes = await res.arrayBuffer();
+      const f = new File([bytes], item.name, { type: "image/jpeg" });
+      const assetId = await addFileAsset(f);
+      sel.evidence.push({
+        id: nextId("ev"),
+        assetId,
+        tag: item.tag,
+        caption: item.caption,
+        explanation: item.explanation
+      });
+    }
+    renderSidebar();
+    showToast(`Added 4 sample weld defect photos to Pin ${sel.number}.`);
+  } catch {
+    showToast("Built-in sample photos require the hosted site — use '+ Add Photos' when offline.");
+  }
+}
+
 let libSelectedRooms = new Set();
 
 function openLibraryModal(kind) {
   const isGlb = kind === "glb";
-  $("libModalTitle").textContent = isGlb ? "Import 3D .glb Model" : "Import 360° Room Panorama Photo(s)";
+  const isRoomObj = kind === "room-object";
+  $("libModalTitle").textContent = isGlb
+    ? "Import 3D .glb Model"
+    : (isRoomObj ? "Attach Reusable Object to 360° Room Hotspot" : "Import 360° Room Panorama Photo(s)");
   $("libModalSub").textContent = isGlb
     ? "Pick one of our WHS 3D Lab Blender models to test immediately, or upload your own .glb"
-    : "Select one or more Creative Commons (CC0) industrial rooms to import at once, or upload your own 360° photos";
+    : (isRoomObj
+        ? "Pick a pre-pinned WHS 3D model / Photo Turntable (with its own inner hotspots!), or upload your own .baloo.zip / .glb"
+        : "Select one or more Creative Commons (CC0) industrial rooms to import at once, or upload your own 360° photos");
 
   const body = $("libModalBody");
-  if (isGlb) {
+  if (isRoomObj) {
+    body.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+        <span style="font-size:12.5px;color:var(--muted);">Pre-pinned reusable WHS objects (1-click attach)</span>
+        <button id="libUploadOwnRoomObj" class="btn primary" type="button">Upload .baloo.zip / .glb from Computer…</button>
+      </div>
+      <div class="gallery-grid">
+        ${BUILTIN_ROOM_OBJECT_LIBRARY.map(item => `
+          <div class="ev-card selectable" data-lib-room-obj="${item.id}">
+            <img src="${item.thumb}" alt="${escapeAttr(item.title)}" onerror="this.style.display='none'">
+            <div class="ev-card-body">
+              <span class="tag compliant">${escapeHtml(item.badge)}</span>
+              <strong style="display:block;margin-bottom:2px;">${escapeHtml(item.title)}</strong>
+              <span style="color:var(--muted);">${escapeHtml(item.desc)}</span>
+            </div>
+          </div>
+        `).join("")}
+      </div>`;
+    $("libUploadOwnRoomObj").addEventListener("click", () => {
+      $("libModalBackdrop").classList.remove("open");
+      $("pickRoomGlb").click();
+    });
+    body.querySelectorAll("[data-lib-room-obj]").forEach(card => {
+      card.addEventListener("click", async () => {
+        const item = BUILTIN_ROOM_OBJECT_LIBRARY.find(x => x.id === card.getAttribute("data-lib-room-obj"));
+        if (!item) return;
+        $("libModalBackdrop").classList.remove("open");
+        showToast(`Attaching ${item.title}…`);
+        try {
+          const res = await fetch(item.url);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const bytes = await res.arrayBuffer();
+          const fname = item.url.split("/").pop();
+          const mime = fname.endsWith(".glb") ? "model/gltf-binary" : "application/zip";
+          await handleRoomObjectGlb(new File([bytes], fname, { type: mime }));
+        } catch {
+          showToast("Built-in online objects require the hosted site — use 'Upload from Computer' when offline.");
+        }
+      });
+    });
+  } else if (isGlb) {
     body.innerHTML = `
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
         <span style="font-size:12.5px;color:var(--muted);">Built-in WHS 3D Lab Blender models (1-click load)</span>
@@ -747,7 +839,9 @@ function bootStudio() {
   $("btnPickRoom").addEventListener("click", () => openLibraryModal("room"));
   $("btnCloseLibModal").addEventListener("click", () => $("libModalBackdrop").classList.remove("open"));
   $("libModalBackdrop").addEventListener("click", ev => { if (ev.target === $("libModalBackdrop")) $("libModalBackdrop").classList.remove("open"); });
-  $("btnAttachRoomGlb").addEventListener("click", () => $("pickRoomGlb").click());
+  $("btnAttachRoomGlb").addEventListener("click", () => openLibraryModal("room-object"));
+  $("btnSampleWelds").addEventListener("click", () => handleSampleWelds());
+  $("btnGuidedTour").addEventListener("click", () => tutorial?.start(true));
   $("btnAddEvidence").addEventListener("click", () => $("pickEvidence").click());
 
   $("pickRing").addEventListener("change", ev => { handleRingPhotos(ev.target.files); ev.target.value = ""; });
@@ -857,6 +951,12 @@ function bootStudio() {
 
   remountStage();
   renderSidebar();
+  tutorial = createTutorial({
+    get project() { return project; },
+    getMode: () => mode,
+    getSelectedPin: () => project.pins.find(p => p.id === selectedPinId) || null
+  });
+  tutorial.maybeAutoStart();
 }
 
 bootStudio();

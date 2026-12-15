@@ -62,6 +62,7 @@ def build() -> Path:
   <div class="top-actions">
     <button id="btnPlacePin" class="btn warn" type="button" disabled>+ Place Callout Pin</button>
     <button id="btnReopenTop" class="btn" type="button">Open / Re-edit Export</button>
+    <button id="btnGuidedTour" class="btn" type="button" title="Start interactive 7-step walkthrough">? Guided Tour</button>
   </div>
 </header>
 
@@ -118,9 +119,12 @@ def build() -> Path:
       <div class="field"><label>Pin Title</label><input id="edTitle" type="text"></div>
       <div class="field"><label>Inspector Check Notes</label><textarea id="edNotes"></textarea></div>
       <div class="field">
-        <label style="display:flex;justify-content:space-between;align-items:center;">
+        <label style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
           <span>Evidence Gallery (Compliant / Defect / Info)</span>
-          <button id="btnAddEvidence" class="btn" type="button" style="padding:2px 7px;font-size:11px;">+ Add Photos</button>
+          <span style="display:inline-flex;gap:5px;">
+            <button id="btnSampleWelds" class="btn" type="button" style="padding:2px 7px;font-size:11px;">+ Sample Welds</button>
+            <button id="btnAddEvidence" class="btn" type="button" style="padding:2px 7px;font-size:11px;">+ Add Photos</button>
+          </span>
         </label>
         <div id="evMiniList" class="ev-mini-list"></div>
       </div>
