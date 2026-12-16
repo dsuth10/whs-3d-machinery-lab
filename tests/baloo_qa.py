@@ -222,7 +222,7 @@ def main():
             assert any(n.endswith(".glb") for n in z.namelist())
         print(f"3D .glb raycast pinning & SCORM export PASSED ({fp3d.stat().st_size:,} bytes)")
 
-        # 11. Validate Stage 1 Multi-Node 360° Panorama Room + Reusable 3D Object Pop-Out + .ggpkg panorama
+        # 11. Validate Stage 1 Multi-Node 360° Panorama Room + Nested 3D .glb Hotspot Authoring + Return to Room + .ggpkg panorama
         page.set_input_files("#pickRoom", [str(RENDERS / "01-front.png"), str(RENDERS / "05-rear.png")])
         page.wait_for_selector('[data-el="host3d"] canvas')
         page.wait_for_timeout(400)
@@ -232,12 +232,38 @@ def main():
         page.wait_for_timeout(200)
         page.select_option("#edRoomAction", "object")
         page.set_input_files("#pickRoomGlb", str(GLB_PATH))
+        page.wait_for_selector("#nestedEditBar.show")
+        page.wait_for_timeout(600)
+        assert page.evaluate("window.__BALOO_QA__.getEditDepth()") == 1
+        assert page.evaluate("window.__BALOO_QA__.getProject().object.mode") == "glb"
+
+        # Place an inner 3D Callout Pin directly on the attached .glb while inside Nested Editor
+        page.click("#btnPlacePin")
+        nbox = page.locator('[data-el="host3d"] canvas').bounding_box()
+        page.mouse.click(nbox["x"] + nbox["width"] * 0.5, nbox["y"] + nbox["height"] * 0.5)
         page.wait_for_timeout(300)
+        sub_proj = page.evaluate("window.__BALOO_QA__.getProject()")
+        assert len(sub_proj["pins"]) == 1, sub_proj["pins"]
+
+        # Export the annotated 3D object as a standalone reusable .baloo.zip
+        with page.expect_download() as dl_reusable:
+            page.click("#btnSaveReusableObj")
+        fp_reusable = out_dir / ("reusable_" + dl_reusable.value.suggested_filename)
+        dl_reusable.value.save_as(str(fp_reusable))
+        with zipfile.ZipFile(fp_reusable) as z:
+            assert z.testzip() is None
+            assert any(n.endswith(".glb") for n in z.namelist())
+
+        # Click "← Save & Back to 360° Room" and confirm parent 360° room is restored with the inner pin saved
+        page.click("#btnBackToParent")
+        page.wait_for_timeout(400)
+        assert page.evaluate("window.__BALOO_QA__.getEditDepth()") == 0
         proj_room = page.evaluate("window.__BALOO_QA__.getProject()")
         assert proj_room["object"]["mode"] == "room360"
         assert len(proj_room["object"]["roomNodes"]) == 2
         room_pins = [pin for pin in proj_room["pins"] if pin["anchor"].get("room360")]
-        assert len(room_pins) >= 1 and room_pins[-1]["embeddedGlbAssetId"], room_pins
+        assert len(room_pins) >= 1 and room_pins[-1].get("embeddedProject"), room_pins
+        assert len(room_pins[-1]["embeddedProject"]["pins"]) == 1, room_pins[-1]["embeddedProject"]["pins"]
 
         with page.expect_download() as dl_room_gg:
             page.click('[data-export="ggpkg"]')
@@ -248,7 +274,7 @@ def main():
             gg_room = json.loads(z.read("gginfo.json"))
             assert gg_room["type"] == "panorama", gg_room
             assert any(n.endswith(".glb") for n in z.namelist())
-        print(f"360° Room + Reusable 3D .glb Pop-Out & .ggpkg (type=panorama) PASSED ({fp_room_gg.stat().st_size:,} bytes)")
+        print(f"360° Room + Nested 3D .glb Hotspot Authoring & Back-to-Room + .ggpkg PASSED ({fp_room_gg.stat().st_size:,} bytes)")
 
         # 12. Validate 360° Room -> Pop-Out Reusable .baloo.zip Photo Turntable + Live SCORM Log
         page.set_input_files("#pickRoomGlb", str(exported["baloo-project"]))

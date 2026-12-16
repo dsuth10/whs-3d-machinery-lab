@@ -866,13 +866,21 @@ export function mountViewer(rootEl, {
   function openPinModal(pinId) {
     const pin = project.pins.find(p => p.id === pinId);
     if (!pin) return;
+    if (project.object.mode === "room360" && pin.roomAction === "object" && (pin.embeddedProject || pin.embeddedGlbAssetId)) {
+      ui.viewedPinIds.add(pinId);
+      syncProgress();
+      openEmbeddedObjectModal(pin);
+      return;
+    }
     ui.modalPinId = pinId;
     ui.modalTab = "ref";
     ui.viewedPinIds.add(pinId);
     q("modalTitle").textContent = `${pin.number} · ${pin.title}`;
     q("modalSub").textContent = project.object.mode === "glb"
       ? "3D Surface Callout Pin"
-      : `Pinned on angle(s): ${Object.keys(pin.anchor?.frameCoords || {}).join(", ")}`;
+      : (project.object.mode === "room360"
+          ? "360° Room Inspection Callout"
+          : `Pinned on angle(s): ${Object.keys(pin.anchor?.frameCoords || {}).join(", ")}`);
     act("tabSpot").style.display = (pin.spotCheck?.enabled && pin.evidence.length >= 2) ? "inline-block" : "none";
     q("modalBackdrop").classList.add("open");
     renderModalBody();
@@ -1056,6 +1064,8 @@ export function mountViewer(rootEl, {
     jumpToPin,
     openPinModal,
     getCurrentFrame,
+    getRoomNodeId: () => ui.roomNodeId,
+    setRoomNodeId: id => { ui.roomNodeId = id; render(); },
     getCompletionStats,
     setPlacingCursor: on => viewport.classList.toggle("placing", Boolean(on)),
     setSelectedPin: id => { ui.selectedPinId = id; render(); },

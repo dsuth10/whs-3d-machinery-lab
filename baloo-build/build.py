@@ -71,6 +71,17 @@ def build() -> Path:
   <button id="btnDismissNotice" class="btn" type="button" style="padding:3px 8px;">Dismiss</button>
 </div>
 
+<div id="nestedEditBar" class="nested-bar">
+  <div class="nested-bar-left">
+    <button id="btnBackToParent" class="btn primary" type="button">← Save &amp; Back to 360° Room</button>
+    <span class="nested-pill">Editing Attached Object</span>
+    <span id="nestedBreadcrumb">Place 3D Callout Pins on this object, then click <strong>Save &amp; Back to 360° Room</strong>.</span>
+  </div>
+  <div class="nested-bar-right">
+    <button id="btnSaveReusableObj" class="btn good" type="button" title="Download this annotated 3D object as a standalone .baloo.zip to reuse in other rooms">Save as Reusable .baloo.zip</button>
+  </div>
+</div>
+
 <main class="workspace">
   <section class="stage-col" id="stageHost"></section>
 
@@ -110,9 +121,13 @@ def build() -> Path:
           <select id="edTargetNode"></select>
         </div>
         <div id="roomObjWrap" style="display:none;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;margin-bottom:6px;">
             <span id="roomObjLabel" style="color:var(--muted);">None attached</span>
             <button id="btnAttachRoomGlb" class="btn primary" type="button" style="padding:3px 8px;font-size:11px;">Attach .baloo.zip / .glb</button>
+          </div>
+          <div id="roomObjActions" style="display:none;gap:6px;flex-wrap:wrap;">
+            <button id="btnEditRoomObj" class="btn warn" type="button" style="flex:1;justify-content:center;padding:5px 8px;font-size:11.5px;">✎ Edit Object Hotspots</button>
+            <button id="btnExportRoomObj" class="btn good" type="button" style="padding:5px 8px;font-size:11px;" title="Download this attached object as a reusable .baloo.zip">Save .baloo.zip</button>
           </div>
         </div>
       </div>

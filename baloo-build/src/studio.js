@@ -39,6 +39,7 @@ function createEmptyProject() {
 
 let project = createEmptyProject();
 let assetStore = new Map(); // assetId -> { bytes, mime, originalName, width, height, url }
+let editStack = []; // nested editor frames: { parentProject, parentPinId, parentSelectedPinId, parentRoomNodeId }
 let mode = "author"; // "author" | "viewer"
 let placingMode = null; // null | "new" | "also"
 let selectedPinId = null;
@@ -271,11 +272,25 @@ function updateSizeEstimate() {
 
 function renderSidebar() {
   const isAuthor = mode === "author";
+  const isNested = editStack.length > 0;
+  const nestedBar = $("nestedEditBar");
+  if (nestedBar) {
+    nestedBar.classList.toggle("show", isNested);
+    if (isNested) {
+      const topFrame = editStack[editStack.length - 1];
+      const parentPin = topFrame.parentProject.pins.find(p => p.id === topFrame.parentPinId);
+      const parentTitle = topFrame.parentProject.meta?.title || "360° Room";
+      const objTitle = project.meta?.title || "3D Object";
+      const pinCnt = project.pins.length;
+      $("nestedBreadcrumb").innerHTML =
+        `Hotspot #${parentPin?.number ?? "?"} · <strong>${escapeHtml(objTitle)}</strong> (${pinCnt} inner hotspot${pinCnt === 1 ? "" : "s"}) inside <strong>${escapeHtml(parentTitle)}</strong>`;
+    }
+  }
   $("btnPlacePin").style.display = isAuthor ? "inline-flex" : "none";
   $("btnPlacePin").disabled = !hasObjectLoaded();
-  $("sourceSection").style.display = isAuthor ? "block" : "none";
+  $("sourceSection").style.display = (isAuthor && !isNested) ? "block" : "none";
   $("metaSection").style.display = isAuthor ? "block" : "none";
-  $("exportSection").style.display = isAuthor ? "block" : "none";
+  $("exportSection").style.display = (isAuthor && !isNested) ? "block" : "none";
 
   // Sync metadata inputs
   $("metaTitle").value = project.meta.title || "";
@@ -295,11 +310,20 @@ function renderSidebar() {
   project.pins.forEach(pin => {
     const card = document.createElement("div");
     card.className = "pin-card" + (pin.id === selectedPinId ? " selected" : "");
+    let subline = `${pin.evidence.length} evidence${pin.spotCheck?.enabled ? " · Spot-Check" : ""}`;
+    if (project.object.mode === "room360" && pin.roomAction === "object") {
+      const innerCount = pin.embeddedProject ? (pin.embeddedProject.pins?.length || 0) : 0;
+      subline = (pin.embeddedProject || pin.embeddedGlbAssetId)
+        ? `⬢ 3D Object · ${innerCount} inner hotspot${innerCount === 1 ? "" : "s"}`
+        : "⬢ Pop-Out Object (none attached)";
+    } else if (project.object.mode === "room360" && pin.roomAction === "navigate") {
+      subline = "➜ Walk to room node";
+    }
     card.innerHTML = `
       <div class="pin-num">${pin.number}</div>
       <div class="pin-card-body">
         <strong>${escapeHtml(pin.title)}</strong>
-        <small>${pin.evidence.length} evidence${pin.spotCheck?.enabled ? " · Spot-Check" : ""}</small>
+        <small>${subline}</small>
       </div>`;
     card.addEventListener("click", () => {
       selectedPinId = pin.id;
@@ -322,9 +346,13 @@ function renderSidebar() {
       $("roomObjWrap").style.display = sel.roomAction === "object" ? "block" : "none";
       const navSel = $("edTargetNode");
       navSel.innerHTML = (project.object.roomNodes || []).map(n => `<option value="${n.id}" ${sel.targetNodeId === n.id ? "selected" : ""}>${escapeHtml(n.label)}</option>`).join("");
+      const hasAttachedObj = Boolean(sel.embeddedProject || sel.embeddedGlbAssetId);
+      const innerPinCount = sel.embeddedProject ? (sel.embeddedProject.pins?.length || 0) : 0;
       $("roomObjLabel").textContent = sel.embeddedProject
-        ? `Turntable/Project: ${sel.embeddedProject.meta?.title || "Reusable Object"}`
-        : (sel.embeddedGlbAssetId ? (assetStore.get(sel.embeddedGlbAssetId)?.originalName || "Attached .glb") : "None attached");
+        ? `${sel.embeddedProject.meta?.title || "Reusable Object"} (${innerPinCount} inner hotspot${innerPinCount === 1 ? "" : "s"})`
+        : (sel.embeddedGlbAssetId ? `${assetStore.get(sel.embeddedGlbAssetId)?.originalName || "Attached .glb"} (0 inner hotspots)` : "None attached");
+      $("roomObjActions").style.display = hasAttachedObj ? "flex" : "none";
+      $("btnEditRoomObj").textContent = `✎ Edit Object Hotspots (${innerPinCount})`;
     }
     $("edTitle").value = sel.title || "";
     $("edNotes").value = sel.notes || "";
@@ -433,6 +461,17 @@ async function handleSlotPhoto(slot, file) {
 
 async function handleGlbFile(file) {
   if (!file) return;
+  if (project.object.mode === "room360" && editStack.length === 0) {
+    const sel = project.pins.find(p => p.id === selectedPinId);
+    if (sel) {
+      await handleRoomObjectGlb(file);
+      return;
+    }
+    const ok = window.confirm(
+      "You currently have a 360° Room open.\n\nReplace the entire room with a standalone 3D model?\n\nTip: Click Cancel, place a Room Hotspot, and set its Action to 'Pop-Out Reusable Object' to keep your 360° Room."
+    );
+    if (!ok) return;
+  }
   const assetId = await addFileAsset(file);
   project.object.mode = "glb";
   project.object.glbAssetId = assetId;
@@ -490,6 +529,91 @@ function remapProjectAssetIds(subProj, subAssets, prefix) {
   return cloned;
 }
 
+function buildEmbeddedGlbProject(assetId, title) {
+  return {
+    schemaVersion: 1,
+    app: "baloo-build",
+    exportedFrom: "project",
+    meta: {
+      title: title || "3D Inspection Object",
+      subtitle: `Attached to ${project.meta?.title || "360° Room"}`,
+      organisation: project.meta?.organisation || "Workplace Health and Safety Queensland",
+      instructions: "Drag to orbit 360°, scroll to zoom, click numbered pins to inspect.",
+      disclaimer: project.meta?.disclaimer || "Training reference only — verify against current manufacturer documentation and WHS legislation."
+    },
+    compression: { ...(project.compression || { preset: "high-detail", maxEdgePx: 2560, jpegQuality: 0.88 }) },
+    object: {
+      mode: "glb",
+      ringFrames: [],
+      roomNodes: [],
+      topFrame: null,
+      bottomFrame: null,
+      glbAssetId: assetId
+    },
+    pins: [],
+    assets: {}
+  };
+}
+
+function ensurePinEmbeddedProject(pin) {
+  if (!pin) return null;
+  if (pin.embeddedProject) return pin.embeddedProject;
+  if (pin.embeddedGlbAssetId) {
+    const rawName = assetStore.get(pin.embeddedGlbAssetId)?.originalName || pin.title || "3D Object";
+    const cleanTitle = rawName.replace(/\.glb$/i, "").replace(/[-_]+/g, " ");
+    pin.embeddedProject = buildEmbeddedGlbProject(pin.embeddedGlbAssetId, cleanTitle);
+    pin.embeddedGlbAssetId = null;
+    return pin.embeddedProject;
+  }
+  return null;
+}
+
+function enterNestedObjectEditor(pin) {
+  const sub = ensurePinEmbeddedProject(pin);
+  if (!sub) {
+    showToast("Attach a .glb or .baloo.zip object first.");
+    return;
+  }
+  editStack.push({
+    parentProject: project,
+    parentPinId: pin.id,
+    parentSelectedPinId: selectedPinId,
+    parentRoomNodeId: viewer?.getRoomNodeId?.() || null
+  });
+  project = sub;
+  selectedPinId = project.pins[0]?.id || null;
+  mode = "author";
+  $("btnModeAuthor").classList.add("active");
+  $("btnModeViewer").classList.remove("active");
+  setPlacingMode(null);
+  remountStage();
+  renderSidebar();
+  showToast(`Editing "${project.meta.title}" — click "+ Place Callout Pin" to add 3D hotspots, then "← Save & Back to 360° Room".`);
+}
+
+function exitNestedObjectEditor() {
+  if (!editStack.length) return;
+  const savedObj = project;
+  const frame = editStack.pop();
+  const parentPin = frame.parentProject.pins.find(p => p.id === frame.parentPinId);
+  if (parentPin) {
+    parentPin.embeddedProject = savedObj;
+    parentPin.embeddedGlbAssetId = null;
+    parentPin.roomAction = "object";
+  }
+  project = frame.parentProject;
+  selectedPinId = frame.parentSelectedPinId;
+  mode = "author";
+  $("btnModeAuthor").classList.add("active");
+  $("btnModeViewer").classList.remove("active");
+  setPlacingMode(null);
+  remountStage();
+  if (frame.parentRoomNodeId) viewer?.setRoomNodeId?.(frame.parentRoomNodeId);
+  if (selectedPinId) viewer?.setSelectedPin?.(selectedPinId);
+  renderSidebar();
+  showToast(`Saved ${savedObj.pins.length} hotspot(s) on "${savedObj.meta.title}" and returned to 360° Room.`);
+}
+
 async function handleRoomObjectGlb(file) {
   const sel = project.pins.find(p => p.id === selectedPinId);
   if (!sel || !file) return;
@@ -501,18 +625,25 @@ async function handleRoomObjectGlb(file) {
       sel.roomAction = "object";
       renderSidebar();
       viewer?.render();
-      showToast(`Attached reusable object "${sel.embeddedProject.meta?.title || file.name}" to Hotspot ${sel.number}.`);
+      const cnt = sel.embeddedProject.pins?.length || 0;
+      showToast(`Attached "${sel.embeddedProject.meta?.title || file.name}" (${cnt} inner hotspot${cnt === 1 ? "" : "s"}) — click "✎ Edit Object Hotspots" to edit.`);
     } catch (err) {
       showToast(`Could not attach reusable object: ${err.message}`);
     }
     return;
   }
-  sel.embeddedGlbAssetId = await addFileAsset(file);
-  sel.embeddedProject = null;
+  const assetId = await addFileAsset(file);
+  const cleanTitle = file.name.replace(/\.glb$/i, "").replace(/[-_]+/g, " ");
+  sel.embeddedProject = buildEmbeddedGlbProject(assetId, cleanTitle);
+  sel.embeddedGlbAssetId = null;
   sel.roomAction = "object";
   renderSidebar();
   viewer?.render();
-  showToast(`Attached reusable 3D object "${file.name}" to Hotspot ${sel.number}.`);
+  if (!tutorial?.isActive?.()) {
+    enterNestedObjectEditor(sel);
+  } else {
+    showToast(`Attached 3D object "${cleanTitle}" — click "✎ Edit Object Hotspots" to add hotspots on it.`);
+  }
 }
 
 async function handleEvidencePhotos(fileList) {
@@ -540,6 +671,7 @@ async function handleReopenFile(file) {
   try {
     const { project: loaded, assets } = await importReopenableFile(file);
     if (mySeq !== reopenSeq) return;
+    editStack = [];
     project = loaded;
     assetStore = new Map();
     for (const [id, entry] of assets) {
@@ -571,6 +703,7 @@ async function runExport(format) {
 }
 
 const BUILTIN_GLB_LIBRARY = [
+  { id: "compressor", title: "Workshop Air Compressor (55 L · Blender)", url: "baloo-assets/compressor_blender.glb", thumb: "baloo-assets/compressor_blender_front.png", badge: "WHS 3D Lab · Blender (11 Parts)", desc: "Measured 55 L Peerless P14-class air compressor with compliance plate, safety valve & belt guard." },
   { id: "kubota", title: "Kubota KX080-4 Excavator", url: "excavator.glb", thumb: "kubota.jpg", badge: "WHS 3D Lab · Blender", desc: "Measured articulated mini-excavator model." },
   { id: "cat950", title: "Cat 950 Wheel Loader", url: "cat-950.glb", thumb: "cat-950.jpg", badge: "WHS 3D Lab · Blender", desc: "Measured wheel loader with hydraulic Z-bar linkage." },
   { id: "toyota", title: "Toyota 8FG25 Forklift", url: "toyota.glb", thumb: "production/toyota.png", badge: "WHS 3D Lab · Blender", desc: "Measured 2.5 t counterbalance forklift." },
@@ -587,6 +720,7 @@ const BUILTIN_ROOM_LIBRARY = [
 const BUILTIN_ROOM_OBJECT_LIBRARY = [
   { id: "kubota_pinned_3d", title: "Kubota KX080-4 (Pre-Pinned 3D .glb)", url: "baloo-assets/kubota_pinned_3d.baloo.zip", thumb: "kubota.jpg", badge: "Pre-Pinned 3D · 2 Inner Hotspots", desc: "3D excavator with inner boom-weld & undercarriage 3D callouts + 4 weld defect photos." },
   { id: "kubota_turntable", title: "Kubota KX080-4 (10-Angle Photo Turntable)", url: "baloo-assets/kubota_turntable_sample.baloo.zip", thumb: "baloo-assets/02-front-right.png", badge: "Pre-Pinned Turntable · 5× Zoom", desc: "10 studio angles + Top/Bottom views + boom-weld Spot-Check." },
+  { id: "compressor_raw", title: "Workshop Air Compressor (55 L · 3D .glb)", url: "baloo-assets/compressor_blender.glb", thumb: "baloo-assets/compressor_blender_front.png", badge: "WHS 3D Lab · Blender (11 Parts)", desc: "Measured 55 L air compressor — attach & click Edit Object Hotspots to pin valves, guards & compliance plate." },
   { id: "cat950_raw", title: "Cat 950 Wheel Loader (Raw 3D .glb)", url: "cat-950.glb", thumb: "cat-950.jpg", badge: "WHS 3D Lab · Blender", desc: "Measured wheel loader 3D model." },
   { id: "toyota_raw", title: "Toyota 8FG25 Forklift (Raw 3D .glb)", url: "toyota.glb", thumb: "production/toyota.png", badge: "WHS 3D Lab · Blender", desc: "Measured counterbalance forklift 3D model." }
 ];
@@ -840,6 +974,21 @@ function bootStudio() {
   $("btnCloseLibModal").addEventListener("click", () => $("libModalBackdrop").classList.remove("open"));
   $("libModalBackdrop").addEventListener("click", ev => { if (ev.target === $("libModalBackdrop")) $("libModalBackdrop").classList.remove("open"); });
   $("btnAttachRoomGlb").addEventListener("click", () => openLibraryModal("room-object"));
+  $("btnEditRoomObj").addEventListener("click", () => {
+    const sel = project.pins.find(p => p.id === selectedPinId);
+    if (sel) enterNestedObjectEditor(sel);
+  });
+  $("btnExportRoomObj").addEventListener("click", async () => {
+    const sel = project.pins.find(p => p.id === selectedPinId);
+    const sub = ensurePinEmbeddedProject(sel);
+    if (!sub) { showToast("No attached object to save."); return; }
+    showToast(`Saving reusable "${sub.meta?.title || "object"}" .baloo.zip…`);
+    const pkg = await exportPackage("baloo-project", sub, assetStore, "original");
+    triggerDownload(pkg);
+    showToast(`Saved reusable ${pkg.filename} (${formatBytes(pkg.bytes.length)})`);
+  });
+  $("btnBackToParent").addEventListener("click", () => exitNestedObjectEditor());
+  $("btnSaveReusableObj").addEventListener("click", () => runExport("baloo-project"));
   $("btnSampleWelds").addEventListener("click", () => handleSampleWelds());
   $("btnGuidedTour").addEventListener("click", () => tutorial?.start(true));
   $("btnAddEvidence").addEventListener("click", () => $("pickEvidence").click());
@@ -938,6 +1087,7 @@ function bootStudio() {
   // Expose lightweight QA hook for automated verification
   window.__BALOO_QA__ = {
     getProject: () => project,
+    getEditDepth: () => editStack.length,
     exportBytes: async (fmt, preset) => {
       const pkg = await exportPackage(fmt, project, assetStore, preset || $("presetSelect").value);
       return { filename: pkg.filename, mime: pkg.mime, bytes: Array.from(pkg.bytes) };
