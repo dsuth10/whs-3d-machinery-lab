@@ -703,6 +703,7 @@ async function runExport(format) {
 }
 
 const BUILTIN_GLB_LIBRARY = [
+  { id: "burner", title: "Workshop Drum Burner & Flue Wall (Blender)", url: "baloo-assets/workshop_burner.glb", thumb: "baloo-assets/workshop_burner_front.png", badge: "WHS 3D Lab · Blender (11 Parts)", desc: "Textured drum heater, blower housing, flue pipe through brick wall hole & red conduit." },
   { id: "compressor", title: "Workshop Air Compressor (55 L · Blender)", url: "baloo-assets/compressor_blender.glb", thumb: "baloo-assets/compressor_blender_front.png", badge: "WHS 3D Lab · Blender (11 Parts)", desc: "Measured 55 L Peerless P14-class air compressor with compliance plate, safety valve & belt guard." },
   { id: "kubota", title: "Kubota KX080-4 Excavator", url: "excavator.glb", thumb: "kubota.jpg", badge: "WHS 3D Lab · Blender", desc: "Measured articulated mini-excavator model." },
   { id: "cat950", title: "Cat 950 Wheel Loader", url: "cat-950.glb", thumb: "cat-950.jpg", badge: "WHS 3D Lab · Blender", desc: "Measured wheel loader with hydraulic Z-bar linkage." },
@@ -720,6 +721,7 @@ const BUILTIN_ROOM_LIBRARY = [
 const BUILTIN_ROOM_OBJECT_LIBRARY = [
   { id: "kubota_pinned_3d", title: "Kubota KX080-4 (Pre-Pinned 3D .glb)", url: "baloo-assets/kubota_pinned_3d.baloo.zip", thumb: "kubota.jpg", badge: "Pre-Pinned 3D · 2 Inner Hotspots", desc: "3D excavator with inner boom-weld & undercarriage 3D callouts + 4 weld defect photos." },
   { id: "kubota_turntable", title: "Kubota KX080-4 (10-Angle Photo Turntable)", url: "baloo-assets/kubota_turntable_sample.baloo.zip", thumb: "baloo-assets/02-front-right.png", badge: "Pre-Pinned Turntable · 5× Zoom", desc: "10 studio angles + Top/Bottom views + boom-weld Spot-Check." },
+  { id: "burner_raw", title: "Workshop Drum Burner & Flue Wall (3D .glb)", url: "baloo-assets/workshop_burner.glb", thumb: "baloo-assets/workshop_burner_front.png", badge: "WHS 3D Lab · Blender (11 Parts)", desc: "Drum heater, blower housing & flue pipe through brick wall hole — attach & pin hotspots." },
   { id: "compressor_raw", title: "Workshop Air Compressor (55 L · 3D .glb)", url: "baloo-assets/compressor_blender.glb", thumb: "baloo-assets/compressor_blender_front.png", badge: "WHS 3D Lab · Blender (11 Parts)", desc: "Measured 55 L air compressor — attach & click Edit Object Hotspots to pin valves, guards & compliance plate." },
   { id: "cat950_raw", title: "Cat 950 Wheel Loader (Raw 3D .glb)", url: "cat-950.glb", thumb: "cat-950.jpg", badge: "WHS 3D Lab · Blender", desc: "Measured wheel loader 3D model." },
   { id: "toyota_raw", title: "Toyota 8FG25 Forklift (Raw 3D .glb)", url: "toyota.glb", thumb: "production/toyota.png", badge: "WHS 3D Lab · Blender", desc: "Measured counterbalance forklift 3D model." }

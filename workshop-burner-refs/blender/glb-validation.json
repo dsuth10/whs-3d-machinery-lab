@@ -1,0 +1,112 @@
+{
+  "status": "passed",
+  "file": "workshop_burner.glb",
+  "bytes": 1791380,
+  "sha256": "6fba65f6f3637452f71baf701a4838460c594a0d1981577392df6370da11fdeb",
+  "vertices_in_export": 10292,
+  "triangles": 10592,
+  "mesh_count": 11,
+  "primitive_count": 21,
+  "nodes": [
+    "brick_back_wall",
+    "burner_drum",
+    "burner_top_lid",
+    "concrete_floor",
+    "concrete_left_wall",
+    "firebox_chute_and_door",
+    "flue_blower_housing",
+    "flue_horizontal_duct",
+    "flue_vertical_riser",
+    "flue_wall_penetration",
+    "red_wall_pipe"
+  ],
+  "bounds_min": [
+    -1.100000023841858,
+    0.0,
+    -0.6493585109710693
+  ],
+  "bounds_max": [
+    1.100000023841858,
+    2.1000001430511475,
+    0.6493585109710693
+  ],
+  "unscaled_extents": [
+    2.200000047683716,
+    2.1000001430511475,
+    1.2987170219421387
+  ],
+  "uv_primitive_count": 21,
+  "pbr_textured_primitive_count": 21,
+  "embedded_pngs": [
+    {
+      "width": 512,
+      "height": 512,
+      "bytes": 355411
+    },
+    {
+      "width": 512,
+      "height": 512,
+      "bytes": 165516
+    },
+    {
+      "width": 256,
+      "height": 256,
+      "bytes": 67613
+    },
+    {
+      "width": 256,
+      "height": 256,
+      "bytes": 76776
+    },
+    {
+      "width": 256,
+      "height": 256,
+      "bytes": 80339
+    },
+    {
+      "width": 256,
+      "height": 256,
+      "bytes": 92329
+    },
+    {
+      "width": 256,
+      "height": 256,
+      "bytes": 80531
+    },
+    {
+      "width": 256,
+      "height": 256,
+      "bytes": 56213
+    },
+    {
+      "width": 256,
+      "height": 256,
+      "bytes": 78602
+    },
+    {
+      "width": 256,
+      "height": 256,
+      "bytes": 59162
+    },
+    {
+      "width": 256,
+      "height": 256,
+      "bytes": 84326
+    },
+    {
+      "width": 256,
+      "height": 256,
+      "bytes": 56023
+    },
+    {
+      "width": 256,
+      "height": 256,
+      "bytes": 70739
+    },
+    {
+      "width": 256,
+      "height": 256,
+      "bytes": 55318
+    }
+  ]
+}
