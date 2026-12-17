@@ -1,0 +1,18 @@
+{
+  "prompt_id": "3c5168c3-108e-44fe-abb5-abe106d5e628",
+  "comfyui_port": 8189,
+  "execution_s": 105.666,
+  "wall_s": 106.133,
+  "peak_gpu_vram_mib": 9811,
+  "glb_path": "C:\\Users\\dsuth\\Documents\\Consulting\\Workplace Health and Safety Queensland\\air-compressor-refs\\comfyui\\compressor_trellis2_raw.glb",
+  "glb_size_bytes": 4534352,
+  "glb_comfy_output": {
+    "filename": "whs-compressor-trellis2-20261216_00001_.glb",
+    "subfolder": "whs-compressor",
+    "type": "output",
+    "id": "b9a8bd26-6aa6-4f94-8791-656f77b083e4"
+  },
+  "mask_path": "C:\\Users\\dsuth\\Documents\\Consulting\\Workplace Health and Safety Queensland\\air-compressor-refs\\comfyui\\compressor_birefnet_mask.png",
+  "fg_path": "C:\\Users\\dsuth\\Documents\\Consulting\\Workplace Health and Safety Queensland\\air-compressor-refs\\comfyui\\compressor_cleaned_fg.png",
+  "input_sha256": "3ba27484a3fb74664e71fc43e9e34701346ac61dc22ddd3d2cdddf05412bfd1b"
+}

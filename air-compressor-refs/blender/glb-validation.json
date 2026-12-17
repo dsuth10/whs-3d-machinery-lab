@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "file": "compressor_blender.glb",
+  "bytes": 837440,
+  "sha256": "849431ed70912a8637ecbf654e3f081b43e0e56de31f63376fb6347ae6de9937",
+  "vertices_in_export": 21480,
+  "triangles": 20764,
+  "mesh_count": 11,
+  "primitive_count": 34,
+  "nodes": [
+    "belt_guard",
+    "compliance_plate",
+    "condensate_drain_valve",
+    "electric_motor",
+    "pressure_gauges",
+    "pressure_switch",
+    "push_handle",
+    "receiver_tank",
+    "safety_relief_valve",
+    "vtwin_pump",
+    "wheels_and_feet"
+  ],
+  "bounds_min": [
+    -0.5250000357627869,
+    0.0,
+    -0.2150000035762787
+  ],
+  "bounds_max": [
+    0.5249999761581421,
+    0.7700000405311584,
+    0.2150000035762787
+  ],
+  "unscaled_extents": [
+    1.050000011920929,
+    0.7700000405311584,
+    0.4300000071525574
+  ],
+  "uv_primitive_count": 34,
+  "pbr_textured_primitive_count": 0,
+  "embedded_pngs": []
+}

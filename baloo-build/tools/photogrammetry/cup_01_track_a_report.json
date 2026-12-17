@@ -1,0 +1,144 @@
+{
+  "pipeline": "COLMAP 4.2.1 (CUDA) + OpenMVS 2.4.0",
+  "input_frames_dir": "C:\\Users\\dsuth\\Documents\\Code Projects\\Photography\\runs\\cup_01\\frames_sharp",
+  "input_frame_count": 77,
+  "sfm_stats": {
+    "cameras": 1,
+    "images": 77,
+    "registered_images": 77,
+    "points_3d": 49405,
+    "observations": 391970,
+    "mean_track_length": 7.9338,
+    "mean_reprojection_error_px": 0.947
+  },
+  "raw_outputs": {
+    "raw_obj": "C:\\Users\\dsuth\\Documents\\Code Projects\\Photography\\runs\\cup_01\\photogrammetry_raw\\dense\\scene_textured.obj",
+    "raw_mtl": "C:\\Users\\dsuth\\Documents\\Code Projects\\Photography\\runs\\cup_01\\photogrammetry_raw\\dense\\scene_textured.mtl",
+    "raw_openmvs_glb": "C:\\Users\\dsuth\\Documents\\Code Projects\\Photography\\runs\\cup_01\\photogrammetry_raw\\dense\\scene_textured_openmvs.glb",
+    "raw_openmvs_glb_mb": 5.905,
+    "raw_textures": [
+      {
+        "file": "C:\\Users\\dsuth\\Documents\\Code Projects\\Photography\\runs\\cup_01\\photogrammetry_raw\\dense\\scene_textured_openmvs_0.png",
+        "dimensions_px": [
+          2048,
+          2048
+        ],
+        "size_mb": 3.108
+      },
+      {
+        "file": "C:\\Users\\dsuth\\Documents\\Code Projects\\Photography\\runs\\cup_01\\photogrammetry_raw\\dense\\scene_textured_openmvs_1.png",
+        "dimensions_px": [
+          2048,
+          2048
+        ],
+        "size_mb": 2.653
+      },
+      {
+        "file": "C:\\Users\\dsuth\\Documents\\Code Projects\\Photography\\runs\\cup_01\\photogrammetry_raw\\dense\\scene_textured_openmvs_2.png",
+        "dimensions_px": [
+          2048,
+          2048
+        ],
+        "size_mb": 0.933
+      },
+      {
+        "file": "C:\\Users\\dsuth\\Documents\\Code Projects\\Photography\\runs\\cup_01\\photogrammetry_raw\\dense\\scene_textured_material_00_map_Kd.jpg",
+        "dimensions_px": [
+          2048,
+          2048
+        ],
+        "size_mb": 1.729
+      },
+      {
+        "file": "C:\\Users\\dsuth\\Documents\\Code Projects\\Photography\\runs\\cup_01\\photogrammetry_raw\\dense\\scene_textured_material_01_map_Kd.jpg",
+        "dimensions_px": [
+          2048,
+          2048
+        ],
+        "size_mb": 1.067
+      },
+      {
+        "file": "C:\\Users\\dsuth\\Documents\\Code Projects\\Photography\\runs\\cup_01\\photogrammetry_raw\\dense\\scene_textured_material_02_map_Kd.jpg",
+        "dimensions_px": [
+          2048,
+          2048
+        ],
+        "size_mb": 0.343
+      }
+    ],
+    "raw_clean_obj": "C:\\Users\\dsuth\\Documents\\Code Projects\\Photography\\runs\\cup_01\\photogrammetry_raw\\dense\\scene_textured_clean.obj",
+    "raw_clean_mtl": "C:\\Users\\dsuth\\Documents\\Code Projects\\Photography\\runs\\cup_01\\photogrammetry_raw\\dense\\scene_textured_clean.mtl",
+    "raw_clean_textures": [
+      {
+        "file": "C:\\Users\\dsuth\\Documents\\Code Projects\\Photography\\runs\\cup_01\\photogrammetry_raw\\dense\\scene_textured_clean_material_00_map_Kd.jpg",
+        "size_mb": 1.184
+      },
+      {
+        "file": "C:\\Users\\dsuth\\Documents\\Code Projects\\Photography\\runs\\cup_01\\photogrammetry_raw\\dense\\scene_textured_clean_material_01_map_Kd.jpg",
+        "size_mb": 1.012
+      },
+      {
+        "file": "C:\\Users\\dsuth\\Documents\\Code Projects\\Photography\\runs\\cup_01\\photogrammetry_raw\\dense\\scene_textured_clean_material_02_map_Kd.jpg",
+        "size_mb": 0.372
+      }
+    ]
+  },
+  "final_glb": {
+    "glb_path": "C:\\Users\\dsuth\\Documents\\Code Projects\\Photography\\runs\\cup_01\\output\\cup_free_auto.glb",
+    "glb_size_bytes": 6538716,
+    "glb_size_mb": 6.236,
+    "vertices": 132872,
+    "triangles": 225283,
+    "texture_dimensions_px": [
+      [
+        2048,
+        2048
+      ],
+      [
+        2048,
+        2048
+      ],
+      [
+        2048,
+        2048
+      ]
+    ],
+    "bounds": [
+      [
+        -4.111279,
+        -1.101899,
+        0.052999
+      ],
+      [
+        4.490817,
+        4.686064,
+        5.042861
+      ]
+    ],
+    "extents": [
+      8.602096,
+      5.7879629999999995,
+      4.9898620000000005
+    ],
+    "export_time_s": 1.28
+  },
+  "timings_s": {
+    "frame_extraction_total": 11.55,
+    "colmap_feature_extractor": 2.17,
+    "colmap_exhaustive_matcher": 13.09,
+    "colmap_mapper": 108.23,
+    "colmap_image_undistorter": 0.75,
+    "openmvs_interface_colmap": 0.13,
+    "openmvs_densify": 131.2,
+    "openmvs_reconstruct_mesh": 28.92,
+    "openmvs_refine_mesh": 93.24,
+    "openmvs_texture_mesh_obj": 18.0,
+    "glb_export_and_audit": 1.28,
+    "reconstruction_total": 397.01,
+    "end_to_end_total": 408.56
+  },
+  "notes": [
+    "OpenMVS v2.4.0 Windows TextureMesh had a black-patch artefact with default global-seam-leveling=1; resolved by passing --global-seam-leveling 0 --local-seam-leveling 0, producing crisp 2048x2048 textures.",
+    "Raw reconstruction includes surrounding benchtop geometry and arbitrary SfM scale/orientation (not yet cropped or metric-scaled). Recommend routing raw OBJ or cup_free_auto.glb via w4:p1 to Sol | Blender for benchtop cropping, bottom cap, upright orientation, metric scaling (~95 mm mug height), and turntable render inspection."
+  ]
+}

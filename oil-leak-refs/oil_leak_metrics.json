@@ -1,0 +1,28 @@
+{
+  "prompt_id": "fdda069f-ff49-4542-9862-f01ec3823c16",
+  "comfyui_version": "0.49.1",
+  "comfyui_port": 8189,
+  "model": "flux-2-klein-base-9b-fp8.safetensors",
+  "text_encoder": "qwen_3_8b_fp8mixed.safetensors",
+  "vae": "flux2-vae.safetensors",
+  "sampler": "euler + Flux2Scheduler (SamplerCustomAdvanced)",
+  "steps": 20,
+  "cfg": 4.5,
+  "seed": 2026121601,
+  "resolution": "1344x896",
+  "execution_s": 78.516,
+  "wall_s": 79.362,
+  "peak_gpu_vram_mib": 9368,
+  "output_path": "C:\\Users\\dsuth\\Documents\\Consulting\\Workplace Health and Safety Queensland\\oil-leak-refs\\oil_leak_concrete_floor.png",
+  "size_bytes": 2097221,
+  "comfy_output": {
+    "filename": "whs-oil-leak-flux2-klein-9b_00001_.png",
+    "subfolder": "whs-oil-leak",
+    "type": "output",
+    "metadata": {
+      "kind": "image",
+      "width": 1344,
+      "height": 896
+    }
+  }
+}

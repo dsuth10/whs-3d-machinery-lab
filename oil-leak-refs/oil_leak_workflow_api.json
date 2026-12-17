@@ -1,0 +1,140 @@
+{
+  "client_id": "whs-oil-leak-flux2-klein-9b",
+  "prompt": {
+    "1": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": "flux-2-klein-base-9b-fp8.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    "2": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "qwen_3_8b_fp8mixed.safetensors",
+        "type": "flux2",
+        "device": "default"
+      }
+    },
+    "3": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "flux2-vae.safetensors"
+      }
+    },
+    "4": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "clip": [
+          "2",
+          0
+        ],
+        "text": "Candid documentary workplace health and safety site inspection photograph taken handheld from a 45-degree downward angle on a 35mm lens. A dark, viscous used engine and hydraulic oil puddle leaking and spreading across a weathered, dusty grey industrial concrete workshop floor. Thick glossy black-brown oil pool reflecting blurred overhead fluorescent workshop strip lights, with subtle translucent amber and faint iridescent rainbow oil sheen along the thinner spreading edges. Dark liquid oil seeping into hairline concrete cracks and a recessed expansion joint, surrounded by older matte darkened oil stains, fine workshop grit, scuff marks, and faint tyre dust on the rough porous concrete slab. Authentic muted industrial workshop colour grading and natural ambient lighting, realistic depth of field with sharp focus on the glistening oil surface and concrete grain, unedited documentary photograph."
+      }
+    },
+    "5": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "clip": [
+          "2",
+          0
+        ],
+        "text": "CGI, 3D render, oversaturated, HDR, studio lighting, neon colours, text, watermark, signature, logo, cartoon, illustration, painting, plastic surface, overly clean floor"
+      }
+    },
+    "6": {
+      "class_type": "EmptyFlux2LatentImage",
+      "inputs": {
+        "width": 1344,
+        "height": 896,
+        "batch_size": 1
+      }
+    },
+    "7": {
+      "class_type": "Flux2Scheduler",
+      "inputs": {
+        "steps": 20,
+        "width": 1344,
+        "height": 896
+      }
+    },
+    "8": {
+      "class_type": "KSamplerSelect",
+      "inputs": {
+        "sampler_name": "euler"
+      }
+    },
+    "9": {
+      "class_type": "CFGGuider",
+      "inputs": {
+        "model": [
+          "1",
+          0
+        ],
+        "positive": [
+          "4",
+          0
+        ],
+        "negative": [
+          "5",
+          0
+        ],
+        "cfg": 4.5
+      }
+    },
+    "10": {
+      "class_type": "RandomNoise",
+      "inputs": {
+        "noise_seed": 2026121601
+      }
+    },
+    "11": {
+      "class_type": "SamplerCustomAdvanced",
+      "inputs": {
+        "noise": [
+          "10",
+          0
+        ],
+        "guider": [
+          "9",
+          0
+        ],
+        "sampler": [
+          "8",
+          0
+        ],
+        "sigmas": [
+          "7",
+          0
+        ],
+        "latent_image": [
+          "6",
+          0
+        ]
+      }
+    },
+    "12": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "11",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ]
+      }
+    },
+    "13": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "images": [
+          "12",
+          0
+        ],
+        "filename_prefix": "whs-oil-leak/whs-oil-leak-flux2-klein-9b"
+      }
+    }
+  }
+}

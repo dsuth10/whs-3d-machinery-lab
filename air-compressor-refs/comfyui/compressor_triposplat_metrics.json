@@ -1,0 +1,13 @@
+{
+  "prompt_id": "eb40d301-102d-4b5f-8f73-f107f9d9a503",
+  "comfyui_port": 8189,
+  "execution_s": null,
+  "wall_s": 27.07,
+  "peak_gpu_vram_mib": 7516,
+  "ply_path": "C:\\Users\\dsuth\\Documents\\Consulting\\Workplace Health and Safety Queensland\\air-compressor-refs\\comfyui\\compressor_triposplat_raw.ply",
+  "ply_size_bytes": 17826208,
+  "ply_vertex_count": 262144,
+  "ply_format": "format binary_little_endian 1.0",
+  "ply_property_count": 17,
+  "source_comfy_path": "C:\\Users\\dsuth\\AppData\\Local\\Comfy-Desktop\\ComfyUI-Shared\\output\\whs-compressor\\whs-compressor-triposplat-20261216_00001.ply"
+}

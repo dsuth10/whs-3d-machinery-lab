@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "file": "compressor_trellis2_raw.glb",
+  "bytes": 4534352,
+  "sha256": "29b8d60b377340fa06fc69a0fc48e4f8ce32a6e567c7267ccdad5614eec67982",
+  "vertices_in_export": 100154,
+  "triangles": 58061,
+  "mesh_count": 1,
+  "primitive_count": 1,
+  "nodes": [
+    null
+  ],
+  "bounds_min": [
+    -0.2227940559387207,
+    -0.38568687438964844,
+    -0.49909836053848267
+  ],
+  "bounds_max": [
+    0.22389841079711914,
+    0.3835318684577942,
+    0.4990541338920593
+  ],
+  "unscaled_extents": [
+    0.44669246673583984,
+    0.7692187428474426,
+    0.998152494430542
+  ],
+  "uv_primitive_count": 1,
+  "pbr_textured_primitive_count": 1,
+  "embedded_pngs": [
+    {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1020793
+    },
+    {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 807437
+    }
+  ]
+}

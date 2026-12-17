@@ -1,0 +1,63 @@
+{
+  "experiment": "Experiment 1 \u2014 Screened Poisson Reconstruction + OpenMVS Re-Texture",
+  "parameters": {
+    "source_dense_cloud": "C:\\Users\\dsuth\\Documents\\Code Projects\\Photography\\runs\\cup_01\\photogrammetry_raw\\dense\\scene_dense.ply",
+    "point_count": 1469601,
+    "poisson_depth": 10,
+    "poisson_trim": 5,
+    "poisson_point_weight": 1,
+    "texture_max_size_px": 2048,
+    "global_seam_leveling": 0,
+    "local_seam_leveling": 0
+  },
+  "mesh_stats": {
+    "orig_vertices": 673909,
+    "orig_triangles": 1347474,
+    "orig_watertight": false,
+    "orig_components": 395,
+    "kept_components": 1,
+    "cleaned_vertices": 671957,
+    "cleaned_triangles": 1343453,
+    "cleaned_watertight": false,
+    "boundary_edges": 543,
+    "elapsed_s": 15.09
+  },
+  "outputs": {
+    "raw_poisson_ply": "C:\\Users\\dsuth\\Documents\\Code Projects\\Photography\\runs\\cup_01\\exp1_poisson\\cup_poisson_raw.ply",
+    "raw_obj": "C:\\Users\\dsuth\\Documents\\Code Projects\\Photography\\runs\\cup_01\\exp1_poisson\\cup_poisson.obj",
+    "final_glb": "C:\\Users\\dsuth\\Documents\\Code Projects\\Photography\\runs\\cup_01\\output\\cup_poisson.glb",
+    "glb_size_mb": 41.029,
+    "glb_vertices": 1178059,
+    "glb_triangles": 1343453,
+    "texture_dimensions_px": [
+      [
+        2048,
+        2048
+      ],
+      [
+        2048,
+        2048
+      ],
+      [
+        2048,
+        2048
+      ],
+      [
+        2048,
+        2048
+      ],
+      [
+        2048,
+        2048
+      ]
+    ]
+  },
+  "timings_s": {
+    "ply_convert": 0.6,
+    "colmap_poisson_mesher": 17.23,
+    "floater_cleanup": 15.09,
+    "openmvs_texture_mesh": 96.11,
+    "glb_export": 18.51,
+    "exp1_total": 147.54
+  }
+}
