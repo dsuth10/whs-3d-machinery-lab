@@ -1,0 +1,63 @@
+{
+  "experiment": "Experiment 2 \u2014 2D Gaussian Splatting (gsplat 1.5.1 CUDA) + Open3D TSDF + OpenMVS 2048px Texture",
+  "parameters": {
+    "train_resolution": [
+      960,
+      537
+    ],
+    "train_steps": 7000,
+    "sh_degree": 3,
+    "tsdf_voxel_length": 0.01849,
+    "tsdf_sdf_trunc": 0.09247,
+    "tsdf_depth_trunc": 9.765,
+    "taubin_smooth_iters": 3,
+    "texture_max_size_px": 2048
+  },
+  "mesh_stats": {
+    "vertices": 335595,
+    "triangles": 655278,
+    "watertight": false,
+    "boundary_edges": 18796,
+    "final_2dgs_surfels": 454116,
+    "final_psnr_db": 25.55
+  },
+  "outputs": {
+    "preview_image": "C:\\Users\\dsuth\\Documents\\Code Projects\\Photography\\runs\\cup_01\\exp2_neural\\preview_2dgs_gt_rgb_normal.jpg",
+    "raw_tsdf_ply": "C:\\Users\\dsuth\\Documents\\Code Projects\\Photography\\runs\\cup_01\\exp2_neural\\cup_2dgs_tsdf.ply",
+    "raw_obj": "C:\\Users\\dsuth\\Documents\\Code Projects\\Photography\\runs\\cup_01\\exp2_neural\\cup_neural_2dgs.obj",
+    "final_glb": "C:\\Users\\dsuth\\Documents\\Code Projects\\Photography\\runs\\cup_01\\output\\cup_neural_2dgs.glb",
+    "glb_size_mb": 21.137,
+    "glb_vertices": 591010,
+    "glb_triangles": 655278,
+    "texture_dimensions_px": [
+      [
+        1024,
+        1024
+      ],
+      [
+        2048,
+        2048
+      ],
+      [
+        2048,
+        2048
+      ],
+      [
+        2048,
+        2048
+      ],
+      [
+        2048,
+        2048
+      ]
+    ]
+  },
+  "timings_s": {
+    "load_colmap_and_images": 2.46,
+    "train_2dgs": 228.55,
+    "tsdf_mesh_extraction": 8.0,
+    "openmvs_texture_mesh": 65.7,
+    "glb_export": 9.09,
+    "exp2_total": 316.54
+  }
+}
